@@ -1,0 +1,50 @@
+License and Legal Notice
+========================
+
+1. Original Tooling, Metadata, and Documentation (MIT License)
+--------------------------------------------------------------
+
+All original build scripts, verification oracles, register databases, link and
+placement metadata tables, and hardware documentation in `tools/`, `docs/`,
+`targets/`, `data/`, `Makefile`, `roms.sha256`, and `REFERENCES.md` are
+licensed under the MIT License:
+
+Copyright (c) 2026 ms213x-decomp contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+2. Matching Decompilation Source (`src/`)
+-----------------------------------------
+
+The C source files under `src/` are a matching reverse-engineering
+reconstruction of MacroSilicon MS2131, MS2131S, and MS2130S firmware behavior,
+published solely for hardware documentation, interoperability research, and
+open-source firmware development.
+
+This repository intentionally distributes:
+- Zero vendor firmware binaries, ROM dumps, or carved machine code
+- Zero HDCP private keys or Key Selection Vectors (KSVs)
+- Zero proprietary OSD logo bitmaps or artwork
+- Zero vendor SDK source files, headers, or datasheets
+- Zero Keil C51 compiler or runtime files
+
+Reproducing or verifying compiled firmware bytes requires user-supplied SPI
+flash dumps from the user's own hardware (placed in `roms/` and processed via
+`tools/setup_roms.py`) and a separately licensed commercial Keil C51 toolchain
+(the evaluation edition's 2 KiB code limit cannot build or link full images).

@@ -1,0 +1,4 @@
+# The best b30s reconstruction of an address so far that does not reproduce its bytes (D5).
+# manifest.tsv's six columns, then why the row is not EXACT in b30s. A row moves to
+# manifest.tsv when s8match prints EXACT, or WEAK without diffs=, for it in src/ms2130s.
+addr	size	srcfile	func	regfile	directives	why

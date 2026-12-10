@@ -1,0 +1,484 @@
+# stamp bff1881eff66f391ddf4a077ed1d75b351367692 3b88e0377b888eea6d37a65b9ef3f4a6e2ce5f3d by tools/s8place
+addr	prefix	srcfile	func	verdict	binds
+C:0006	0	vendor_cmd_unknown.c	_cmd_unknown	WEAK	c:?C?CLDPTR=C:13D6
+C:000A	0	usb_ep0_control.c	cmd_ignore	WEAK	
+C:000E	0	uvc_vs_probe.c	set_sel_data_thunk	WEAK	c:set_sel_data_drop=C:60F8
+C:0011	0	dwc3_gadget.c	nop_handler	WEAK	
+C:0016	0	housekeeping_and_timer0.c	irq_enable	EXACT	
+C:290E	0	dwc3_gadget.c	___dwc3_gadget_ep_enable	EXACT	c:?C?CLDOPTR=C:13EF c:?C?CLDPTR=C:13D6 c:?C?COPY=C:13B0 c:?C?CSTOPTR=C:1461 c:?C?CSTPTR=C:144F c:?C?LSHL=C:1776 c:?C?LSTKXDATA=C:18B0 c:?C?LSTXDATA=C:18A4 c:?C?PLDOPTR=C:199A c:___dwc3_gadget_kick_transfer=C:5D3E c:_dwc3_gadget_set_ep_config=C:2AB5 c:_dwc3_gadget_start_config=C:6557 c:_pb_write_desc=C:4CB5 c:_reg_read32_b=C:7297 c:_reg_write32_b=C:2F9D d:?CO?DWC3_GADGET=26EE d:?XD?___DWC3_GADGET_EP_ENABLE?DWC3_GADGET=1083 d:?___dwc3_gadget_ep_enable?BYTE=1083 d:?_dwc3_gadget_set_ep_config?BYTE=10D7 d:?_pb_write_desc?BYTE=10FC d:?_reg_write32_b?BYTE=1EA0 d:dwc=12B7
+C:2AB5	0	dwc3_gadget.c	_dwc3_gadget_set_ep_config	EXACT	c:?C?CLDOPTR=C:13EF c:?C?CSTOPTR=C:1461 c:?C?ILDOPTR=C:1541 c:?C?LSHL=C:1776 c:?C?LSTKXDATA=C:18B0 c:?C?LSTXDATA=C:18A4 c:?C?MEMSET=C:1AE3 c:_dwc3_send_gadget_ep_cmd=C:2C7C c:_ep_usb_number=C:6FDE d:?XD?_DWC3_GADGET_SET_EP_CONFIG?DWC3_GADGET=10D7 d:?_dwc3_gadget_set_ep_config?BYTE=10D7 d:?_dwc3_send_gadget_ep_cmd?BYTE=10EA d:dev_config=118F d:dwc=12B7
+C:2C7C	0	dwc3_gadget.c	_dwc3_send_gadget_ep_cmd	EXACT	c:?C?CLDOPTR=C:13EF c:?C?CLDPTR=C:13D6 c:?C?CSTPTR=C:144F c:?C?IILDX=C:14EA c:?C?ILDOPTR=C:1541 c:?C?LLDOPTR=C:17A9 c:?C?LLDPTR=C:1789 c:?C?LSTXDATA=C:18A4 c:?C?ULCMP=C:1752 c:?C?ULSHR=C:1763 c:_dwc3_gadget_ep_get_transfer_index=C:2FCC c:_reg_read32_b=C:7297 c:_reg_write32_b=C:2F9D d:?XD?_DWC3_SEND_GADGET_EP_CMD?DWC3_GADGET=10EA d:?_dwc3_send_gadget_ep_cmd?BYTE=10EA d:?_reg_write32_b?BYTE=1EA0 d:dwc=12B7
+C:2ED4	0	dwc3_gadget.c	dwc3_gadget_conndone_interrupt	EXACT	c:?C?CLDOPTR=C:13EF c:?C?CSTOPTR=C:1461 c:?C?ILDOPTR=C:1541 c:?C?LSTKXDATA=C:18B0 c:?C?LSTXDATA=C:18A4 c:___dwc3_gadget_ep_enable=C:290E c:_dwc3_gadget_dctl_write_safe=C:71A9 c:_dwc3_gadget_init_endpoints=C:6D4E c:_reg_read32_b=C:7297 c:_reg_write32_b=C:2F9D c:usb_config_desc_load=C:35B1 d:?XD?DWC3_GADGET_CONNDONE_INTERRUPT?DWC3_GADGET=1B51 d:?___dwc3_gadget_ep_enable?BYTE=1083 d:?_reg_write32_b?BYTE=1EA0 d:?dwc3_gadget_conndone_interrupt?BYTE=1B51 d:dwc=12B7 d:reenum_if_usb2=11BA
+C:2F9D	0	sfr_reg_window.c	_reg_write32_b	EXACT	c:?C?ULSHR=C:1763 d:?XD?_REG_WRITE32_B?SFR_REG_WINDOW=1EA0 d:?_reg_write32_b?BYTE=1EA0
+C:2FCC	0	dwc3_gadget.c	_dwc3_gadget_ep_get_transfer_index	EXACT	c:?C?CSTOPTR=C:1461 c:?C?ILDOPTR=C:1541 c:?C?ULSHR=C:1763 c:_reg_read32_b=C:7297 d:?XD?_DWC3_GADGET_EP_GET_TRANSFER_INDEX?DWC3_GADGET=1ECD d:?_dwc3_gadget_ep_get_transfer_index?BYTE=1ECD d:dwc=12B7
+C:30A6	0	main.c	board_init	EXACT	c:_cpu_clock_set=B1:DC7C c:timers_start=B1:DBE4
+C:32E9	0	cpu_clock.c	_spin2	EXACT	c:_delay_units=C:32FB
+C:32FB	0	cpu_clock.c	_delay_units	EXACT	c:?C?IMUL=C:1483 c:?C?UIDIV=C:1495 d:?DT?CPU_CLOCK=002E d:cpu_mhz=002E
+C:3339	0	cpu_clock.c	_codec_volume_ramp	EXACT	c:_codec_read=C:37D8 c:_codec_write=C:338A c:_spin2=C:32E9 d:?XD?_CODEC_VOLUME_RAMP?CPU_CLOCK=1B8E d:?_codec_volume_ramp?BYTE=1B8E
+C:338A	0	cpu_clock.c	_codec_write	EXACT	c:_i2c_write_reg=B1:DAEB
+C:33E6	0	dwc3_gadget.c	_dwc3_gadget_init_in_out_endpoint	EXACT	c:?C?CLDOPTR=C:13EF c:?C?CSTOPTR=C:1461 c:?C?ILDOPTR=C:1541 c:?C?ISTOPTR=C:15E5 c:?C?PSTOPTR=C:19CA c:_dwc3_gadget_ep_set_desc=C:7119 c:_trb_pool_base=C:6DBC d:?XD?_DWC3_GADGET_INIT_IN_OUT_ENDPOINT?DWC3_GADGET=1EC1 d:?_dwc3_gadget_ep_set_desc?BYTE=111C d:?_dwc3_gadget_init_in_out_endpoint?BYTE=1EC1 d:dev_config=118F d:dwc=12B7
+C:3548	0	housekeeping_and_timer0.c	usb_reenumerate	EXACT	c:_spin2=C:32E9 c:soft_disconnect=C:37B1 c:usb_start=C:73B3 d:stream_live=12B2 d:usb_state=0010
+C:3568	0	usb_uvc_stream.c	codec_load_init_table	EXACT	c:_codec_write=C:338A d:?XD?CODEC_LOAD_INIT_TABLE?USB_UVC_STREAM=1B8E d:?codec_load_init_table?BYTE=1B8E d:codec_reg_table=1027
+C:35B1	0	usb_uvc_stream.c	usb_config_desc_load	EXACT	c:?C?CLDOPTR=C:13EF d:?CO?USB_UVC_STREAM=275E d:?XD?USB_CONFIG_DESC_LOAD?USB_UVC_STREAM=1B55 d:?usb_config_desc_load?BYTE=1B55 d:cfg_desc_hid=06BA d:cfg_desc_hs=06D5 d:cfg_desc_ss=0C49 d:config_desc=1350 d:config_length=1320 d:cur_format=0030 d:cur_frame=0031 d:dev_config=118F d:device_desc_hs=1DCA d:device_desc_ss=1DDC d:dwc=12B7 d:hid_only=001B d:iso_mult=004B d:other_speed_cfg=0C27 d:stream_fps=0032 d:vs_probe=1329 d:vs_probe_highspeed=2778 d:vs_probe_superspeed=275E
+C:374F	0	dwc3_core.c	dwc3_core_soft_reset	EXACT	c:?C?IILDX=C:14EA c:?C?LSTXDATA=C:18A4 c:_delay_units=C:32FB c:_reg_read32=C:3F53 c:_reg_write32=C:4D99 d:?XD?DWC3_CORE_SOFT_RESET?DWC3_CORE=1B9F d:?_reg_write32?BYTE=1BA6 d:?dwc3_core_soft_reset?BYTE=1B9F
+C:37B1	0	housekeeping_and_timer0.c	soft_disconnect	EXACT	c:_dwc3_gadget_run_stop=C:6C6E
+C:37D8	0	cpu_clock.c	_codec_read	EXACT	c:_i2c_read_reg=B1:DB1F
+C:37FB	0	usb_app.c	plug_detect_poll	EXACT	c:_audio_in_route=B1:D5F5 d:?BI?USB_APP=000A d:?XD?USB_APP=1D9F
+C:383A	0	usb_app.c	status_led_poll	EXACT	c:hd_tx_hpd_api=B1:DE10 d:?BI?USB_APP=000A d:?XD?USB_APP=1D9F d:in_is_valid=0015 d:stream_live=12B2 d:v_1c89=1C89 d:v_1c8A=1C8A
+C:3D04	0	dwc3_gadget.c	___dwc3_prepare_one_trb	EXACT	c:?C?CLDOPTR=C:13EF c:?C?COPY=C:13B0 c:?C?CSTOPTR=C:1461 c:?C?ILDPTR=C:1516 c:?C?LSHL=C:1776 c:?C?LSTKXDATA=C:18B0 c:?C?LSTXDATA=C:18A4 c:?C?PLDOPTR=C:199A c:?C?ULCMP=C:1752 c:_pb_write_desc=C:4CB5 d:?CO?DWC3_GADGET=26EE d:?XD?___DWC3_PREPARE_ONE_TRB?DWC3_GADGET=1B5C d:?___dwc3_prepare_one_trb?BYTE=1B5C d:?_pb_write_desc?BYTE=10FC d:dwc=12B7
+C:3EEC	0	sfr_reg_window.c	_portb_read32	EXACT	c:?C?LSHL=C:1776 c:?C?LSTXDATA=C:18A4 d:?XD?_PORTB_READ32?SFR_REG_WINDOW=1B61 d:?_portb_read32?BYTE=1B61
+C:3F53	0	sfr_reg_window.c	_reg_read32	EXACT	c:?C?LSHL=C:1776 c:?C?LSTXDATA=C:18A4 d:?XD?_REG_READ32?SFR_REG_WINDOW=1BA6 d:?_reg_read32?BYTE=1BA6
+C:3FFE	0	usb_app.c	mode_key_poll	EXACT	c:mode_save=C:4026 d:?BI?USB_APP=000A d:v_1c8A=1C8A
+C:42CE	0	vendor_cmd_channel.c	hid_feature_in	EXACT	c:_flash_read_if_any=B1:DC5E c:_portb_write_block=C:52E6 c:_portb_write_block_4000=C:457C c:_sdram_read=C:43D6 c:_spi_read=B1:B654 d:?DT?VENDOR_CMD_CHANNEL=0024 d:?XD?VENDOR_CMD_CHANNEL=0000 d:?_flash_read_if_any?BYTE=1B51 d:?_sdram_read?BYTE=1B51 d:?_spi_read?BYTE=1178 d:cmd_buf=12C2 d:hid_mem_sel=0026 d:hid_spi_adr=0027 d:hid_spi_todo=0024 d:setup=0008
+C:43D6	0	vendor_cmd_channel.c	_sdram_read	EXACT	c:?C?LSTXDATA=C:18A4 c:_winWordRead=B1:C185 d:?XD?_SDRAM_READ?VENDOR_CMD_CHANNEL=1B51 d:?_sdram_read?BYTE=1B51
+C:4431	0	vendor_cmd_channel.c	hid_feature_out	EXACT	c:_flash_write=B1:B685 c:_portb_read_block_0=C:45A7 c:_portb_read_block_fb=C:60C4 c:_sdram_write=C:452B c:vendor_cmd_exec=C:47A9 d:?DT?VENDOR_CMD_CHANNEL=0024 d:?XD?VENDOR_CMD_CHANNEL=0000 d:?_flash_write?BYTE=115A d:?_sdram_write?BYTE=1B51 d:cmd_buf=12C2 d:hid_mem_sel=0026 d:hid_spi_adr=0027 d:hid_spi_todo=0024 d:setup=0008
+C:452B	0	vendor_cmd_channel.c	_sdram_write	EXACT	c:?C?LSTXDATA=C:18A4 c:_winWordWrite=B1:BDC2 d:?XD?_SDRAM_WRITE?VENDOR_CMD_CHANNEL=1B51 d:?_sdram_write?BYTE=1B51
+C:457C	0	vendor_cmd_channel.c	_portb_write_block_4000	EXACT	c:?C?CLDOPTR=C:13EF d:?XD?_PORTB_WRITE_BLOCK_4000?VENDOR_CMD_CHANNEL=1B51 d:?_portb_write_block_4000?BYTE=1B51
+C:45A7	0	vendor_cmd_channel.c	_portb_read_block_0	EXACT	c:?C?CSTOPTR=C:1461 d:?XD?_PORTB_READ_BLOCK_0?VENDOR_CMD_CHANNEL=1B51 d:?_portb_read_block_0?BYTE=1B51
+C:46B3	0	usb_ep0_control.c	req_set_address	EXACT	c:?C?LSTXDATA=C:18A4 c:_reg_read32_b=C:7297 c:_reg_write32_b=C:2F9D d:?XD?REQ_SET_ADDRESS?USB_EP0_CONTROL=1B51 d:?_reg_write32_b?BYTE=1EA0 d:?req_set_address?BYTE=1B51 d:ep0_stall=001A d:setup=0008 d:usb_state=0010
+C:4712	0	dwc3_gadget.c	dwc3_gadget_reset_interrupt	EXACT	c:?C?ILDOPTR=C:1541 c:?C?LSTXDATA=C:18A4 c:_dwc3_gadget_dctl_write_safe=C:71A9 c:_dwc3_stop_active_transfer=C:628B c:_reg_read32_b=C:7297 c:_reg_write32_b=C:2F9D c:dwc3_clear_stall_all_ep=C:649B d:?XD?DWC3_GADGET_RESET_INTERRUPT?DWC3_GADGET=1B51 d:?_reg_write32_b?BYTE=1EA0 d:?dwc3_gadget_reset_interrupt?BYTE=1B51 d:alt_aud=0034 d:alt_video=0033 d:dev_asleep=11BB d:dev_config=118F d:dwc=12B7 d:last_bus_evt=118E d:lpm_u1=12C0 d:lpm_u2=12C1
+C:47A4	0	usb_ep0_control.c	vendor_cmd_receive	EXACT	c:_portb_read_block_fb=C:60C4 c:vendor_cmd_exec=C:47A9 d:cmd_buf=12C2 d:setup=0008
+C:47A9	0	vendor_cmd_channel.c	vendor_cmd_exec	EXACT	c:?C?CCASE=C:1A23 c:?C?LMUL=C:1612 c:?C?LSHL=C:1776 c:?C?LSTKXDATA=C:18B0 c:?C?LSTXDATA=C:18A4 c:?C?ULSHR=C:1763 c:_cmd_unknown=C:0006 c:_flash_erase_block_checked=B1:A5E5 c:_flash_erase_sector_checked=B1:C509 c:_flash_write=B1:B685 c:_hw_store_b=C:4D74 c:_phy_read=B0:8B06 c:_phy_reg_write=B0:8F79 c:_portb_read32=C:3EEC c:_reg_read32_b=C:7297 c:_reg_write32_b=C:2F9D c:_serm_read16=B0:A5DE c:_serm_write16_muxed=B0:A647 c:_spi_read=B1:B654 c:_spin2=C:32E9 c:_winWordRead=B1:C185 c:_winWordWrite=B1:BDC2 c:flash_erase_chip_checked=B1:A562 c:flash_read_stream=C:78D3 c:flash_write_stream=C:7997 c:host_sfr_read=C:7727 c:host_sfr_write=C:7618 c:spi_flash_master_init=D:E678 c:spi_flash_size_bytes=B1:DBEA d:?DT?VENDOR_CMD_CHANNEL=0024 d:?XD?VENDOR_CMD_EXEC?VENDOR_CMD_CHANNEL=1B51 d:?_flash_write?BYTE=115A d:?_hw_store_b?BYTE=1B61 d:?_reg_write32_b?BYTE=1EA0 d:?_spi_read?BYTE=1178 d:?vendor_cmd_exec?BYTE=1B51 d:cmd_buf=12C2 d:erase_pending=001C d:hid_mem_sel=0026 d:hid_only=001B d:hid_spi_adr=0027 d:hid_spi_todo=0024
+C:4CB5	0	sfr_reg_window.c	_pb_write_desc	EXACT	c:?C?ULSHR=C:1763 d:?XD?_PB_WRITE_DESC?SFR_REG_WINDOW=10FC d:?_pb_write_desc?BYTE=10FC
+C:4D74	0	vendor_cmd_channel.c	_hw_store_b	EXACT	c:?C?ULSHR=C:1763 d:?XD?_HW_STORE_B?VENDOR_CMD_CHANNEL=1B61 d:?_hw_store_b?BYTE=1B61
+C:4D99	0	sfr_reg_window.c	_reg_write32	EXACT	c:?C?ULSHR=C:1763 d:?XD?_REG_WRITE32?SFR_REG_WINDOW=1BA6 d:?_reg_write32?BYTE=1BA6
+C:4DC3	0	dwc3_core.c	dwc3_event_buffers_setup	EXACT	c:?C?ILDOPTR=C:1541 c:?C?LLDOPTR=C:17A9 c:?C?LSTKXDATA=C:18B0 c:?C?LSTXDATA=C:18A4 c:_reg_write32=C:4D99 d:?_reg_write32?BYTE=1BA6 d:dwc=12B7
+C:4E34	0	dwc3_core.c	dwc3_core_init	EXACT	c:?C?CSTOPTR=C:1461 c:?C?LLDPTR=C:1789 c:?C?LSTKXDATA=C:18B0 c:?C?LSTXDATA=C:18A4 c:?C?ULSHR=C:1763 c:_reg_read32=C:3F53 c:_reg_write32=C:4D99 c:dwc3_core_soft_reset=C:374F c:dwc3_event_buffers_setup=C:4DC3 d:?XD?DWC3_CORE_INIT?DWC3_CORE=1B98 d:?_reg_write32?BYTE=1BA6 d:?dwc3_core_init?BYTE=1B98 d:dwc=12B7
+C:4ECD	0	dwc3_core.c	dwc3_set_prtcap_device	EXACT	c:?C?LSTXDATA=C:18A4 c:_reg_read32=C:3F53 c:_reg_write32=C:4D99 d:?XD?DWC3_SET_PRTCAP_DEVICE?DWC3_CORE=1B98 d:?_reg_write32?BYTE=1BA6 d:?dwc3_set_prtcap_device?BYTE=1B98
+C:4EFC	0	dwc3_core.c	dwc3_gusb3pipectl_suspend	EXACT	c:?C?LSTXDATA=C:18A4 c:_reg_read32=C:3F53 c:_reg_write32=C:4D99 d:?XD?DWC3_GUSB3PIPECTL_SUSPEND?DWC3_CORE=1B98 d:?_reg_write32?BYTE=1BA6 d:?dwc3_gusb3pipectl_suspend?BYTE=1B98
+C:4F1B	0	dwc3_core.c	usb_core_init	EXACT	c:?C?ISTOPTR=C:15E5 c:__dwc3_gadget_start=C:6C05 c:_init_pair=C:6FCC c:dwc3_cache_hwparams=C:6FAC c:dwc3_core_init=C:4E34 c:dwc3_gadget_init=C:6D7E c:dwc3_gusb3pipectl_suspend=C:4EFC c:dwc3_set_prtcap_device=C:4ECD c:usb_ctx_init=C:6B46 d:dwc=12B7
+C:4F51	0	dwc3_gadget.c	dwc3_gadget_set_speed	EXACT	c:?C?CLDOPTR=C:13EF c:?C?LSTXDATA=C:18A4 c:_reg_read32=C:3F53 c:_reg_write32=C:4D99 d:?XD?DWC3_GADGET_SET_SPEED?DWC3_GADGET=1B98 d:?_reg_write32?BYTE=1BA6 d:?dwc3_gadget_set_speed?BYTE=1B98 d:dwc=12B7
+C:5000	0	uvc_uac_requests.c	hdcp_default_keys	EXACT	c:_hdcp_keys_set=B1:CFE7 d:?_hdcp_keys_set?BYTE=1B8D
+C:5013	0	uvc_uac_requests.c	uvc_pu_set_cur	EXACT	c:_portb_read_block_fb=C:60C4 d:?XD?UVC_PU_SET_CUR?UVC_UAC_REQUESTS=1B51 d:?XD?UVC_UAC_REQUESTS=1123 d:?uvc_pu_set_cur?BYTE=1B51 d:ep0_payload=1302 d:ep0_stall=001A d:pu_brightness=1165 d:pu_contrast=116B d:pu_dirty=0035 d:pu_hue=1167 d:pu_sat=1169 d:setup=0008
+C:50BB	0	uvc_uac_requests.c	uvc_vc_get_cur	EXACT	c:_portb_write_block=C:52E6 d:?XD?UVC_UAC_REQUESTS=1123 d:ep0_payload=1302 d:ep0_stall=001A d:pu_brightness=1165 d:pu_contrast=116B d:pu_hue=1167 d:pu_sat=1169 d:setup=0008
+C:5172	0	uvc_vs_probe.c	uvc_vs_probe_reply	EXACT	c:?C?CLDOPTR=C:13EF c:?C?LIMUL=C:1AB6 c:?C?LMUL=C:1612 c:?C?LSTXDATA=C:18A4 c:?C?ULDIV=C:169D c:?C?ULSHR=C:1763 c:_portb_write_block=C:52E6 d:?DT?UVC_VS_PROBE_REPLY?UVC_VS_PROBE=001A d:?XD?UVC_VS_PROBE_REPLY?UVC_VS_PROBE=1B51 d:?uvc_vs_probe_reply?BYTE=1B51 d:cur_format=0030 d:cur_frame=0031 d:dev_config=118F d:dwc=12B7 d:ep0_payload=1302 d:ep0_stall=001A d:frames_mjpeg_hs=0613 d:frames_mjpeg_ss=05A3 d:frames_nv12_hs=05FB d:frames_nv12_ss=0587 d:frames_rgb24_hs=0607 d:frames_rgb24_ss=0597 d:frames_yuy2_hs=05CF d:frames_yuy2_ss=055F d:iso_mult=004B d:setup=0008 d:vs_probe=1329
+C:52E6	0	sfr_reg_window.c	_portb_write_block	EXACT	c:?C?CLDOPTR=C:13EF d:?XD?_PORTB_WRITE_BLOCK?SFR_REG_WINDOW=1B5C d:?_portb_write_block?BYTE=1B5C
+C:5318	0	usb_ep0_control.c	usb_get_descriptor	EXACT	c:?C?CLDOPTR=C:13EF c:_portb_write_block=C:52E6 d:?XD?USB_GET_DESCRIPTOR?USB_EP0_CONTROL=1B51 d:?usb_get_descriptor?BYTE=1B51 d:bos_desc=0643 d:config_desc=1350 d:config_length=1320 d:dev_qual_desc=0659 d:device_desc_hs=1DCA d:device_desc_ss=1DDC d:dwc=12B7 d:ep0_stall=001A d:hid_report_alt=066D d:hid_report_vs=0684 d:other_speed_cfg=0C27 d:product_name_usb2=2898 d:product_name_usb3_str2=264F d:setup=0008 d:str_audio_ss=201C d:str_audio_usb2=2176 d:str_langid=063F d:str_mfg=1E60 d:str_stock_serial_ss=1DA6 d:str_stock_serial_usb2=1DB8
+C:559F	0	uvc_uac_requests.c	uac_get_cur	EXACT	c:_portb_write_block=C:52E6 c:audio_mute_get=B1:D3AD d:ep0_payload=1302 d:setup=0008
+C:5600	0	usb_ep0_control.c	class_get_cur_route	EXACT	c:uac_get_cur=C:559F c:uvc_vc_get_cur=C:50BB c:uvc_vs_probe_reply=C:5172 d:dev_config=118F d:setup=0008
+C:561C	0	uvc_uac_requests.c	uac_get_res	EXACT	c:_portb_write_block=C:52E6 d:ep0_payload=1302 d:ep0_stall=001A d:setup=0008
+C:563B	0	usb_ep0_control.c	audio_fu_get_res	EXACT	c:_portb_write_block=C:52E6 d:ep0_payload=1302 d:ep0_stall=001A d:setup=0008
+C:5666	0	usb_ep0_control.c	ac_get_max	EXACT	c:_portb_write_block=C:52E6 d:ep0_payload=1302 d:ep0_stall=001A d:setup=0008
+C:5686	0	uvc_uac_requests.c	uac_get_max	EXACT	c:_portb_write_block=C:52E6 d:ep0_payload=1302 d:ep0_stall=001A d:setup=0008
+C:56A6	0	usb_ep0_control.c	class_get_max_route	EXACT	c:ac_get_max=C:5666 c:uvc_vs_probe_reply=C:5172 c:vc_get_max=C:5832 d:dev_config=118F d:setup=0008
+C:56C3	0	usb_ep0_control.c	usb_setup	EXACT	c:?C?CLDOPTR=C:13EF c:audio_fu_request=C:5794 c:class_get_cur_route=C:5600 c:class_get_def_route=C:6051 c:class_get_info_route=C:5930 c:class_get_len_route=C:7DB0 c:class_get_max_route=C:56A6 c:class_get_min_route=C:7D91 c:class_get_res_route=C:58C3 c:cmd_ignore=C:000A c:hid_class_request=C:7B57 c:req_set_address=C:46B3 c:usb_clear_feature=C:6411 c:usb_get_configuration=C:7BE6 c:usb_get_descriptor=C:5318 c:usb_get_interface=C:7C11 c:usb_get_status=C:67EE c:usb_set_configuration=C:5E20 c:usb_set_feature=C:6A72 c:usb_set_interface=C:7C5C d:dev_config=118F d:dwc=12B7 d:ep0_stall=001A d:hid_only=001B d:setup=0008
+C:5794	0	usb_ep0_control.c	audio_fu_request	EXACT	c:audio_fu_get_min=C:57B3 c:audio_fu_get_res=C:563B c:class_get_cur=C:7BAC c:uac_get_max=C:5686 d:ep0_stall=001A d:setup=0008
+C:57B3	0	usb_ep0_control.c	audio_fu_get_min	EXACT	c:_portb_write_block=C:52E6 d:ep0_payload=1302 d:ep0_stall=001A d:setup=0008
+C:57E4	0	uvc_uac_requests.c	vc_get_min	EXACT	c:_portb_write_block=C:52E6 d:ep0_payload=1302 d:ep0_stall=001A d:setup=0008
+C:5832	0	usb_ep0_control.c	vc_get_max	EXACT	c:_portb_write_block=C:52E6 d:ep0_payload=1302 d:ep0_stall=001A d:setup=0008
+C:5880	0	uvc_uac_requests.c	vc_get_res	EXACT	c:_portb_write_block=C:52E6 d:ep0_payload=1302 d:ep0_stall=001A d:setup=0008
+C:58C3	0	usb_ep0_control.c	class_get_res_route	EXACT	c:uac_get_res=C:561C c:vc_get_res=C:5880 d:dev_config=118F d:setup=0008
+C:58D7	0	uvc_uac_requests.c	uvc_vc_get_info	EXACT	c:_portb_write_block=C:52E6 d:ep0_payload=1302 d:ep0_stall=001A d:setup=0008
+C:5930	0	usb_ep0_control.c	class_get_info_route	EXACT	c:uvc_vc_get_info=C:58D7 d:dev_config=118F d:setup=0008
+C:593A	0	uvc_uac_requests.c	vc_get_len	EXACT	c:_portb_write_block=C:52E6 d:ep0_payload=1302 d:ep0_stall=001A d:setup=0008
+C:59AA	0	usb_uvc_stream.c	_uvc_stream_start	EXACT	c:?C?CLDOPTR=C:13EF c:?C?ILDPTR=C:1516 c:?C?IMUL=C:1483 c:?C?LLDOPTR0=C:1833 c:?C?LSTKXDATA=C:18B0 c:?C?LSTOPTR=C:17F3 c:?C?PLDOPTR=C:199A c:___dwc3_gadget_kick_transfer=C:5D3E c:___dwc3_prepare_one_trb=C:3D04 c:_streamer_sfr_mode=C:7437 d:?XD?_UVC_STREAM_START?USB_UVC_STREAM=1B55 d:?___dwc3_prepare_one_trb?BYTE=1B5C d:?_uvc_stream_start?BYTE=1B55 d:dev_config=118F d:dwc=12B7 d:iso_mult=004B d:stream_live=12B2
+C:5B78	0	usb_uvc_stream.c	_uvc_ep_program	EXACT	c:?C?CLDOPTR=C:13EF c:?C?IMUL=C:1483 c:?C?LLDOPTR0=C:1833 c:?C?LSTKXDATA=C:18B0 c:?C?LSTOPTR=C:17F3 c:?C?LSTXDATA=C:18A4 c:?C?PLDOPTR=C:199A c:___dwc3_gadget_kick_transfer=C:5D3E c:___dwc3_prepare_one_trb=C:3D04 d:?XD?_UVC_EP_PROGRAM?USB_UVC_STREAM=1B51 d:?___dwc3_prepare_one_trb?BYTE=1B5C d:?_uvc_ep_program?BYTE=1B51 d:dev_config=118F d:dwc=12B7
+C:5CCA	0	usb_uvc_stream.c	usb_stream_arm	EXACT	c:?C?LSTKXDATA=C:18B0 c:___dwc3_gadget_kick_transfer=C:5D3E c:___dwc3_prepare_one_trb=C:3D04 d:?___dwc3_prepare_one_trb?BYTE=1B5C d:dev_config=118F d:stream_live=12B2
+C:5D3E	0	dwc3_gadget.c	___dwc3_gadget_kick_transfer	EXACT	c:?C?CLDOPTR=C:13EF c:?C?ILDOPTR=C:1541 c:?C?LLDOPTR=C:17A9 c:?C?LSHL=C:1776 c:?C?LSTKXDATA=C:18B0 c:?C?LSTXDATA=C:18A4 c:?C?MEMSET=C:1AE3 c:?C?PLDOPTR=C:199A c:_dwc3_send_gadget_ep_cmd=C:2C7C c:_reg_write32_b=C:2F9D d:?XD?___DWC3_GADGET_KICK_TRANSFER?DWC3_GADGET=1008 d:?___dwc3_gadget_kick_transfer?BYTE=1008 d:?_dwc3_send_gadget_ep_cmd?BYTE=10EA d:?_reg_write32_b?BYTE=1EA0 d:dwc=12B7
+C:5E20	0	usb_ep0_control.c	usb_set_configuration	EXACT	c:?C?CLDOPTR=C:13EF c:?C?ILDOPTR=C:1541 c:?C?LSTKXDATA=C:18B0 c:?C?LSTXDATA=C:18A4 c:___dwc3_gadget_ep_disable=C:5F04 c:___dwc3_gadget_ep_enable=C:290E c:___dwc3_gadget_ep_set_halt=C:6398 c:___dwc3_gadget_kick_transfer=C:5D3E c:___dwc3_prepare_one_trb=C:3D04 c:_reg_read32_b=C:7297 c:_reg_write32_b=C:2F9D c:_uvc_stream_start=C:59AA d:?XD?USB_SET_CONFIGURATION?USB_EP0_CONTROL=1B51 d:?___dwc3_gadget_ep_enable?BYTE=1083 d:?___dwc3_prepare_one_trb?BYTE=1B5C d:?_reg_write32_b?BYTE=1EA0 d:?usb_set_configuration?BYTE=1B51 d:alt_video=0033 d:dev_config=118F d:dwc=12B7 d:ep0_stall=001A d:reenum_if_usb2=11BA d:setup=0008 d:stream_live=12B2 d:usb_state=0010
+C:5F04	0	dwc3_gadget.c	___dwc3_gadget_ep_disable	EXACT	c:?C?CLDOPTR=C:13EF c:?C?CSTOPTR=C:1461 c:___dwc3_gadget_ep_set_halt=C:6398 c:_dwc3_stop_active_transfer=C:628B d:?XD?___DWC3_GADGET_EP_DISABLE?DWC3_GADGET=1B55 d:?___dwc3_gadget_ep_disable?BYTE=1B55 d:dwc=12B7
+C:5F69	0	usb_device_ctrl.c	_dwc3_wIndex_to_dep	EXACT	c:?C?CLDOPTR=C:13EF c:_usb_ep_slot=C:6ADD d:dwc=12B7
+C:6003	0	uvc_uac_requests.c	uvc_pu_get_def	EXACT	c:_portb_write_block=C:52E6 d:ep0_payload=1302 d:ep0_stall=001A d:setup=0008
+C:6051	0	usb_ep0_control.c	class_get_def_route	EXACT	c:uvc_pu_get_def=C:6003 c:uvc_vs_get=C:6064 d:dev_config=118F d:setup=0008
+C:6064	0	uvc_vs_probe.c	uvc_vs_get	EXACT	c:?C?CLDOPTR=C:13EF c:_portb_write_block=C:52E6 d:dwc=12B7 d:ep0_stall=001A d:setup=0008 d:vs_probe_highspeed=2778 d:vs_probe_superspeed=275E
+C:60C4	0	sfr_reg_window.c	_portb_read_block_fb	EXACT	c:?C?CSTOPTR=C:1461 d:?XD?_PORTB_READ_BLOCK_FB?SFR_REG_WINDOW=1B59 d:?_portb_read_block_fb?BYTE=1B59
+C:60F8	0	uvc_vs_probe.c	set_sel_data_drop	EXACT	c:_portb_read_block_fb=C:60C4 d:?XD?SET_SEL_DATA_DROP?UVC_VS_PROBE=1B51 d:?set_sel_data_drop?BYTE=1B51
+C:6100	0	uvc_vs_probe.c	class_set_cur_route	EXACT	c:uac_set_cur=C:6091 c:uvc_pu_set_cur=C:5013 c:uvc_vs_probe_set=C:611D d:dev_config=118F d:setup=0008
+C:611D	0	uvc_vs_probe.c	uvc_vs_probe_set	EXACT	c:?C?CLDOPTR=C:13EF c:_portb_read_block_fb=C:60C4 c:fps_apply=C:7840 c:usb_stream_packet_size_update=C:78BA d:?DT?UVC_VS_PROBE_SET?UVC_VS_PROBE=001A d:?XD?UVC_VS_PROBE_SET?UVC_VS_PROBE=1B51 d:?uvc_vs_probe_set?BYTE=1B51 d:cur_format=0030 d:cur_frame=0031 d:dev_config=118F d:dwc=12B7 d:ep0_payload=1302 d:setup=0008 d:vs_dirty=0036 d:vs_probe=1329
+C:6197	0	usb_ep0_control.c	ep0_setup	EXACT	c:?C?CLDOPTR=C:13EF c:class_set_cur_route=C:6100 c:ep0_finish=C:6222 c:hid_class_req=C:7B95 c:set_sel_data_thunk=C:000E d:dev_config=118F d:dwc=12B7 d:ep0_stall=001A d:hid_only=001B d:setup=0008
+C:61DE	0	uvc_uac_requests.c	ac_get_min	EXACT	c:_portb_write_block=C:52E6 d:ep0_payload=1302 d:ep0_stall=001A d:setup=0008
+C:6208	0	usb_device_ctrl.c	dwc3_ep0_complete_data	EXACT	c:?C?CSTOPTR=C:1461 c:ep0_setup=C:6197 d:?XD?USB_DEVICE_CTRL=1ECE d:dwc=12B7 d:ep0_had_data_stage=1ECE d:evt_ep_number=0016
+C:6222	0	usb_ep0_control.c	ep0_finish	EXACT	c:_portb_read_block_fb=C:60C4 d:ep0_payload=1302 d:ep0_stall=001A d:setup=0008
+C:6249	0	usb_device_ctrl.c	dwc3_ep0_xfer_complete	EXACT	c:?C?CLDOPTR=C:13EF c:?C?CLDPTR=C:13D6 c:?C?CSTPTR=C:144F c:dwc3_ep0_complete_data=C:6208 c:dwc3_ep0_complete_status=C:6B94 c:dwc3_ep0_inspect_setup=C:6E09 d:?XD?USB_DEVICE_CTRL=1ECE d:dwc=12B7 d:ep0_had_data_stage=1ECE d:evt_ep_number=0016
+C:628B	0	dwc3_gadget.c	_dwc3_stop_active_transfer	EXACT	c:?C?CLDOPTR=C:13EF c:?C?CLDPTR=C:13D6 c:?C?CSTOPTR=C:1461 c:?C?CSTPTR=C:144F c:?C?LSHL=C:1776 c:?C?LSTKXDATA=C:18B0 c:?C?LSTXDATA=C:18A4 c:?C?MEMSET=C:1AE3 c:_dwc3_send_gadget_ep_cmd=C:2C7C d:?XD?_DWC3_STOP_ACTIVE_TRANSFER?DWC3_GADGET=1B59 d:?_dwc3_send_gadget_ep_cmd?BYTE=10EA d:?_dwc3_stop_active_transfer?BYTE=1B59 d:dwc=12B7
+C:6365	0	usb_device_ctrl.c	dwc3_ep0_interrupt	EXACT	c:?C?CLDPTR=C:13D6 c:?C?CSTOPTR=C:1461 c:?C?CSTPTR=C:144F c:dwc3_ep0_xfer_complete=C:6249 c:dwc3_ep0_xfernotready=C:66FE d:cur_event=0011 d:dwc=12B7 d:evt_ep_number=0016 d:evt_kind=0015
+C:6398	0	dwc3_gadget.c	___dwc3_gadget_ep_set_halt	EXACT	c:?C?CLDOPTR=C:13EF c:?C?CLDPTR=C:13D6 c:?C?CSTPTR=C:144F c:?C?LSTKXDATA=C:18B0 c:?C?MEMSET=C:1AE3 c:_dwc3_send_clear_stall_ep_cmd=C:64EA c:_dwc3_send_gadget_ep_cmd=C:2C7C d:?XD?___DWC3_GADGET_EP_SET_HALT?DWC3_GADGET=1B59 d:?___dwc3_gadget_ep_set_halt?BYTE=1B59 d:?_dwc3_send_gadget_ep_cmd?BYTE=10EA d:dwc=12B7
+C:6411	0	usb_ep0_control.c	usb_clear_feature	EXACT	c:?C?CLDOPTR=C:13EF c:?C?CLDPTR=C:13D6 c:?C?CSTOPTR=C:1461 c:?C?CSTPTR=C:144F c:___dwc3_gadget_ep_set_halt=C:6398 c:_dwc3_ep0_handle_feature=C:68F7 c:_dwc3_stop_active_transfer=C:628B c:_uvc_stream_start=C:59AA c:video_path_stop=C:75AC d:?XD?USB_EP0_CONTROL=1EC3 d:dev_config=118F d:dwc=12B7 d:ep0_stall=001A d:int1_tick_count=0053 d:setup=0008 d:stream_live=12B2 d:vs_halt_clear_again=12BC d:vs_halted=1EC4
+C:649B	0	dwc3_gadget.c	dwc3_clear_stall_all_ep	EXACT	c:?C?CLDOPTR=C:13EF c:?C?CLDPTR=C:13D6 c:?C?CSTPTR=C:144F c:_dwc3_send_clear_stall_ep_cmd=C:64EA d:?XD?DWC3_CLEAR_STALL_ALL_EP?DWC3_GADGET=1B55 d:?dwc3_clear_stall_all_ep?BYTE=1B55 d:dwc=12B7
+C:64EA	0	dwc3_gadget.c	_dwc3_send_clear_stall_ep_cmd	EXACT	c:?C?CLDOPTR=C:13EF c:?C?LSTKXDATA=C:18B0 c:?C?LSTXDATA=C:18A4 c:?C?MEMSET=C:1AE3 c:_dwc3_send_gadget_ep_cmd=C:2C7C d:?XD?_DWC3_SEND_CLEAR_STALL_EP_CMD?DWC3_GADGET=1B6B d:?_dwc3_send_clear_stall_ep_cmd?BYTE=1B6B d:?_dwc3_send_gadget_ep_cmd?BYTE=10EA d:dwc=12B7
+C:6557	0	dwc3_gadget.c	_dwc3_gadget_start_config	EXACT	c:?C?LSTXDATA=C:18A4 c:?C?MEMSET=C:1AE3 c:_dwc3_gadget_set_xfer_resource=C:65A3 c:_dwc3_send_gadget_ep_cmd=C:2C7C d:?XD?_DWC3_GADGET_START_CONFIG?DWC3_GADGET=110E d:?_dwc3_gadget_start_config?BYTE=110E d:?_dwc3_send_gadget_ep_cmd?BYTE=10EA
+C:65A3	0	dwc3_gadget.c	_dwc3_gadget_set_xfer_resource	EXACT	c:?C?LSTKXDATA=C:18B0 c:?C?MEMSET=C:1AE3 c:_dwc3_send_gadget_ep_cmd=C:2C7C d:?XD?_DWC3_GADGET_SET_XFER_RESOURCE?DWC3_GADGET=1126 d:?_dwc3_gadget_set_xfer_resource?BYTE=1126 d:?_dwc3_send_gadget_ep_cmd?BYTE=10EA
+C:65DE	0	usb_device_ctrl.c	_dwc3_ep0_start_trans	EXACT	c:?C?CLDOPTR=C:13EF c:?C?CSTOPTR=C:1461 c:?C?LSTKXDATA=C:18B0 c:?C?LSTXDATA=C:18A4 c:?C?MEMSET=C:1AE3 c:?C?PLDPTR=C:192B c:_dwc3_send_gadget_ep_cmd=C:2C7C d:?XD?_DWC3_EP0_START_TRANS?USB_DEVICE_CTRL=1133 d:?_dwc3_ep0_start_trans?BYTE=1133 d:?_dwc3_send_gadget_ep_cmd?BYTE=10EA d:dwc=12B7
+C:6643	0	usb_uvc_stream.c	usb_ep_event	EXACT	c:?C?CLDOPTR=C:13EF c:?C?CLDPTR=C:13D6 c:?C?CSTOPTR=C:1461 c:?C?CSTPTR=C:144F c:dwc3_ep0_interrupt=C:6365 c:ep_xfer_not_ready=C:74F9 c:int_ep_arm=C:7536 c:usb_stream_arm=C:5CCA d:cur_event=0011 d:dwc=12B7 d:evt_ep_number=0016 d:evt_kind=0015 d:evt_sub=0017 d:stream_live=12B2
+C:66DD	0	dwc3_gadget.c	_ep_stop_active_transfer	EXACT	c:_dwc3_stop_active_transfer=C:628B
+C:66F4	0	housekeeping_and_timer0.c	usb_event_dispatch	EXACT	c:dwc3_gadget_interrupt=C:755B c:usb_ep_event=C:6643 d:cur_event=0011
+C:66FE	0	usb_device_ctrl.c	dwc3_ep0_xfernotready	EXACT	c:_dwc3_ep0_start_control_status=C:670C d:ep0_stall=001A d:evt_ep_number=0016 d:evt_sub=0017
+C:670C	0	usb_device_ctrl.c	_dwc3_ep0_start_control_status	EXACT	c:?C?CLDOPTR=C:13EF c:?C?LSTKXDATA=C:18B0 c:?C?LSTXDATA=C:18A4 c:_dwc3_ep0_prepare_one_trb=C:71D8 c:_dwc3_ep0_start_trans=C:65DE d:?XD?_DWC3_EP0_START_CONTROL_STATUS?USB_DEVICE_CTRL=1B51 d:?_dwc3_ep0_prepare_one_trb?BYTE=10A3 d:?_dwc3_ep0_start_control_status?BYTE=1B51 d:dwc=12B7
+C:6758	0	usb_device_ctrl.c	_dwc3_gadget_set_test_mode	EXACT	c:?C?ILDOPTR=C:1541 c:?C?LSTXDATA=C:18A4 c:_reg_read32_b=C:7297 c:_reg_write32_b=C:2F9D d:?XD?_DWC3_GADGET_SET_TEST_MODE?USB_DEVICE_CTRL=1B51 d:?_dwc3_gadget_set_test_mode?BYTE=1B51 d:?_reg_write32_b?BYTE=1EA0 d:dwc=12B7
+C:67EE	0	usb_ep0_control.c	usb_get_status	EXACT	c:_dwc3_ep0_handle_status=C:67F0 d:setup=0008
+C:67F0	2	usb_device_ctrl.c	_dwc3_ep0_handle_status	EXACT	c:?C?CLDOPTR=C:13EF c:?C?CLDPTR=C:13D6 c:?C?COPY=C:13B0 c:?C?ILDOPTR=C:1541 c:?C?LSTXDATA=C:18A4 c:_dwc3_wIndex_to_dep=C:5F69 c:_portb_write_block=C:52E6 c:_reg_read32_b=C:7297 d:?CO?USB_DEVICE_CTRL=27F8 d:?XD?_DWC3_EP0_HANDLE_STATUS?USB_DEVICE_CTRL=1B51 d:?_dwc3_ep0_handle_status?BYTE=1B51 d:dwc=12B7 d:lpm_u1=12C0 d:lpm_u2=12C1
+C:6899	0	usb_device_ctrl.c	_dwc3_ep0_handle_endpoint	EXACT	c:?C?CLDOPTR=C:13EF c:?C?ILDOPTR=C:1541 c:___dwc3_gadget_ep_set_halt=C:6398 c:_dwc3_wIndex_to_dep=C:5F69 c:_usb_ep_slot=C:6ADD d:?XD?_DWC3_EP0_HANDLE_ENDPOINT?USB_DEVICE_CTRL=1B56 d:?_dwc3_ep0_handle_endpoint?BYTE=1B56
+C:68F7	0	usb_device_ctrl.c	_dwc3_ep0_handle_feature	EXACT	c:?C?CLDPTR=C:13D6 c:_dwc3_ep0_handle_device=C:695C c:_dwc3_ep0_handle_endpoint=C:6899 c:_dwc3_ep0_handle_intf=C:694D d:?XD?_DWC3_EP0_HANDLE_FEATURE?USB_DEVICE_CTRL=1B51 d:?_dwc3_ep0_handle_feature?BYTE=1B51
+C:694D	0	usb_device_ctrl.c	_dwc3_ep0_handle_intf	EXACT	c:?C?ILDOPTR=C:1541 d:?XD?_DWC3_EP0_HANDLE_INTF?USB_DEVICE_CTRL=1B56 d:?_dwc3_ep0_handle_intf?BYTE=1B56
+C:695C	0	usb_device_ctrl.c	_dwc3_ep0_handle_device	EXACT	c:?C?ILDOPTR=C:1541 c:?C?LSTXDATA=C:18A4 c:_dwc3_ep0_handle_test=C:69E5 c:_dwc3_ep0_handle_u1=C:6A7F c:_dwc3_ep0_handle_u2=C:6AAE d:?XD?_DWC3_EP0_HANDLE_DEVICE?USB_DEVICE_CTRL=1B56 d:?_dwc3_ep0_handle_device?BYTE=1B56 d:?_dwc3_ep0_handle_test?BYTE=1B5B
+C:69E5	0	usb_device_ctrl.c	_dwc3_ep0_handle_test	EXACT	c:?C?CSTOPTR=C:1461 c:?C?LCASE=C:1A76 c:?C?LSTXDATA=C:18A4 c:?C?ULCMP=C:1752 c:?C?ULSHR=C:1763 d:?XD?_DWC3_EP0_HANDLE_TEST?USB_DEVICE_CTRL=1B5B d:?_dwc3_ep0_handle_test?BYTE=1B5B d:dwc=12B7
+C:6A72	0	usb_ep0_control.c	usb_set_feature	EXACT	c:_dwc3_ep0_handle_feature=C:68F7 d:ep0_stall=001A d:setup=0008
+C:6A7F	0	usb_device_ctrl.c	_dwc3_ep0_handle_u1	EXACT	c:?C?CLDOPTR=C:13EF d:dwc=12B7 d:lpm_u1=12C0 d:usb_state=0010
+C:6AAE	0	usb_device_ctrl.c	_dwc3_ep0_handle_u2	EXACT	c:?C?CLDOPTR=C:13EF d:dwc=12B7 d:lpm_u2=12C1 d:usb_state=0010
+C:6ADD	0	usb_device_ctrl.c	_usb_ep_slot	EXACT	d:?XD?_USB_EP_SLOT?USB_DEVICE_CTRL=1B5C d:?_usb_ep_slot?BYTE=1B5C d:dev_config=118F
+C:6B46	0	dwc3_core.c	usb_ctx_init	EXACT	c:?C?CSTOPTR=C:1461 d:dev_config=118F d:dwc=12B7 d:dwc3_controller=11BC
+C:6B94	0	usb_device_ctrl.c	dwc3_ep0_complete_status	EXACT	c:?C?CLDOPTR=C:13EF c:?C?CSTOPTR=C:1461 c:_dwc3_gadget_set_test_mode=C:6758 c:dwc3_ep0_out_start=C:6BBF d:?XD?USB_DEVICE_CTRL=1ECE d:dwc=12B7 d:ep0_had_data_stage=1ECE
+C:6BBF	0	usb_device_ctrl.c	dwc3_ep0_out_start	EXACT	c:?C?LSTKXDATA=C:18B0 c:_dwc3_ep0_prepare_one_trb=C:71D8 c:_dwc3_ep0_start_trans=C:65DE d:?_dwc3_ep0_prepare_one_trb?BYTE=10A3
+C:6BE7	0	usb_device_ctrl.c	dwc3_ep0_stall_and_restart	EXACT	c:?C?CSTOPTR=C:1461 c:___dwc3_gadget_ep_set_halt=C:6398 c:dwc3_ep0_out_start=C:6BBF d:dwc=12B7
+C:6C05	0	dwc3_gadget.c	__dwc3_gadget_start	EXACT	c:?C?CLDOPTR=C:13EF c:?C?CSTOPTR=C:1461 c:?C?ILDOPTR=C:1541 c:?C?LSTKXDATA=C:18B0 c:___dwc3_gadget_ep_enable=C:290E c:_dwc3_gadget_init_endpoints=C:6D4E c:_dwc3_gadget_run_stop=C:6C6E c:_reg_write32=C:4D99 c:dwc3_ep0_out_start=C:6BBF c:dwc3_gadget_enable_irq=C:6F91 d:?___dwc3_gadget_ep_enable?BYTE=1083 d:?_reg_write32?BYTE=1BA6 d:dwc=12B7
+C:6C6E	0	dwc3_gadget.c	_dwc3_gadget_run_stop	EXACT	c:?C?CLDOPTR=C:13EF c:?C?IILDX=C:14EA c:?C?LSTXDATA=C:18A4 c:_reg_read32=C:3F53 c:_reg_write32=C:4D99 d:?XD?_DWC3_GADGET_RUN_STOP?DWC3_GADGET=1B98 d:?_dwc3_gadget_run_stop?BYTE=1B98 d:?_reg_write32?BYTE=1BA6 d:dwc=12B7
+C:6D4E	0	dwc3_gadget.c	_dwc3_gadget_init_endpoints	EXACT	c:_dwc3_gadget_init_endpoint=C:7085 d:?XD?_DWC3_GADGET_INIT_ENDPOINTS?DWC3_GADGET=1EB9 d:?_dwc3_gadget_init_endpoints?BYTE=1EB9
+C:6D7E	0	dwc3_gadget.c	dwc3_gadget_init	EXACT	c:?C?CLDOPTR=C:13EF c:?C?CSTOPTR=C:1461 c:?C?PSTPTR=C:194B c:_dwc3_gadget_init_endpoints=C:6D4E c:_trb_pool_base=C:6DBC c:dwc3_gadget_set_speed=C:4F51 d:dwc=12B7
+C:6DBC	0	dwc3_gadget.c	_trb_pool_base	EXACT	
+C:6E09	0	usb_device_ctrl.c	dwc3_ep0_inspect_setup	EXACT	c:?C?CLDOPTR=C:13EF c:?C?CSTOPTR=C:1461 c:dwc3_ep0_stall_and_restart=C:6BE7 c:ep0_vendor_mode_request=C:6E70 c:usb_setup=C:56C3 c:usb_setup_fetch=C:74AE d:dwc=12B7 d:ep0_stall=001A d:setup=0008
+C:6E70	0	usb_device_ctrl.c	ep0_vendor_mode_request	EXACT	c:?C?CLDOPTR=C:13EF c:?C?ILDOPTR=C:1541 c:?C?LSTKXDATA=C:18B0 c:?C?LSTXDATA=C:18A4 c:_ep0_data_stage_submit=C:6F19 d:?_ep0_data_stage_submit?BYTE=1B51 d:dev_config=118F d:dwc=12B7 d:setup=0008
+C:6F19	0	usb_device_ctrl.c	_ep0_data_stage_submit	EXACT	c:?C?LSTKXDATA=C:18B0 c:?C?LSTXDATA=C:18A4 c:_dwc3_ep0_prepare_one_trb=C:71D8 c:_dwc3_ep0_start_trans=C:65DE d:?XD?_EP0_DATA_STAGE_SUBMIT?USB_DEVICE_CTRL=1B51 d:?_dwc3_ep0_prepare_one_trb?BYTE=10A3 d:?_ep0_data_stage_submit?BYTE=1B51
+C:6F91	0	dwc3_gadget.c	dwc3_gadget_enable_irq	EXACT	c:?C?LSTKXDATA=C:18B0 c:?C?LSTXDATA=C:18A4 c:_reg_write32=C:4D99 d:?XD?DWC3_GADGET_ENABLE_IRQ?DWC3_GADGET=1B98 d:?_reg_write32?BYTE=1BA6 d:?dwc3_gadget_enable_irq?BYTE=1B98
+C:6FAC	0	dwc3_core.c	dwc3_cache_hwparams	EXACT	c:?C?LSTPTR=C:17D9 c:_reg_read32=C:3F53 d:?XD?DWC3_CACHE_HWPARAMS?DWC3_CORE=1B98 d:?dwc3_cache_hwparams?BYTE=1B98 d:dwc=12B7
+C:6FCC	0	dwc3_core.c	_init_pair	EXACT	c:?C?LSTKOPTR=C:18FB c:?C?LSTKPTR=C:18E1
+C:6FDE	0	dwc3_gadget.c	_ep_usb_number	EXACT	d:dev_config=118F
+C:7021	0	dwc3_gadget.c	_dwc3_gadget_init_control_endpoint	EXACT	c:?C?CSTOPTR=C:1461 c:?C?ISTOPTR=C:15E5 c:?C?PLDPTR=C:192B c:?C?PSTOPTR=C:19CA d:?XD?_DWC3_GADGET_INIT_CONTROL_ENDPOINT?DWC3_GADGET=1EBF d:?_dwc3_gadget_init_control_endpoint?BYTE=1EBF d:dwc=12B7
+C:7085	0	dwc3_gadget.c	_dwc3_gadget_init_endpoint	EXACT	c:?C?CSTOPTR=C:1461 c:?C?ILDOPTR=C:1541 c:?C?ISTOPTR=C:15E5 c:_dwc3_gadget_init_control_endpoint=C:7021 c:_dwc3_gadget_init_in_out_endpoint=C:33E6 d:?XD?_DWC3_GADGET_INIT_ENDPOINT?DWC3_GADGET=1181 d:?_dwc3_gadget_init_endpoint?BYTE=1181 d:dwc=12B7
+C:7119	0	dwc3_gadget.c	_dwc3_gadget_ep_set_desc	EXACT	c:?C?CSTOPTR=C:1461 c:?C?ISTOPTR=C:15E5 d:?XD?_DWC3_GADGET_EP_SET_DESC?DWC3_GADGET=111C d:?_dwc3_gadget_ep_set_desc?BYTE=111C d:dwc=12B7
+C:71A9	0	dwc3_gadget.c	_dwc3_gadget_dctl_write_safe	EXACT	c:?C?ILDOPTR=C:1541 c:?C?LSTXDATA=C:18A4 c:_reg_write32_b=C:2F9D d:?XD?_DWC3_GADGET_DCTL_WRITE_SAFE?DWC3_GADGET=1B55 d:?_dwc3_gadget_dctl_write_safe?BYTE=1B55 d:?_reg_write32_b?BYTE=1EA0 d:dwc=12B7
+C:71D8	0	usb_device_ctrl.c	_dwc3_ep0_prepare_one_trb	EXACT	c:?C?COPY=C:13B0 c:?C?LLDPTR=C:1789 c:?C?LSTKOPTR=C:18FB c:?C?LSTOPTR=C:17F3 c:?C?LSTPTR=C:17D9 c:?C?PLDPTR=C:192B c:_pb_write_desc=C:4CB5 d:?CO?USB_DEVICE_CTRL=27F8 d:?XD?_DWC3_EP0_PREPARE_ONE_TRB?USB_DEVICE_CTRL=10A3 d:?_dwc3_ep0_prepare_one_trb?BYTE=10A3 d:?_pb_write_desc?BYTE=10FC d:dwc=12B7
+C:7297	0	sfr_reg_window.c	_reg_read32_b	EXACT	c:?C?LSHL=C:1776 c:?C?LSTXDATA=C:18A4 d:?XD?_REG_READ32_B?SFR_REG_WINDOW=1EAC d:?_reg_read32_b?BYTE=1EAC
+C:7339	0	housekeeping_and_timer0.c	usb_event	EXACT	c:?C?LSTIDATA=C:1898 c:?C?LSTXDATA=C:18A4 c:_portb_read32=C:3EEC c:_reg_read32_b=C:7297 c:_reg_write32_b=C:2F9D c:usb_event_dispatch=C:66F4 d:?XD?USB_EVENT?HOUSEKEEPING_AND_TIMER0=1B50 d:?_reg_write32_b?BYTE=1EA0 d:?usb_event?BYTE=1B50 d:evt_ofs=134F d:evt_slot_ptr=12B4
+C:7398	0	usb_uvc_stream.c	usb_f2_init	EXACT	c:?C?ICALL=C:1AB0 d:dev_config=118F
+C:73B3	0	housekeeping_and_timer0.c	usb_start	EXACT	c:usb_core_init=C:4F1B c:usb_f2_init=C:7398 c:usb_state_reload=C:73E2 d:dev_config=118F
+C:73E2	0	housekeeping_and_timer0.c	usb_state_reload	EXACT	c:_dev_cfg_defaults=C:2814 c:_regSetBits=B1:80F4 c:_usb_ram_init=C:73FD c:usb_state_reset=C:748E d:dev_config=118F
+C:73FD	0	usb_uvc_stream.c	_usb_ram_init	EXACT	c:_streamer_sfr_mode=C:7437
+C:7437	0	dwc3_gadget.c	_streamer_sfr_mode	EXACT	d:vs_halted=1EC4
+C:74AE	0	usb_device_ctrl.c	usb_setup_fetch	EXACT	d:setup=0008
+C:74F9	0	usb_uvc_stream.c	ep_xfer_not_ready	EXACT	c:?C?LLDIDATA=C:1817 c:?C?LSTOPTR=C:17F3 c:?C?ULSHR=C:1763 c:_uvc_ep_program=C:5B78 c:_uvc_stream_start=C:59AA d:dwc=12B7 d:evt_ep_number=0016 d:evt_slot_ptr=12B4
+C:7536	0	usb_uvc_stream.c	int_ep_arm	EXACT	c:?C?LSTKXDATA=C:18B0 c:___dwc3_gadget_kick_transfer=C:5D3E c:___dwc3_prepare_one_trb=C:3D04 d:?___dwc3_prepare_one_trb?BYTE=1B5C
+C:755B	0	dwc3_gadget.c	dwc3_gadget_interrupt	EXACT	c:?C?CCASE=C:1A23 c:dwc3_gadget_conndone_interrupt=C:2ED4 c:dwc3_gadget_reset_interrupt=C:4712 c:nop_handler=C:0011 d:cur_event=0011 d:dev_asleep=11BB d:ep0_stall=001A d:last_bus_evt=118E d:usb_state=0010
+C:75AC	0	usb_ep0_control.c	video_path_stop	EXACT	
+C:7618	0	vendor_cmd_channel.c	host_sfr_write	EXACT	c:?C?CCASE=C:1A23 d:cmd_buf=12C2
+C:7727	0	vendor_cmd_channel.c	host_sfr_read	EXACT	c:?C?CCASE=C:1A23 d:cmd_buf=12C2
+C:7840	0	uvc_vs_probe.c	fps_apply	EXACT	c:?C?CCASE=C:1A23 d:ep0_payload=1302 d:stream_fps=0032 d:vs_dirty=0036
+C:78BA	0	uvc_vs_probe.c	usb_stream_packet_size_update	EXACT	c:?C?IMUL=C:1483 d:vs_maxpacket=0559 d:vs_probe=1329
+C:78D3	0	vendor_cmd_channel.c	flash_read_stream	EXACT	c:?C?LMUL=C:1612 c:?C?LSTKXDATA=C:18B0 c:?C?LSTXDATA=C:18A4 c:_spi_read=B1:B654 d:?XD?FLASH_READ_STREAM?VENDOR_CMD_CHANNEL=1B61 d:?XD?VENDOR_CMD_CHANNEL=0000 d:?_spi_read?BYTE=1178 d:?flash_read_stream?BYTE=1B61 d:cmd_buf=12C2
+C:7997	0	vendor_cmd_channel.c	flash_write_stream	EXACT	c:?C?LMUL=C:1612 c:?C?LSTXDATA=C:18A4 c:_flash_write=B1:B685 d:?XD?FLASH_WRITE_STREAM?VENDOR_CMD_CHANNEL=1B61 d:?XD?VENDOR_CMD_CHANNEL=0000 d:?_flash_write?BYTE=115A d:?flash_write_stream?BYTE=1B61 d:cmd_buf=12C2
+C:7AC2	0	usb_app.c	mode_load	EXACT	c:_flash_read_api=B1:B746 c:_pin_mux_select=B1:B529 c:spi_flash_init_api=B1:B743 d:?XD?MODE_LOAD?USB_APP=1B8D d:?_flash_read_api?BYTE=1B99 d:?mode_load?BYTE=1B8D d:v_1c8A=1C8A d:v_1ca0=1CA0
+C:7B50	0	usb_ep0_control.c	wvalue_high_store	EXACT	d:hid_idle_4ms=12B3 d:setup=0008
+C:7B57	0	usb_ep0_control.c	hid_class_request	EXACT	c:?C?CLDOPTR=C:13EF c:ep0_send_status=C:7B7E c:hid_feature_in=C:42CE c:hid_get_idle=C:7B88 c:wvalue_high_store=C:7B50 d:dwc=12B7 d:ep0_stall=001A d:setup=0008
+C:7B7E	0	vendor_cmd_channel.c	ep0_send_status	EXACT	c:_portb_write_block=C:52E6 d:cmd_buf=12C2
+C:7B88	0	uvc_vs_probe.c	hid_get_idle	EXACT	c:_portb_write_block=C:52E6 d:hid_idle_4ms=12B3
+C:7B95	0	usb_ep0_control.c	hid_class_req	EXACT	c:?C?CLDOPTR=C:13EF c:hid_feature_out=C:4431 c:vendor_cmd_receive=C:47A4 d:dwc=12B7 d:setup=0008
+C:7BAC	0	usb_ep0_control.c	class_get_cur	EXACT	c:_portb_write_block=C:52E6 d:ep0_payload=1302 d:setup=0008
+C:7BE6	0	usb_ep0_control.c	usb_get_configuration	EXACT	c:_portb_write_block=C:52E6 d:?XD?USB_GET_CONFIGURATION?USB_EP0_CONTROL=1B51 d:?usb_get_configuration?BYTE=1B51 d:ep0_stall=001A d:usb_state=0010
+C:7C11	0	usb_ep0_control.c	usb_get_interface	EXACT	c:_portb_write_block=C:52E6 d:?XD?USB_EP0_CONTROL=1EC3 d:?XD?USB_GET_INTERFACE?USB_EP0_CONTROL=1B51 d:?usb_get_interface?BYTE=1B51 d:alt_aud=0034 d:config_desc=1350 d:dev_config=118F d:ep0_stall=001A d:setup=0008 d:usb_state=0010 d:vs_alt=1EC3
+C:7C5C	0	usb_ep0_control.c	usb_set_interface	EXACT	c:?C?CLDOPTR=C:13EF c:?C?CSTOPTR=C:1461 c:?C?ISTOPTR=C:15E5 c:?C?LSTKXDATA=C:18B0 c:___dwc3_gadget_ep_enable=C:290E c:_audio_in_enable=B1:C119 c:_audio_in_format_set=B1:C131 c:_audio_in_rate_set=B1:BF68 c:_dev_cfg_alt_set=C:2FFC c:_dwc3_stop_active_transfer=C:628B c:_ep_stop_active_transfer=C:66DD c:audio_out_apply=B1:D742 d:?XD?USB_EP0_CONTROL=1EC3 d:?___dwc3_gadget_ep_enable?BYTE=1083 d:?_dev_cfg_alt_set?BYTE=1B51 d:alt_aud=0034 d:alt_out=0038 d:alt_video=0033 d:dev_config=118F d:dwc=12B7 d:setup=0008 d:vs_alt=1EC3 d:vs_maxpacket=0559
+C:7D91	0	usb_ep0_control.c	class_get_min_route	EXACT	c:ac_get_min=C:61DE c:uvc_vs_probe_reply=C:5172 c:vc_get_min=C:57E4 d:dev_config=118F d:setup=0008
+C:7DB0	0	usb_ep0_control.c	class_get_len_route	EXACT	c:vc_get_len=C:593A d:dev_config=118F d:setup=0008
+C:7ECA	0	housekeeping_and_timer0.c	fps_lock_irq	EXACT	d:?DT?HOUSEKEEPING_AND_TIMER0=004E d:?XD?FPS_LOCK_IRQ?HOUSEKEEPING_AND_TIMER0=1B84 d:?fps_lock_irq?BYTE=1B84 d:int1_tick_count=0053
+C:7EE4	0	housekeeping_and_timer0.c	timer0_start	EXACT	c:?C?LIMUL=C:1AB6 c:?C?ULDIV=C:169D d:cpu_mhz=002E
+C:7F4C	0	paged_word_window.c	_win_page_set	EXACT	
+C:7F6E	0	housekeeping_and_timer0.c	timer1_start	EXACT	c:?C?LMUL=C:1612 c:?C?LSTXDATA=C:18A4 c:?C?ULSHR=C:1763 d:?XD?TIMER1_START?HOUSEKEEPING_AND_TIMER0=1B8D d:?timer1_start?BYTE=1B8D d:cpu_mhz=002E
+C:7FD9	0	housekeeping_and_timer0.c	_delay_units_copy	EXACT	c:?C?IMUL=C:1483 c:?C?UIDIV=C:1495 d:cpu_mhz=002E
+B0:8000	0	ms7200_drv_hdmi_rx.c	hdmi_rx_config	EXACT	c:?C?LSTKXDATA=C:18B0 c:_regModify=B1:87A9 c:_regSetBits=B1:80F4 c:_reg_modify32=B1:8092 c:_reg_set_bits32=B1:DE67 c:_write32=B1:8000 c:errdet_clr_swsel=B0:91B4 c:errdet_read_enable=B0:81E5 c:hdmi_rx_audio_output_enable=B0:81CF c:stream_start=B0:A2FB d:?_reg_modify32?BYTE=1BF4 d:?_reg_set_bits32?BYTE=1BEE d:?_write32?BYTE=1C02 d:?errdet_clr_swsel?BIT=0001 d:?errdet_read_enable?BIT=0001 d:?hdmi_rx_audio_output_enable?BIT=0001
+B0:8111	0	ms7200_drv_hdmi_rx.c	_hdmi_reg_write	EXACT	c:?C?LSTKXDATA=C:18B0 c:?C?LSTXDATA=C:18A4 c:?C?ULSHR=C:1763 c:_delay_units=C:32FB c:_read32=B1:9EBA c:_write32=B1:8000 d:?XD?_HDMI_REG_WRITE?MS7200_DRV_HDMI_RX=1BE6 d:?_hdmi_reg_write?BYTE=1BE6 d:?_write32?BYTE=1C02
+B0:8189	0	ms7200_drv_hdmi_rx.c	hdmi_phy_preset_write	EXACT	c:_hdmi_reg_write=B0:8111
+B0:81CF	0	ms7200_drv_hdmi_rx.c	hdmi_rx_audio_output_enable	EXACT	c:?C?LSTKXDATA=C:18B0 c:_reg_modify_bool32=B1:87FF d:?BI?HDMI_RX_AUDIO_OUTPUT_ENABLE?MS7200_DRV_HDMI_RX=0001 d:?_reg_modify_bool32?BIT=0007 d:?_reg_modify_bool32?BYTE=1BE8 d:?hdmi_rx_audio_output_enable?BIT=0001
+B0:81E5	0	ms7200_drv_hdmi_rx.c	errdet_read_enable	EXACT	c:?C?LSTKXDATA=C:18B0 c:_reg_clear_bits32=B1:8816 c:_reg_modify_bool32=B1:87FF d:?BI?ERRDET_READ_ENABLE?MS7200_DRV_HDMI_RX=0001 d:?_reg_clear_bits32?BYTE=1BEE d:?_reg_modify_bool32?BIT=0007 d:?_reg_modify_bool32?BYTE=1BE8 d:?errdet_read_enable?BIT=0001
+B0:8218	0	hdmi_tx_ddc.c	_hd_tx_shell_set_audio_mode	EXACT	c:_regClearBits=B1:86A4 c:_regModify=B1:87A9 c:_regSetBits=B1:80F4 d:?XD?HDMI_TX_DDC=1061 d:hdmi_bank=1061
+B0:8276	0	hdmi_tx_ddc.c	hd_tx_shell_init	EXACT	c:_regSetBits=B1:80F4 d:?XD?HDMI_TX_DDC=1061 d:hdmi_bank=1061
+B0:829A	0	ms7200_drv_hdmi_rx.c	hdmi_rx_controller_hdcp_data_enable	EXACT	c:?C?LSHL=C:1776 c:?C?LSTKXDATA=C:18B0 c:?C?LSTXDATA=C:18A4 c:_reg_modify32=B1:8092 d:?BI?HDMI_RX_CONTROLLER_HDCP_DATA_ENABLE?MS7200_DRV_HDMI_RX=0001 d:?_reg_modify32?BYTE=1BF4 d:?hdmi_rx_controller_hdcp_data_enable?BIT=0001
+B0:82C0	0	hdmi_tx_ddc.c	_hd_tx_shell_set_audio_rate	EXACT	c:_regModify=B1:87A9 d:?XD?HDMI_TX_DDC=1061 d:hdmi_bank=1061
+B0:8318	0	ms7200.c	src_detect_bit	EXACT	
+B0:8320	0	ms7200_drv_hdmi_rx.c	_hdmi_rx_edid_config	EXACT	c:_regClearBits=B1:86A4 c:_regSetBits=B1:80F4 c:_win_write=B1:804B d:?XD?_HDMI_RX_EDID_CONFIG?MS7200_DRV_HDMI_RX=1BD3 d:?_hdmi_rx_edid_config?BYTE=1BD3
+B0:836C	0	hdmi_tx_ddc.c	_hdmi_mode_apply	EXACT	c:?C?CLDOPTR=C:13EF c:?C?CLDPTR=C:13D6 c:?C?ILDOPTR=C:1541 c:_hd_tx_phy_init=B0:A6E5 c:_hd_tx_shell_set_audio_bits=B0:A85F c:_hd_tx_shell_set_audio_channels=B0:A872 c:_hd_tx_shell_set_audio_mode=B0:8218 c:_hd_tx_shell_set_audio_rate=B0:82C0 c:_hd_tx_shell_set_color_depth=B0:84CF c:_hd_tx_shell_set_color_space=B0:A83A c:_hdmi_send_audio_infoframe=B0:8530 c:_hdmi_send_avi_infoframe=B0:86EA c:_hdmi_send_vendor_infoframe=B0:8433 c:_regModify=B1:87A9 c:_serm_pll_program=B0:A73B c:hd_tx_shell_init=B0:8276 c:hd_tx_shell_reset_enable=B0:8519 c:hd_tx_shell_set_hd_out=B0:A81C c:serial_master_mode_apply=B0:84F8 d:?XD?_HDMI_MODE_APPLY?HDMI_TX_DDC=1BD3 d:?_hdmi_mode_apply?BYTE=1BD3 d:?hd_tx_shell_reset_enable?BIT=0006 d:?hd_tx_shell_set_hd_out?BIT=0006 d:?serial_master_mode_apply?BIT=0006
+B0:8433	0	hdmi_tx_ddc.c	_hdmi_send_vendor_infoframe	EXACT	c:?C?CLDOPTR=C:13EF c:?C?MEMSET=C:1AE3 c:_regClearBits=B1:86A4 c:_regSetBits=B1:80F4 d:?XD?HDMI_TX_DDC=1061 d:?XD?_HDMI_SEND_VENDOR_INFOFRAME?HDMI_TX_DDC=1BD6 d:?_hdmi_send_vendor_infoframe?BYTE=1BD6 d:hdmi_bank=1061 d:infoframe=1062
+B0:84AC	0	ms7200_drv_hdmi_rx.c	_hdmi_rx_hdmi_interrupt_get_status_ext	EXACT	c:?C?LSTXDATA=C:18A4 c:_read32=B1:9EBA d:?XD?_HDMI_RX_HDMI_INTERRUPT_GET_STATUS_EXT?MS7200_DRV_HDMI_RX=1BDF d:?_hdmi_rx_hdmi_interrupt_get_status_ext?BYTE=1BDF
+B0:84CF	0	hdmi_tx_ddc.c	_hd_tx_shell_set_color_depth	EXACT	c:_regModify=B1:87A9 c:_regModifyBool=B1:8781 d:?XD?HDMI_TX_DDC=1061 d:?XD?_HD_TX_SHELL_SET_COLOR_DEPTH?HDMI_TX_DDC=1BD6 d:?_hd_tx_shell_set_color_depth?BYTE=1BD6 d:hdmi_bank=1061
+B0:84F8	0	hdmi_tx_ddc.c	serial_master_mode_apply	EXACT	c:_delay_units=C:32FB c:_regModify=B1:87A9 d:?BI?SERIAL_MASTER_MODE_APPLY?HDMI_TX_DDC=0006 d:?serial_master_mode_apply?BIT=0006
+B0:8519	0	hdmi_tx_ddc.c	hd_tx_shell_reset_enable	EXACT	c:_regModifyBool=B1:8781 d:?BI?HD_TX_SHELL_RESET_ENABLE?HDMI_TX_DDC=0006 d:?hd_tx_shell_reset_enable?BIT=0006
+B0:8530	0	hdmi_tx_ddc.c	_hdmi_send_audio_infoframe	EXACT	c:?C?CLDOPTR=C:13EF c:?C?MEMSET=C:1AE3 c:_regClearBits=B1:86A4 c:_regSetBits=B1:80F4 d:?XD?HDMI_TX_DDC=1061 d:?XD?_HDMI_SEND_AUDIO_INFOFRAME?HDMI_TX_DDC=1BD6 d:?_hdmi_send_audio_infoframe?BYTE=1BD6 d:hdmi_bank=1061 d:infoframe=1062
+B0:85D1	0	ms7200_drv_hdmi_rx.c	_audio_clk_div_config	EXACT	c:?C?ICASE=C:1A49 c:?C?IMUL=C:1483 c:?C?SLCMP=C:173C c:?C?SLDIV=C:00AD c:_delay_units=C:32FB c:_regClearBits=B1:86A4 c:_regModify=B1:87A9 c:_regSetBits=B1:80F4 d:?BI?_AUDIO_CLK_DIV_CONFIG?MS7200_DRV_HDMI_RX=0005 d:?XD?_AUDIO_CLK_DIV_CONFIG?MS7200_DRV_HDMI_RX=1BE5 d:?_audio_clk_div_config?BIT=0005 d:?_audio_clk_div_config?BYTE=1BE5
+B0:86EA	0	hdmi_tx_ddc.c	_hdmi_send_avi_infoframe	EXACT	c:?C?CLDOPTR=C:13EF c:?C?MEMSET=C:1AE3 c:_regClearBits=B1:86A4 c:_regSetBits=B1:80F4 d:?XD?HDMI_TX_DDC=1061 d:?XD?_HDMI_SEND_AVI_INFOFRAME?HDMI_TX_DDC=1BD6 d:?_hdmi_send_avi_infoframe?BYTE=1BD6 d:hdmi_bank=1061 d:infoframe=1062
+B0:8839	0	ms7200_drv_hdmi_rx.c	_hdmi_reg_read	EXACT	c:?C?LSTKXDATA=C:18B0 c:?C?LSTXDATA=C:18A4 c:?C?ULSHR=C:1763 c:_delay_units=C:32FB c:_read32=B1:9EBA c:_write32=B1:8000 d:?XD?_HDMI_REG_READ?MS7200_DRV_HDMI_RX=1BDE d:?_hdmi_reg_read?BYTE=1BDE d:?_write32?BYTE=1C02
+B0:88AD	0	ms7200_drv_hdmi_rx.c	_hdmi_rx_controller_reset	EXACT	c:?C?LSTXDATA=C:18A4 c:_write32=B1:8000 d:?XD?_HDMI_RX_CONTROLLER_RESET?MS7200_DRV_HDMI_RX=1BD3 d:?_hdmi_rx_controller_reset?BYTE=1BD3 d:?_write32?BYTE=1C02
+B0:88C3	0	ms7200_drv_hdmi_rx.c	_hdmi_rx_hdmi_interrupt_get_status	EXACT	c:?C?LSTXDATA=C:18A4 c:_read32=B1:9EBA c:_write32=B1:8000 d:?XD?_HDMI_RX_HDMI_INTERRUPT_GET_STATUS?MS7200_DRV_HDMI_RX=1BDC d:?_hdmi_rx_hdmi_interrupt_get_status?BYTE=1BDC d:?_write32?BYTE=1C02
+B0:890C	0	ms7200_drv_hdmi_rx.c	hdmi_rx_get_tmds_clk	EXACT	c:?C?LMUL=C:1612 c:?C?LSTXDATA=C:18A4 c:?C?ULDIV=C:169D c:?C?ULSHR=C:1763 c:_read32=B1:9EBA d:?XD?HDMI_RX_GET_TMDS_CLK?MS7200_DRV_HDMI_RX=1BDE d:?hdmi_rx_get_tmds_clk?BYTE=1BDE
+B0:894F	0	ms7200_drv_hdmi_rx.c	_hdmi_rx_controller_get_input_config	EXACT	c:?C?CLDOPTR=C:13EF c:?C?CLDPTR=C:13D6 c:?C?CSTOPTR=C:1461 c:?C?CSTPTR=C:144F c:?C?ISTOPTR=C:15E5 c:?C?LSTXDATA=C:18A4 c:?C?ULCMP=C:1752 c:?C?ULSHR=C:1763 c:_pdec_get_audio_sample_packet=B0:A2BE c:_read32=B1:9EBA c:avi_it_content=B0:9CB2 c:hdmi_rx_controller_dvidet=B0:A074 c:hdmi_rx_get_tmds_clk=B0:890C c:hdmi_status_get_color_depth=B0:A194 c:pdec_get_3D_structure=B0:A211 c:pdec_get_4Kx2K_vic=B0:A260 c:pdec_get_aspect_ratio=B0:A155 c:pdec_get_audio_bits=B0:A288 c:pdec_get_audio_channels=B0:A2A9 c:pdec_get_audio_speaker_locations=B0:A2B0 c:pdec_get_clk_rpt=B0:A130 c:pdec_get_color_space=B0:A177 c:pdec_get_colorimetry=B0:A1AB c:pdec_get_scan_info=B0:A147 c:pdec_get_vic=B0:A0BB c:pdec_get_video_format=B0:A1F0 d:?XD?_HDMI_RX_CONTROLLER_GET_INPUT_CONFIG?MS7200_DRV_HDMI_RX=1BD3 d:?_hdmi_rx_controller_get_input_config?BYTE=1BD3
+B0:8AF6	0	ms7200_drv_hdmi_rx.c	ceavid_bit1_apply	EXACT	c:?C?LSTKXDATA=C:18B0 c:_reg_modify_bool32=B1:87FF d:?BI?CEAVID_BIT1_APPLY?MS7200_DRV_HDMI_RX=0003 d:?_reg_modify_bool32?BIT=0007 d:?_reg_modify_bool32?BYTE=1BE8 d:?ceavid_bit1_apply?BIT=0003
+B0:8B06	0	ms7200_drv_hdmi_rx.c	_phy_read	EXACT	c:?C?LSHL=C:1776 c:?C?LSTKXDATA=C:18B0 c:?C?LSTXDATA=C:18A4 c:?C?ULSHR=C:1763 c:_delay_units=C:32FB d:?XD?_PHY_READ?MS7200_DRV_HDMI_RX=1B61 d:?_phy_read?BYTE=1B61
+B0:8CF8	0	ms7200_drv_hdmi_rx.c	_hdmi_reg_update	EXACT	c:_hdmi_reg_read=B0:8839 c:_hdmi_reg_write=B0:8111 d:?XD?_HDMI_REG_UPDATE?MS7200_DRV_HDMI_RX=1BD7 d:?_hdmi_reg_update?BYTE=1BD7
+B0:8D3A	0	ms7200_drv_hdmi_rx.c	_hdmi_rx_set_avmute_black_color	EXACT	c:?C?LSHL=C:1776 c:?C?LSTXDATA=C:18A4 c:_write32=B1:8000 d:?XD?_HDMI_RX_SET_AVMUTE_BLACK_COLOR?MS7200_DRV_HDMI_RX=1BD6 d:?_hdmi_rx_set_avmute_black_color?BYTE=1BD6 d:?_write32?BYTE=1C02
+B0:8D98	0	ms7200_drv_hdmi_rx.c	errdet_clr	EXACT	c:?C?LSTKXDATA=C:18B0 c:_delay_units=C:32FB c:_reg_modify_bool32=B1:87FF d:?_reg_modify_bool32?BIT=0007 d:?_reg_modify_bool32?BYTE=1BE8
+B0:8DE0	0	ms7200_drv_hdmi_rx.c	_hdmi_rx_get_input_timing	EXACT	c:?C?CLDPTR=C:13D6 c:?C?CSTPTR=C:144F c:?C?IILDOPTR=C:1579 c:?C?ILDOPTR=C:1541 c:?C?ILDPTR=C:1516 c:?C?ISTOPTR=C:15E5 c:?C?ISTPTR=C:15C6 c:?C?LMUL=C:1612 c:?C?ULDIV=C:169D c:?C?ULSHR=C:1763 c:_measure_into=B0:9FE7 c:_read32=B1:9EBA c:hdmi_rx_controller_mdt_syncvalid=B0:9F02 c:hdmi_rx_get_tmds_clk=B0:890C c:mdt_get_hfreq=B0:9FAD c:mdt_get_sync_polarity=B0:9F1B d:?BI?_HDMI_RX_GET_INPUT_TIMING?MS7200_DRV_HDMI_RX=0003 d:?XD?_HDMI_RX_GET_INPUT_TIMING?MS7200_DRV_HDMI_RX=1BD3 d:?_hdmi_rx_get_input_timing?BIT=0003 d:?_hdmi_rx_get_input_timing?BYTE=1BD3
+B0:8F79	0	ms7200_drv_hdmi_rx.c	_phy_reg_write	EXACT	c:?C?LSHL=C:1776 c:?C?LSTKXDATA=C:18B0 c:?C?LSTXDATA=C:18A4 c:?C?ULSHR=C:1763 c:_delay_units=C:32FB d:?XD?_PHY_REG_WRITE?MS7200_DRV_HDMI_RX=1B61 d:?_phy_reg_write?BYTE=1B61
+B0:9089	0	ms7200_drv_hdmi_rx.c	_clock_rate_apply	EXACT	c:?C?LMUL=C:1612 c:?C?LSHL=C:1776 c:?C?LSTKXDATA=C:18B0 c:?C?LSTXDATA=C:18A4 c:?C?ULDIV=C:169D c:_hdmi_reg_update=B0:8CF8 c:_hdmi_reg_write=B0:8111 c:_spin2=C:32E9 c:_write32=B1:8000 c:hdmi_phy_preset_write=B0:8189 c:hdmi_rx_controller_hdcp_data_enable=B0:829A c:phy_eq_default=B0:91C4 d:?XD?_CLOCK_RATE_APPLY?MS7200_DRV_HDMI_RX=1B91 d:?_clock_rate_apply?BYTE=1B91 d:?_write32?BYTE=1C02 d:?hdmi_rx_controller_hdcp_data_enable?BIT=0001
+B0:914D	0	ms7200_drv_hdmi_rx.c	_hdmi_rx_controller_pixel_clk_config	EXACT	c:?C?LSTKXDATA=C:18B0 c:?C?ULCMP=C:1752 c:?C?ULSHR=C:1763 c:_hdmi_reg_read=B0:8839 c:_hdmi_reg_update=B0:8CF8 c:_spin2=C:32E9 c:_write32=B1:8000 d:?XD?_HDMI_RX_CONTROLLER_PIXEL_CLK_CONFIG?MS7200_DRV_HDMI_RX=1BD6 d:?_hdmi_rx_controller_pixel_clk_config?BYTE=1BD6 d:?_write32?BYTE=1C02
+B0:91B4	0	ms7200_drv_hdmi_rx.c	errdet_clr_swsel	EXACT	c:?C?LSTKXDATA=C:18B0 c:_reg_modify_bool32=B1:87FF d:?BI?ERRDET_CLR_SWSEL?MS7200_DRV_HDMI_RX=0001 d:?_reg_modify_bool32?BIT=0007 d:?_reg_modify_bool32?BYTE=1BE8 d:?errdet_clr_swsel?BIT=0001
+B0:91C4	0	ms7200_drv_hdmi_rx.c	phy_eq_default	EXACT	c:_ireg_write_triple=B0:91C6
+B0:91C6	0	ms7200_drv_hdmi_rx.c	_ireg_write_triple	EXACT	c:_hdmi_reg_write=B0:8111 d:?XD?_IREG_WRITE_TRIPLE?MS7200_DRV_HDMI_RX=1BE0 d:?_ireg_write_triple?BYTE=1BE0
+B0:91F3	0	ms7200_drv_hdmi_rx.c	_phy_eq_preset_apply	EXACT	c:_delay_units=C:32FB c:_ireg_write_triple=B0:91C6 c:errdet_clr=B0:8D98 c:phy_eq_default=B0:91C4 d:?XD?_PHY_EQ_PRESET_APPLY?MS7200_DRV_HDMI_RX=1BDD d:?_phy_eq_preset_apply?BYTE=1BDD
+B0:9278	0	ms7200_drv_hdmi_rx.c	_phy_eq_train	EXACT	c:_clock_settle_wait=B0:9384 c:_hdmi_rx_hdmi_interrupt_get_status_ext=B0:84AC c:_ireg_write_triple=B0:91C6 c:_phy_eq_preset_apply=B0:91F3 c:phy_eq_default=B0:91C4 d:?BI?_PHY_EQ_TRAIN?MS7200_DRV_HDMI_RX=0001 d:?XD?_PHY_EQ_TRAIN?MS7200_DRV_HDMI_RX=1B98 d:?_phy_eq_train?BIT=0001 d:?_phy_eq_train?BYTE=1B98
+B0:9384	0	ms7200_drv_hdmi_rx.c	_clock_settle_wait	EXACT	c:_errdet_wrong_status=B0:9513 c:_hdmi_rx_hdmi_interrupt_get_status_ext=B0:84AC c:_spin2=C:32E9 c:phy_eq_default=B0:91C4 d:?XD?_CLOCK_SETTLE_WAIT?MS7200_DRV_HDMI_RX=1BDD d:?_clock_settle_wait?BYTE=1BDD
+B0:93C3	0	hdmi_tx_ddc.c	_serial_master_timing_apply	EXACT	c:?C?LMUL=C:1612 c:?C?LSTXDATA=C:18A4 c:?C?ULDIV=C:169D c:_regClearBits=B1:86A4 d:?XD?_SERIAL_MASTER_TIMING_APPLY?HDMI_TX_DDC=1B8D d:?_serial_master_timing_apply?BYTE=1B8D
+B0:9452	0	ms7200_drv_hdmi_rx.c	_errdet_counter	EXACT	c:?C?ILDOPTR=C:1541 c:?C?ILDPTR=C:1516 c:?C?ISTOPTR=C:15E5 c:?C?ISTPTR=C:15C6 c:?C?LSTXDATA=C:18A4 c:?C?ULSHR=C:1763 c:_read32=B1:9EBA d:?XD?_ERRDET_COUNTER?MS7200_DRV_HDMI_RX=1BE8 d:?_errdet_counter?BYTE=1BE8
+B0:9513	0	ms7200_drv_hdmi_rx.c	_errdet_wrong_status	EXACT	c:_errdet_counter=B0:9452 c:errdet_clr=B0:8D98 d:?XD?_ERRDET_WRONG_STATUS?MS7200_DRV_HDMI_RX=1BDF d:?_errdet_wrong_status?BYTE=1BDF
+B0:95A6	0	ms7200_drv_hdmi_rx.c	hdmi_rx_controller_hpd_set	EXACT	c:?C?LSTKXDATA=C:18B0 c:_regModifyBool=B1:8781 c:_reg_modify_bool32=B1:87FF d:?BI?HDMI_RX_CONTROLLER_HPD_SET?MS7200_DRV_HDMI_RX=0006 d:?_reg_modify_bool32?BIT=0007 d:?_reg_modify_bool32?BYTE=1BE8 d:?hdmi_rx_controller_hpd_set?BIT=0006
+B0:95C5	0	ms7200.c	hdmi_rx_hdcp_encryption_enable	EXACT	c:?C?LSTKXDATA=C:18B0 c:_reg_modify_bool32=B1:87FF d:?BI?HDMI_RX_HDCP_ENCRYPTION_ENABLE?MS7200=0001 d:?_reg_modify_bool32?BIT=0007 d:?_reg_modify_bool32?BYTE=1BE8 d:?hdmi_rx_hdcp_encryption_enable?BIT=0001
+B0:95E7	0	hdmi_tx_ddc.c	hd_tx_shell_video_mute_enable	EXACT	c:_regModifyBool=B1:8781 d:?BI?HD_TX_SHELL_VIDEO_MUTE_ENABLE?HDMI_TX_DDC=0006 d:?XD?HDMI_TX_DDC=1061 d:?hd_tx_shell_video_mute_enable?BIT=0006 d:hdmi_bank=1061
+B0:95F1	0	hdmi_tx_ddc.c	hd_tx_shell_audio_mute_enable	EXACT	c:_regModifyBool=B1:8781 d:?BI?HD_TX_SHELL_AUDIO_MUTE_ENABLE?HDMI_TX_DDC=0006 d:?XD?HDMI_TX_DDC=1061 d:?hd_tx_shell_audio_mute_enable?BIT=0006 d:hdmi_bank=1061
+B0:9619	0	hdmi_tx_ddc.c	_edid_read	EXACT	c:?C?CLDOPTR=C:13EF c:?C?CSTOPTR=C:1461 c:?C?CSTPTR=C:144F c:?C?ISTOPTR=C:15E5 c:?C?LSTKOPTR=C:18FB c:?C?MEMSET=C:1AE3 c:_cea_ext_parse=B0:97C1 c:_ddc_read=B0:A8C0 c:_edid_block_checksum_ok=B0:AC06 c:_edid_header_check=B0:A0FF c:_edid_parse_descriptors=B0:AD93 c:_edid_read_extensions=B0:AB04 c:always_false=B0:A8B6 d:?BI?_EDID_READ?HDMI_TX_DDC=0006 d:?XD?HDMI_TX_DDC=1061 d:?XD?_EDID_READ?HDMI_TX_DDC=1BD3 d:?_cea_ext_parse?BYTE=1C64 d:?_ddc_read?BYTE=1BDB d:?_edid_parse_descriptors?BYTE=1BDB d:?_edid_read?BIT=0006 d:?_edid_read?BYTE=1BD3 d:?_edid_read_extensions?BIT=0008 d:?_edid_read_extensions?BYTE=1BDB d:edid_blocks=1082
+B0:97C1	0	hdmi_tx_ddc.c	_cea_ext_parse	EXACT	c:?C?CLDOPTR=C:13EF c:?C?CLDPTR=C:13D6 c:?C?CSTOPTR=C:1461 c:?C?CSTPTR=C:144F c:_edid_max_mode=B0:ADD4 c:_hdmi_vsdb_parse=B0:9BAD d:?BI?_CEA_EXT_PARSE?HDMI_TX_DDC=0009 d:?XD?_CEA_EXT_PARSE?HDMI_TX_DDC=1C64 d:?_cea_ext_parse?BIT=0009 d:?_cea_ext_parse?BYTE=1C64 d:?_edid_max_mode?BYTE=1C71 d:?_hdmi_vsdb_parse?BYTE=1C71
+B0:992B	0	ms7200.c	hdmirx_audio_config	EXACT	c:?C?LSTKXDATA=C:18B0 c:?C?LSTXDATA=C:18A4 c:?C?ULCMP=C:1752 c:_hdmi_rx_audio_config=B0:9A79 c:_spin2=C:32E9 c:hdmi_rx_audio_fifo_reset=B0:A081 d:?BI?HDMIRX_AUDIO_CONFIG?MS7200=0003 d:?XD?HDMIRX_AUDIO_CONFIG?MS7200=1BD3 d:?XD?MS7200=1ECF d:?hdmi_rx_audio_fifo_reset?BIT=0004 d:?hdmirx_audio_config?BIT=0003 d:?hdmirx_audio_config?BYTE=1BD3 d:iec958_fs_code=1ECF
+B0:9A02	0	ms7200.c	_hdmirx_interrupt_get_and_clear	EXACT	c:?C?LSTKXDATA=C:18B0 c:?C?LSTXDATA=C:18A4 c:_audio_fifo_interrupt_get_status=B0:9D00 c:_audio_fifo_interrupt_get_status_ext=B0:9E4E c:_hdmi_rx_get_mdt_interrupt_status=B0:9CCC c:_hdmi_rx_get_mdt_interrupt_status_ext=B0:9F73 c:_hdmi_rx_hdmi_interrupt_get_status=B0:88C3 c:_hdmi_rx_hdmi_interrupt_get_status_ext=B0:84AC c:_hdmi_rx_pdec_interrupt_get_status=B0:9D32 c:_hdmi_rx_pdec_interrupt_get_status_ext=B0:9E74 d:?BI?_HDMIRX_INTERRUPT_GET_AND_CLEAR?MS7200=0003 d:?XD?_HDMIRX_INTERRUPT_GET_AND_CLEAR?MS7200=1BD3 d:?_hdmirx_interrupt_get_and_clear?BIT=0003 d:?_hdmirx_interrupt_get_and_clear?BYTE=1BD3
+B0:9A79	0	ms7200_drv_hdmi_rx.c	_hdmi_rx_audio_config	EXACT	c:?C?LIMUL=C:1AB6 c:?C?LMUL=C:1612 c:?C?LSTKXDATA=C:18B0 c:?C?LSTXDATA=C:18A4 c:?C?ULCMP=C:1752 c:?C?ULDIV=C:169D c:_audio_clk_div_config=B0:85D1 c:_read32=B1:9EBA c:_regClearBits=B1:86A4 c:_regModifyBool=B1:8781 d:?BI?_HDMI_RX_AUDIO_CONFIG?MS7200_DRV_HDMI_RX=0004 d:?XD?_HDMI_RX_AUDIO_CONFIG?MS7200_DRV_HDMI_RX=1BD9 d:?_audio_clk_div_config?BIT=0005 d:?_hdmi_rx_audio_config?BIT=0004 d:?_hdmi_rx_audio_config?BYTE=1BD9
+B0:9B96	0	hdmi_tx_ddc.c	hd_tx_stop	EXACT	c:_regClearBits=B1:86A4 c:serial_master_mode_apply=B0:84F8 d:?serial_master_mode_apply?BIT=0006
+B0:9BAD	0	hdmi_tx_ddc.c	_hdmi_vsdb_parse	EXACT	c:?C?CLDOPTR=C:13EF c:?C?CSTOPTR=C:1461 c:?C?LLDOPTR=C:17A9 c:?C?LSTKXDATA=C:18B0 c:?C?LSTOPTR=C:17F3 c:?C?ULCMP=C:1752 c:_hdmi_vic_scan=B0:AE9D d:?XD?_HDMI_VSDB_PARSE?HDMI_TX_DDC=1C71 d:?_hdmi_vsdb_parse?BYTE=1C71
+B0:9CB2	0	ms7200_drv_hdmi_rx.c	avi_it_content	EXACT	c:?C?ULSHR=C:1763 c:_read32=B1:9EBA
+B0:9CCC	0	ms7200_drv_hdmi_rx.c	_hdmi_rx_get_mdt_interrupt_status	EXACT	c:?C?LSTXDATA=C:18A4 c:_read32=B1:9EBA c:_write32=B1:8000 d:?XD?_HDMI_RX_GET_MDT_INTERRUPT_STATUS?MS7200_DRV_HDMI_RX=1BDC d:?_hdmi_rx_get_mdt_interrupt_status?BYTE=1BDC d:?_write32?BYTE=1C02
+B0:9D00	0	ms7200_drv_hdmi_rx.c	_audio_fifo_interrupt_get_status	EXACT	c:?C?LSTXDATA=C:18A4 c:_read32=B1:9EBA c:_write32=B1:8000 d:?XD?_AUDIO_FIFO_INTERRUPT_GET_STATUS?MS7200_DRV_HDMI_RX=1BDC d:?_audio_fifo_interrupt_get_status?BYTE=1BDC d:?_write32?BYTE=1C02
+B0:9D32	0	ms7200_drv_hdmi_rx.c	_hdmi_rx_pdec_interrupt_get_status	EXACT	c:?C?LSTXDATA=C:18A4 c:_read32=B1:9EBA c:_write32=B1:8000 d:?XD?_HDMI_RX_PDEC_INTERRUPT_GET_STATUS?MS7200_DRV_HDMI_RX=1BDC d:?_hdmi_rx_pdec_interrupt_get_status?BYTE=1BDC d:?_write32?BYTE=1C02
+B0:9D6E	0	ms7200_drv_hdmi_rx.c	_hdmi_rx_controller_hdcp_init	EXACT	c:?C?CLDOPTR=C:13EF c:?C?CLDPTR=C:13D6 c:?C?COPY=C:13B0 c:_win_write=B1:804B d:?CO?MS7200_DRV_HDMI_RX=280C d:?XD?_HDMI_RX_CONTROLLER_HDCP_INIT?MS7200_DRV_HDMI_RX=1B99 d:?_hdmi_rx_controller_hdcp_init?BYTE=1B99
+B0:9E47	0	ms7200.c	src_detected	EXACT	c:src_detect_bit=B0:8318
+B0:9E4E	0	ms7200_drv_hdmi_rx.c	_audio_fifo_interrupt_get_status_ext	EXACT	c:?C?LSTXDATA=C:18A4 c:_read32=B1:9EBA d:?XD?_AUDIO_FIFO_INTERRUPT_GET_STATUS_EXT?MS7200_DRV_HDMI_RX=1BDC d:?_audio_fifo_interrupt_get_status_ext?BYTE=1BDC
+B0:9E74	0	ms7200_drv_hdmi_rx.c	_hdmi_rx_pdec_interrupt_get_status_ext	EXACT	c:?C?LSTXDATA=C:18A4 c:_read32=B1:9EBA d:?XD?_HDMI_RX_PDEC_INTERRUPT_GET_STATUS_EXT?MS7200_DRV_HDMI_RX=1BDC d:?_hdmi_rx_pdec_interrupt_get_status_ext?BYTE=1BDC
+B0:9E90	0	ms7200_drv_hdmi_rx.c	pdec_asp_err_get	EXACT	c:_read32=B1:9EBA
+B0:9E97	0	hdmi_tx_ddc.c	hd_tx_shell_hpd	EXACT	d:?XD?HDMI_TX_DDC=1061 d:hdmi_bank=1061
+B0:9EA6	0	ms7200.c	hdmi_rx_get_audio_fifo_status	EXACT	c:_read32=B1:9EBA
+B0:9EB2	0	hdmi_tx_ddc.c	_csc_config	EXACT	c:_csc_code=B0:9F98 c:_regModify=B1:87A9 c:_regSetBits=B1:80F4 d:?XD?_CSC_CONFIG?HDMI_TX_DDC=1BD3 d:?_csc_config?BYTE=1BD3
+B0:9EF7	0	ms7200_drv_hdmi_rx.c	hdmi_rx_controller_hdcp_get_status	EXACT	c:?C?ULSHR=C:1763 c:_read32=B1:9EBA
+B0:9F02	0	ms7200_drv_hdmi_rx.c	hdmi_rx_controller_mdt_syncvalid	EXACT	c:?C?ULCMP=C:1752 c:_read32=B1:9EBA
+B0:9F1B	0	ms7200_drv_hdmi_rx.c	mdt_get_sync_polarity	EXACT	c:?C?LNOT=C:172F c:?C?ULSHR=C:1763 c:_read32=B1:9EBA d:?XD?MDT_GET_SYNC_POLARITY?MS7200_DRV_HDMI_RX=1BD6 d:?mdt_get_sync_polarity?BYTE=1BD6
+B0:9F73	0	ms7200_drv_hdmi_rx.c	_hdmi_rx_get_mdt_interrupt_status_ext	EXACT	c:_read32=B1:9EBA d:?XD?_HDMI_RX_GET_MDT_INTERRUPT_STATUS_EXT?MS7200_DRV_HDMI_RX=1BDC d:?_hdmi_rx_get_mdt_interrupt_status_ext?BYTE=1BDC
+B0:9F98	0	hdmi_tx_ddc.c	_csc_code	EXACT	
+B0:9FAD	0	ms7200_drv_hdmi_rx.c	mdt_get_hfreq	EXACT	c:?C?ULDIV=C:169D c:?C?ULSHR=C:1763 c:_read32=B1:9EBA
+B0:9FE7	0	ms7200_drv_hdmi_rx.c	_measure_into	EXACT	c:?C?ILDOPTR=C:1541 c:?C?ISTOPTR=C:15E5 c:?C?LSTXDATA=C:18A4 c:?C?ULSHR=C:1763 c:_read32=B1:9EBA d:?XD?_MEASURE_INTO?MS7200_DRV_HDMI_RX=1BD6 d:?_measure_into?BYTE=1BD6
+B0:A074	0	ms7200_drv_hdmi_rx.c	hdmi_rx_controller_dvidet	EXACT	c:?C?ULSHR=C:1763 c:_read32=B1:9EBA
+B0:A081	0	ms7200_drv_hdmi_rx.c	hdmi_rx_audio_fifo_reset	EXACT	c:?C?LSTKXDATA=C:18B0 c:_regModifyBool=B1:8781 c:_reg_modify_bool32=B1:87FF d:?BI?HDMI_RX_AUDIO_FIFO_RESET?MS7200_DRV_HDMI_RX=0004 d:?_reg_modify_bool32?BIT=0007 d:?_reg_modify_bool32?BYTE=1BE8 d:?hdmi_rx_audio_fifo_reset?BIT=0004
+B0:A0AC	0	ms7200_drv_hdmi_rx.c	hdmi_rx_video_fifo_reset	EXACT	c:?C?LSTKXDATA=C:18B0 c:_reg_modify_bool32=B1:87FF d:?BI?HDMI_RX_VIDEO_FIFO_RESET?MS7200_DRV_HDMI_RX=0003 d:?_reg_modify_bool32?BIT=0007 d:?_reg_modify_bool32?BYTE=1BE8 d:?hdmi_rx_video_fifo_reset?BIT=0003
+B0:A0BB	0	ms7200_drv_hdmi_rx.c	pdec_get_vic	EXACT	c:?C?ULSHR=C:1763 c:_read32=B1:9EBA
+B0:A0C2	0	ms7200.c	_link_reapply	EXACT	c:?C?CLDOPTR=C:13EF c:_delay_units=C:32FB c:_hdmi_rx_set_avmute_black_color=B0:8D3A c:hdmi_rx_video_fifo_reset=B0:A0AC d:?hdmi_rx_video_fifo_reset?BIT=0003
+B0:A0D7	0	ms7200.c	_hdmirx_video_config	EXACT	c:?C?CLDOPTR=C:13EF c:_delay_units=C:32FB c:_hdmi_rx_controller_pixel_clk_config=B0:914D c:_hdmi_rx_set_avmute_black_color=B0:8D3A c:hdmi_rx_video_fifo_reset=B0:A0AC d:?XD?_HDMIRX_VIDEO_CONFIG?MS7200=1BD3 d:?_hdmirx_video_config?BYTE=1BD3 d:?hdmi_rx_video_fifo_reset?BIT=0003
+B0:A0FF	0	hdmi_tx_ddc.c	_edid_header_check	EXACT	c:?C?CLDOPTR=C:13EF c:?C?CLDPTR=C:13D6 d:?XD?_EDID_HEADER_CHECK?HDMI_TX_DDC=1BDB d:?_edid_header_check?BYTE=1BDB
+B0:A130	0	ms7200_drv_hdmi_rx.c	pdec_get_clk_rpt	EXACT	c:?C?ULSHR=C:1763 c:_read32=B1:9EBA
+B0:A147	0	ms7200_drv_hdmi_rx.c	pdec_get_scan_info	EXACT	c:_read32=B1:9EBA
+B0:A155	0	ms7200_drv_hdmi_rx.c	pdec_get_aspect_ratio	EXACT	c:?C?ULSHR=C:1763 c:_read32=B1:9EBA
+B0:A177	0	ms7200_drv_hdmi_rx.c	pdec_get_color_space	EXACT	c:?C?ULSHR=C:1763 c:_read32=B1:9EBA
+B0:A183	0	ms7200_drv_hdmi_rx.c	hdmi_rx_controller_get_gcp_avmute	EXACT	c:_read32=B1:9EBA
+B0:A194	0	ms7200_drv_hdmi_rx.c	hdmi_status_get_color_depth	EXACT	c:?C?ULSHR=C:1763 c:_read32=B1:9EBA
+B0:A1AB	0	ms7200_drv_hdmi_rx.c	pdec_get_colorimetry	EXACT	c:?C?LSTXDATA=C:18A4 c:?C?ULSHR=C:1763 c:_read32=B1:9EBA d:?XD?PDEC_GET_COLORIMETRY?MS7200_DRV_HDMI_RX=1BDE d:?pdec_get_colorimetry?BYTE=1BDE
+B0:A1F0	0	ms7200_drv_hdmi_rx.c	pdec_get_video_format	EXACT	c:?C?ULSHR=C:1763 c:_read32=B1:9EBA
+B0:A211	0	ms7200_drv_hdmi_rx.c	pdec_get_3D_structure	EXACT	c:?C?ULSHR=C:1763 c:_read32=B1:9EBA
+B0:A260	0	ms7200_drv_hdmi_rx.c	pdec_get_4Kx2K_vic	EXACT	c:?C?ULSHR=C:1763 c:_read32=B1:9EBA
+B0:A288	0	ms7200_drv_hdmi_rx.c	pdec_get_audio_bits	EXACT	c:?C?ULSHR=C:1763 c:_read32=B1:9EBA
+B0:A2A9	0	ms7200_drv_hdmi_rx.c	pdec_get_audio_channels	EXACT	c:_read32=B1:9EBA
+B0:A2B0	0	ms7200_drv_hdmi_rx.c	pdec_get_audio_speaker_locations	EXACT	c:?C?ULSHR=C:1763 c:_read32=B1:9EBA
+B0:A2BE	0	ms7200_drv_hdmi_rx.c	_pdec_get_audio_sample_packet	EXACT	c:?C?CSTOPTR=C:1461
+B0:A2FB	0	hdmi_tx_ddc.c	stream_start	EXACT	c:_regClearBits=B1:86A4 c:_regModifyBool=B1:8781 c:_regSetBits=B1:80F4
+B0:A334	0	ms7200_drv_hdmi_rx.c	phy_eqctrl1_write	EXACT	c:_hdmi_reg_write=B0:8111 d:?BI?PHY_EQCTRL1_WRITE?MS7200_DRV_HDMI_RX=0001 d:?XD?PHY_EQCTRL1_WRITE?MS7200_DRV_HDMI_RX=1B98 d:?phy_eqctrl1_write?BIT=0001 d:?phy_eqctrl1_write?BYTE=1B98
+B0:A359	0	ms7200_drv_hdmi_rx.c	_rx_bringup	EXACT	c:?C?ILDIX=C:1500 c:?C?LSTXDATA=C:18A4 c:_hdmi_rx_hdmi_interrupt_get_status_ext=B0:84AC c:_mode_search=B0:A404 c:_phy_eq_train=B0:9278 c:_spin2=C:32E9 c:_write32=B1:8000 c:phy_eq_default=B0:91C4 c:phy_eqctrl1_write=B0:A334 d:?XD?_RX_BRINGUP?MS7200_DRV_HDMI_RX=1B93 d:?_mode_search?BIT=0003 d:?_mode_search?BYTE=1BD6 d:?_rx_bringup?BYTE=1B93 d:?_write32?BYTE=1C02 d:?phy_eqctrl1_write?BIT=0001
+B0:A404	12	ms7200_drv_hdmi_rx.c	_mode_search	EXACT	c:_clock_settle_wait=B0:9384 c:_phy_eq_preset_apply=B0:91F3 c:phy_eq_default=B0:91C4 d:?BI?_MODE_SEARCH?MS7200_DRV_HDMI_RX=0003 d:?XD?_MODE_SEARCH?MS7200_DRV_HDMI_RX=1BD6 d:?_mode_search?BIT=0003 d:?_mode_search?BYTE=1BD6
+B0:A4AC	0	ms7200_drv_hdmi_rx.c	_phy_mode_step	EXACT	c:?C?LSTXDATA=C:18A4 c:_errdet_wrong_status=B0:9513 c:_mode_search=B0:A404 c:_read32=B1:9EBA c:_write32=B1:8000 d:?XD?_PHY_MODE_STEP?MS7200_DRV_HDMI_RX=1BD3 d:?_mode_search?BIT=0003 d:?_mode_search?BYTE=1BD6 d:?_phy_mode_step?BYTE=1BD3 d:?_write32?BYTE=1C02
+B0:A504	0	ms7200_drv_hdmi_rx.c	rx_phy_default	EXACT	c:?C?LSTKXDATA=C:18B0 c:_hdmi_reg_update=B0:8CF8 c:_write32=B1:8000 c:phy_eq_default=B0:91C4 d:?_write32?BYTE=1C02
+B0:A55B	0	ms7200.c	_hdmirx_init	EXACT	c:?C?LSTXDATA=C:18A4 c:_clock_rate_apply=B0:9089 c:_hdmi_rx_controller_reset=B0:88AD c:hdmi_rx_config=B0:8000 d:?XD?_HDMIRX_INIT?MS7200=1B8D d:?_hdmirx_init?BYTE=1B8D
+B0:A585	0	ms7200.c	_hdmirx_hdcp_init	EXACT	c:_hdmi_rx_controller_hdcp_init=B0:9D6E c:hdmi_rx_hdcp_encryption_enable=B0:95C5 d:?XD?_HDMIRX_HDCP_INIT?MS7200=1B93 d:?_hdmi_rx_controller_hdcp_init?BYTE=1B99 d:?_hdmirx_hdcp_init?BYTE=1B93 d:?hdmi_rx_hdcp_encryption_enable?BIT=0001
+B0:A5A2	0	hdmi_tx_ddc.c	_reg_read	EXACT	
+B0:A5A9	0	hdmi_input_regs.c	_xwrite	EXACT	
+B0:A5B0	0	hdmi_input_regs.c	_regModifyDirect	EXACT	c:_reg_read=B0:A5A2 c:_xwrite=B0:A5A9 d:?XD?_REGMODIFYDIRECT?HDMI_INPUT_REGS=1B65 d:?_regModifyDirect?BYTE=1B65
+B0:A5CB	0	hdmi_tx_ddc.c	serm_mode_select	EXACT	c:_regModifyDirect=B0:A5B0 d:?BI?SERM_MODE_SELECT?HDMI_TX_DDC=0000 d:?serm_mode_select?BIT=0000
+B0:A5DE	0	hdmi_tx_ddc.c	_serm_read16	EXACT	c:_delay_units=C:32FB d:?XD?_SERM_READ16?HDMI_TX_DDC=1B61 d:?_serm_read16?BYTE=1B61
+B0:A647	0	hdmi_tx_ddc.c	_serm_write16_muxed	EXACT	c:_delay_units=C:32FB c:serm_mode_select=B0:A5CB d:?XD?_SERM_WRITE16_MUXED?HDMI_TX_DDC=1B61 d:?_serm_write16_muxed?BYTE=1B61 d:?serm_mode_select?BIT=0000
+B0:A68E	0	hdmi_tx_ddc.c	_serm_write16	EXACT	c:_delay_units=C:32FB d:?XD?_SERM_WRITE16?HDMI_TX_DDC=1BDE d:?_serm_write16?BYTE=1BDE
+B0:A6DC	0	hdmi_tx_ddc.c	fd04_bit2_apply	EXACT	c:_regModifyBool=B1:8781 d:?BI?FD04_BIT2_APPLY?HDMI_TX_DDC=0001 d:?fd04_bit2_apply?BIT=0001
+B0:A6E5	0	hdmi_tx_ddc.c	_hd_tx_phy_init	EXACT	c:_regClearBits=B1:86A4 c:_serm_write16=B0:A68E d:?XD?_HD_TX_PHY_INIT?HDMI_TX_DDC=1BD6 d:?_hd_tx_phy_init?BYTE=1BD6
+B0:A73B	0	hdmi_tx_ddc.c	_serm_pll_program	EXACT	c:_serm_write16=B0:A68E d:?XD?_SERM_PLL_PROGRAM?HDMI_TX_DDC=1BD6 d:?_serm_pll_program?BYTE=1BD6
+B0:A81C	0	hdmi_tx_ddc.c	hd_tx_shell_set_hd_out	EXACT	c:_regModifyBool=B1:8781 d:?BI?HD_TX_SHELL_SET_HD_OUT?HDMI_TX_DDC=0006 d:?XD?HDMI_TX_DDC=1061 d:?hd_tx_shell_set_hd_out?BIT=0006 d:hdmi_bank=1061
+B0:A83A	0	hdmi_tx_ddc.c	_hd_tx_shell_set_color_space	EXACT	c:_regModify=B1:87A9 d:?XD?HDMI_TX_DDC=1061 d:hdmi_bank=1061
+B0:A85F	0	hdmi_tx_ddc.c	_hd_tx_shell_set_audio_bits	EXACT	c:_regModify=B1:87A9 d:?XD?HDMI_TX_DDC=1061 d:hdmi_bank=1061
+B0:A872	0	hdmi_tx_ddc.c	_hd_tx_shell_set_audio_channels	EXACT	c:_regModify=B1:87A9 d:?XD?HDMI_TX_DDC=1061 d:hdmi_bank=1061
+B0:A88F	0	hdmi_tx_ddc.c	fd02_fields_apply	EXACT	c:_regModifyBool=B1:8781 d:?BI?FD02_FIELDS_APPLY?HDMI_TX_DDC=0001 d:?fd02_fields_apply?BIT=0001
+B0:A8B6	0	hdmi_tx_ddc.c	always_false	WEAK	
+B0:A8C0	0	hdmi_tx_ddc.c	_ddc_read	EXACT	c:?C?CSTOPTR=C:1461 c:?C?CSTPTR=C:144F c:?C?IILDX=C:14EA c:_delay_units=C:32FB d:?XD?_DDC_READ?HDMI_TX_DDC=1BDB d:?_ddc_read?BYTE=1BDB
+B0:A9FE	4	hdmi_tx_ddc.c	_ddc_read_seg	EXACT	c:?C?CSTOPTR=C:1461 c:?C?CSTPTR=C:144F c:?C?IILDX=C:14EA c:_delay_units=C:32FB d:?XD?_DDC_READ_SEG?HDMI_TX_DDC=1C64 d:?_ddc_read_seg?BYTE=1C64
+B0:AB04	0	hdmi_tx_ddc.c	_edid_read_extensions	EXACT	c:_cea_ext_parse=B0:97C1 c:_ddc_read_seg=B0:A9FE c:_edid_block_checksum_ok=B0:AC06 d:?BI?_EDID_READ_EXTENSIONS?HDMI_TX_DDC=0008 d:?XD?_EDID_READ_EXTENSIONS?HDMI_TX_DDC=1BDB d:?_cea_ext_parse?BYTE=1C64 d:?_ddc_read_seg?BYTE=1C64 d:?_edid_read_extensions?BIT=0008 d:?_edid_read_extensions?BYTE=1BDB
+B0:AC06	0	hdmi_tx_ddc.c	_edid_block_checksum_ok	EXACT	c:?C?CLDOPTR=C:13EF d:?XD?_EDID_BLOCK_CHECKSUM_OK?HDMI_TX_DDC=1C64 d:?_edid_block_checksum_ok?BYTE=1C64
+B0:AC30	0	hdmi_tx_ddc.c	_edid_parse_descriptor	EXACT	c:?C?CLDOPTR=C:13EF c:?C?ISTOPTR=C:15E5 c:?C?LIMUL=C:1AB6 c:?C?LSTOPTR=C:17F3 d:?XD?_EDID_PARSE_DESCRIPTOR?HDMI_TX_DDC=1BE3 d:?_edid_parse_descriptor?BYTE=1BE3
+B0:AD93	0	hdmi_tx_ddc.c	_edid_parse_descriptors	EXACT	c:_edid_parse_descriptor=B0:AC30 d:?XD?_EDID_PARSE_DESCRIPTORS?HDMI_TX_DDC=1BDB d:?_edid_parse_descriptor?BYTE=1BE3 d:?_edid_parse_descriptors?BYTE=1BDB
+B0:ADD4	0	hdmi_tx_ddc.c	_edid_max_mode	EXACT	c:?C?CLDOPTR=C:13EF c:?C?LLDOPTR=C:17A9 c:?C?LSTKXDATA=C:18B0 c:?C?LSTOPTR=C:17F3 c:?C?ULCMP=C:1752 d:?XD?_EDID_MAX_MODE?HDMI_TX_DDC=1C71 d:?_edid_max_mode?BYTE=1C71
+B0:AE9D	0	hdmi_tx_ddc.c	_hdmi_vic_scan	EXACT	c:?C?CLDOPTR=C:13EF d:?XD?_HDMI_VIC_SCAN?HDMI_TX_DDC=1C7E d:?_hdmi_vic_scan?BYTE=1C7E
+D:DFF3	0	ram_1c82.c	led_gap	EXACT	
+D:E005	0	ram_1c82.c	led_bit	EXACT	c:led_gap=D:DFF3 d:?BI?LED_BIT?RAM_1C82=0001 d:?led_bit?BIT=0001
+D:E018	0	ram_1c82.c	_led_byte	EXACT	c:led_bit=D:E005 d:?led_bit?BIT=0001
+D:E03B	0	ram_1c82.c	_led_pixel	EXACT	c:_led_byte=D:E018
+D:E047	0	ram_1c82.c	led_cycle	EXACT	c:_led_pixel=D:E03B d:?XD?RAM_1C82=1C81 d:v_1c81=1C81 d:v_1c82=1C82 d:v_1c8B=1C8B
+D:E07B	0	ram_1c82.c	led_blink	EXACT	c:_led_pixel=D:E03B d:?XD?RAM_1C82=1C81 d:v_1c83=1C83 d:v_1c84=1C84 d:v_1c85=1C85 d:v_1c8B=1C8B
+D:E0BF	0	ram_1c82.c	led_task	EXACT	c:led_blink=D:E07B c:led_cycle=D:E047 c:led_off=D:E106 c:led_rotate_show=D:E11B d:?DT?RAM_1C82=002A d:?XD?RAM_1C82=1C81 d:d_41=002B d:v_1c89=1C89 d:v_1c8A=1C8A
+D:E106	0	ram_1c82.c	led_off	EXACT	c:_led_pixel=D:E03B d:?XD?RAM_1C82=1C81 d:v_1c88=1C88
+D:E11B	0	ram_1c82.c	led_rotate_show	EXACT	c:_led_pixel=D:E03B c:led_rotate=D:E16E d:?XD?RAM_1C82=1C81 d:v_1c86=1C86 d:v_1c8B=1C8B
+D:E16E	0	ram_1c82.c	led_rotate	EXACT	d:?XD?RAM_1C82=1C81 d:v_1c8B=1C8B
+D:E1DF	0	usb_app.c	mode_log_valid	EXACT	c:_flash_read_api=B1:B746 c:_pin_mux_select=B1:B529 c:spi_flash_init_api=B1:B743 d:?XD?MODE_LOG_VALID?USB_APP=1B8D d:?_flash_read_api?BYTE=1B99 d:?mode_log_valid?BYTE=1B8D d:v_1ca0=1CA0
+D:E678	0	lut_pad_spi_init.c	spi_flash_master_init	EXACT	
+B1:8000	0	reg32_port.c	_write32	EXACT	c:?C?ULSHR=C:1763 c:_win_write=B1:804B d:?XD?_WRITE32?REG32_PORT=1C02 d:?_write32?BYTE=1C02
+B1:804B	0	reg32_port.c	_win_write	EXACT	c:?C?CLDOPTR=C:13EF d:?XD?_WIN_WRITE?REG32_PORT=1C0C d:?_win_write?BYTE=1C0C
+B1:8092	0	reg32_port.c	_reg_modify32	EXACT	c:?C?LNOT=C:172F c:?C?LSTXDATA=C:18A4 c:_read32=B1:9EBA c:_write32=B1:8000 d:?XD?_REG_MODIFY32?REG32_PORT=1BF4 d:?_reg_modify32?BYTE=1BF4 d:?_write32?BYTE=1C02
+B1:80F4	0	reg_modify.c	_regSetBits	EXACT	c:_regModify=B1:87A9
+B1:8104	0	hdmi_input.c	win_path_nv12_init	EXACT	c:_regClearBits=B1:86A4 c:_regModifyBool=B1:8781 c:_regSetBits=B1:80F4 d:v_1e90=1EB1
+B1:81F5	0	hdmi_input.c	hdmi_rx_front_init	EXACT	c:_regSetBits=B1:80F4 d:v_1e90=1EB1
+B1:832F	0	hdmi_input.c	win_path_direct_mjpeg_init	EXACT	c:?C?LMUL=C:1612 c:?C?LSTKXDATA=C:18B0 c:?C?LSTXDATA=C:18A4 c:?C?ULDIV=C:169D c:?C?ULSHR=C:1763 c:_regClearBits=B1:86A4 c:_regModifyBool=B1:8781 c:_regSetBits=B1:80F4 d:?XD?WIN_PATH_DIRECT_MJPEG_INIT?HDMI_INPUT=1BEC d:?win_path_direct_mjpeg_init?BYTE=1BEC d:stream_fps=0032 d:v_1e90=1EB1 d:v_1e93=1EB4
+B1:8587	0	hdmi_input.c	win_path_slow_init	EXACT	c:_regClearBits=B1:86A4 c:_regModifyBool=B1:8781 c:_regSetBits=B1:80F4 d:v_1e90=1EB1
+B1:860C	0	hdmi_input.c	win_path_scaler_init	EXACT	c:_regClearBits=B1:86A4 c:_regModifyBool=B1:8781 c:_regSetBits=B1:80F4 d:v_1e90=1EB1 d:v_1e92=1EB3
+B1:86A4	0	reg_modify.c	_regClearBits	WEAK	c:_regModify=B1:87A9
+B1:86A8	0	hdmi_input.c	_frame_rate_mode	EXACT	c:_regClearBits=B1:86A4 c:_regModify=B1:87A9 c:_regSetBits=B1:80F4 d:?XD?_FRAME_RATE_MODE?HDMI_INPUT=1BEB d:?_frame_rate_mode?BYTE=1BEB d:v_1e90=1EB1 d:v_1e92=1EB3
+B1:8781	0	reg_modify.c	_regModifyBool	EXACT	c:_regClearBits=B1:86A4 c:_regSetBits=B1:80F4 d:?XD?_REGMODIFYBOOL?REG_MODIFY=1BF6 d:?_regModifyBool?BYTE=1BF6
+B1:87A9	0	reg_modify.c	_regModify	EXACT	d:?XD?_REGMODIFY?REG_MODIFY=1BFA d:?_regModify?BYTE=1BFA
+B1:87FF	0	reg32_port.c	_reg_modify_bool32	EXACT	c:?C?LSTXDATA=C:18A4 c:_reg_clear_bits32=B1:8816 c:_reg_set_bits32=B1:DE67 d:?BI?_REG_MODIFY_BOOL32?REG32_PORT=0007 d:?XD?_REG_MODIFY_BOOL32?REG32_PORT=1BE8 d:?_reg_clear_bits32?BYTE=1BEE d:?_reg_modify_bool32?BIT=0007 d:?_reg_modify_bool32?BYTE=1BE8 d:?_reg_set_bits32?BYTE=1BEE
+B1:8816	0	reg32_port.c	_reg_clear_bits32	EXACT	c:?C?LSTKXDATA=C:18B0 c:?C?LSTXDATA=C:18A4 c:_reg_modify32=B1:8092 d:?XD?_REG_CLEAR_BITS32?REG32_PORT=1BEE d:?_reg_clear_bits32?BYTE=1BEE d:?_reg_modify32?BYTE=1BF4
+B1:8B3D	0	hdmi_input.c	otg_update_wait	EXACT	c:_regSetBits=B1:80F4 c:_spin2=C:32E9 d:?BI?OTG_UPDATE_WAIT?HDMI_INPUT=0004 d:?XD?OTG_UPDATE_WAIT?HDMI_INPUT=1BEB d:?otg_update_wait?BIT=0004 d:?otg_update_wait?BYTE=1BEB
+B1:8B6D	0	hdmi_input.c	_video_path_select	EXACT	c:?C?CLDPTR=C:13D6 c:?C?CSTPTR=C:144F c:?C?ILDOPTR=C:1541 c:_abs=C:2265 d:?BI?HDMI_INPUT=0013 d:?XD?HDMI_INPUT=2002 d:?XD?_VIDEO_PATH_SELECT?HDMI_INPUT=1BEB d:?_video_path_select?BYTE=1BEB d:fixed_video_sel=21DC d:forced_vid_sel=23E6 d:in_is_valid=0015 d:last_area=21D4 d:stream_bw_high=2627
+B1:8DEF	0	hdmi_input.c	_timing_differs	EXACT	c:?C?CLDPTR=C:13D6 c:?C?ILDOPTR=C:1541 d:?XD?_TIMING_DIFFERS?HDMI_INPUT=1BD3 d:?_timing_differs?BYTE=1BD3
+B1:8F40	0	hdmi_input.c	_win_in_stride_set	EXACT	d:v_1e90=1EB1
+B1:8F77	0	video_mode_table.c	_mode_lookup	EXACT	c:?C?COPY=C:13B0 c:?C?ILDOPTR=C:1541 d:?CO?VIDEO_MODE_TABLE=25B2 d:?XD?_MODE_LOOKUP?VIDEO_MODE_TABLE=1BDE d:?_mode_lookup?BYTE=1BDE
+B1:8FFB	0	hdmi_input.c	win_en_set	EXACT	c:_regModifyBool=B1:8781 d:?BI?WIN_EN_SET?HDMI_INPUT=0004 d:?win_en_set?BIT=0004 d:v_1e90=1EB1
+B1:9007	0	hdmi_input.c	win_pll2_rearm	EXACT	c:_pixel_pll_program=B1:9039 c:rx_f500_bit0_set=B1:D8E6 c:source_scan=B1:9874 c:win_b7_set=B1:9029 c:win_en_set=B1:8FFB d:?XD?HDMI_INPUT=2002 d:?win_b7_set?BIT=0004 d:?win_en_set?BIT=0004 d:alt_pll_f=21D9
+B1:9029	0	hdmi_input.c	win_b7_set	EXACT	c:_regModifyBool=B1:8781 d:?BI?WIN_B7_SET?HDMI_INPUT=0004 d:?win_b7_set?BIT=0004 d:v_1e90=1EB1
+B1:9039	0	pixel_clock_pll.c	_pixel_pll_program	EXACT	c:?C?LIMUL=C:1AB6 c:?C?LSHL=C:1776 c:?C?LSTXDATA=C:18A4 c:?C?SLCMP=C:173C c:?C?ULCMP=C:1752 c:?C?ULDIV=C:169D c:?C?ULSHR=C:1763 c:_fracpll_band_set=B1:D8EF c:_fracpll_enable=B1:9663 c:_regClearBits=B1:86A4 c:_regModifyBool=B1:8781 c:pixclk_wait_ready=B1:D981 d:?CO?PIXEL_CLOCK_PLL=27BE d:?XD?_PIXEL_PLL_PROGRAM?PIXEL_CLOCK_PLL=1BDE d:?_fracpll_enable?BIT=0004 d:?_pixel_pll_program?BYTE=1BDE d:pll_slot=1EC5
+B1:9663	0	pixel_clock_pll.c	_fracpll_enable	EXACT	c:_delay_units=C:32FB c:_regModifyBool=B1:8781 d:?BI?_FRACPLL_ENABLE?PIXEL_CLOCK_PLL=0004 d:?XD?_FRACPLL_ENABLE?PIXEL_CLOCK_PLL=1BEC d:?_fracpll_enable?BIT=0004 d:?_fracpll_enable?BYTE=1BEC d:pll_slot=1EC5
+B1:97FB	0	hdmi_rx_eq.c	_hdmi_rx_setup	EXACT	c:_regClearBits=B1:86A4 c:_regModify=B1:87A9 c:_regSetBits=B1:80F4 d:?XD?_HDMI_RX_SETUP?HDMI_RX_EQ=1BD9 d:?_hdmi_rx_setup?BYTE=1BD9
+B1:9874	0	hdmi_rx_eq.c	source_scan	EXACT	c:_delay_units=C:32FB c:_hdmi_rx_setup=B1:97FB c:f5e0_probe=B1:D16E c:f5ed_f5cf_enable=B1:98E2 c:reg_f5c0_bit0=B1:AF1D c:rx_eq_defaults=B1:D12B c:rx_eq_train=B1:D04E c:rx_f5c0_bit0_set=B1:AEF7 d:?XD?HDMI_RX_EQ=1EB5 d:?f5ed_f5cf_enable?BIT=0004
+B1:98E2	0	hdmi_rx_eq.c	f5ed_f5cf_enable	EXACT	c:_delay_units=C:32FB c:_regClearBits=B1:86A4 c:_regSetBits=B1:80F4 d:?BI?F5ED_F5CF_ENABLE?HDMI_RX_EQ=0004 d:?f5ed_f5cf_enable?BIT=0004
+B1:9999	0	hdmi_input.c	video_mute_set	EXACT	c:_regModifyBool=B1:8781 d:?BI?VIDEO_MUTE_SET?HDMI_INPUT=0004 d:?video_mute_set?BIT=0004
+B1:9EBA	0	reg32_port.c	_read32	EXACT	c:?C?LSHL=C:1776 c:_win_read=B1:DE13 d:?XD?_READ32?REG32_PORT=1C02 d:?_read32?BYTE=1C02
+B1:A418	0	spi_master.c	_spi_flash_exchange	EXACT	c:?C?CLDOPTR=C:13EF c:?C?CLDPTR=C:13D6 c:?C?CSTOPTR=C:1461 c:_spi_xfer_byte=B1:CFDD d:?XD?_SPI_FLASH_EXCHANGE?SPI_MASTER=116F d:?_spi_flash_exchange?BYTE=116F
+B1:A4E6	0	spi_nor_flash.c	flash_write_enable	EXACT	c:?C?COPY=C:13B0 c:_spi_flash_exchange=B1:A418 c:flash_cs_release=B1:A50A c:spi_cs_low=B1:A746 d:?CO?SPI_NOR_FLASH=2792 d:?XD?FLASH_WRITE_ENABLE?SPI_NOR_FLASH=1ED2 d:?flash_write_enable?BYTE=1ED2
+B1:A50A	0	spi_nor_flash.c	flash_cs_release	EXACT	
+B1:A50D	0	spi_nor_flash.c	_flash_read	EXACT	c:?C?COPY=C:13B0 c:?C?LSTXDATA=C:18A4 c:?C?ULSHR=C:1763 c:_spi_flash_exchange=B1:A418 c:_spi_flash_read=B1:C5EF c:flash_cs_release=B1:A50A c:spi_cs_low=B1:A746 d:?CO?SPI_NOR_FLASH=2792 d:?XD?_FLASH_READ?SPI_NOR_FLASH=114D d:?_flash_read?BYTE=114D
+B1:A562	0	spi_nor_flash.c	flash_erase_chip_checked	EXACT	c:_flash_erase_chip=B1:A5B6 c:_flash_page_program=B1:A686 c:_flash_read=B1:A50D c:flash_write_enable=B1:A4E6 d:?XD?FLASH_ERASE_CHIP_CHECKED?SPI_NOR_FLASH=1ED3 d:?_flash_page_program?BYTE=1140 d:?_flash_read?BYTE=114D d:?flash_erase_chip_checked?BYTE=1ED3
+B1:A5B6	0	spi_nor_flash.c	_flash_erase_chip	EXACT	c:?C?COPY=C:13B0 c:_flash_read_status=B1:A749 c:_spi_flash_exchange=B1:A418 c:flash_cs_release=B1:A50A c:spi_cs_low=B1:A746 d:?CO?SPI_NOR_FLASH=2792 d:?XD?_FLASH_ERASE_CHIP?SPI_NOR_FLASH=1ECB d:?_flash_erase_chip?BYTE=1ECB
+B1:A5E5	0	spi_nor_flash.c	_flash_erase_block_checked	EXACT	c:?C?LSTXDATA=C:18A4 c:?C?ULCMP=C:1752 c:_flash_erase_block=B1:A6E5 c:_flash_page_program=B1:A686 c:_flash_read=B1:A50D c:flash_write_enable=B1:A4E6 d:?XD?_FLASH_ERASE_BLOCK_CHECKED?SPI_NOR_FLASH=1B61 d:?_flash_erase_block_checked?BYTE=1B61 d:?_flash_page_program?BYTE=1140 d:?_flash_read?BYTE=114D
+B1:A686	0	spi_nor_flash.c	_flash_page_program	EXACT	c:?C?COPY=C:13B0 c:?C?LSTXDATA=C:18A4 c:?C?ULSHR=C:1763 c:_flash_read_status=B1:A749 c:_spi_flash_exchange=B1:A418 c:flash_cs_release=B1:A50A c:spi_cs_low=B1:A746 d:?CO?SPI_NOR_FLASH=2792 d:?XD?_FLASH_PAGE_PROGRAM?SPI_NOR_FLASH=1140 d:?_flash_page_program?BYTE=1140
+B1:A6E5	0	spi_nor_flash.c	_flash_erase_block	EXACT	c:?C?COPY=C:13B0 c:?C?LSTXDATA=C:18A4 c:?C?ULSHR=C:1763 c:_flash_read_status=B1:A749 c:_spi_flash_exchange=B1:A418 c:flash_cs_release=B1:A50A c:spi_cs_low=B1:A746 d:?CO?SPI_NOR_FLASH=2792 d:?XD?_FLASH_ERASE_BLOCK?SPI_NOR_FLASH=1B66 d:?_flash_erase_block?BYTE=1B66
+B1:A746	0	spi_nor_flash.c	spi_cs_low	EXACT	
+B1:A749	0	spi_nor_flash.c	_flash_read_status	EXACT	c:?C?COPY=C:13B0 c:_spi_flash_exchange=B1:A418 c:_spi_flash_read=B1:C5EF c:flash_cs_release=B1:A50A c:spi_cs_low=B1:A746 d:?CO?SPI_NOR_FLASH=2792 d:?XD?_FLASH_READ_STATUS?SPI_NOR_FLASH=1EC9 d:?_flash_read_status?BYTE=1EC9
+B1:A7F5	0	ram_1e8c.c	_out_timing_apply	EXACT	c:?C?CLDPTR=C:13D6 c:?C?COPY=C:13B0 c:?C?ILDOPTR=C:1541 c:?C?IMUL=C:1483 c:_otg_hsync_set=B1:D2BD c:_otg_htotal_set=B1:D2AB c:_otg_vsync_set=B1:D39C c:_otg_vtotal_set=B1:D2B4 c:_otg_win1_hend_set=B1:D86A c:_otg_win1_hstart_set=B1:D861 c:_otg_win1_vend_set=B1:D87C c:_otg_win1_vstart_set=B1:D873 c:_otg_win2_hend_set=B1:D846 c:_otg_win2_hstart_set=B1:D83D c:_otg_win2_vend_set=B1:D858 c:_otg_win2_vstart_set=B1:D84F d:?CO?RAM_1E8C=27E3 d:?XD?RAM_1E8C=1189 d:?XD?_OUT_TIMING_APPLY?RAM_1E8C=1BDE d:?_out_timing_apply?BYTE=1BDE d:vo_hactive=1189 d:vo_htotal=118B
+B1:A99C	0	hdmi_input.c	direct_mjpeg_vtotal_adjust	EXACT	c:?C?LIMUL=C:1AB6 c:?C?LMUL=C:1612 c:?C?UIDIV=C:1495 c:?C?ULDIV=C:169D c:_abs=C:2265 c:_f664_set=B1:AABE d:?XD?DIRECT_MJPEG_VTOTAL_ADJUST?HDMI_INPUT=1BDE d:?XD?HDMI_INPUT=2002 d:?direct_mjpeg_vtotal_adjust?BYTE=1BDE d:hdmi_source_fmt=23E7 d:out_timing=240E
+B1:AABE	8	hdmi_input.c	_f664_set	EXACT	
+B1:AE8A	0	hdmi_input.c	rx_interlace_set	EXACT	c:_regModifyBool=B1:8781 c:fc85_bit1_apply=B1:AE93 c:sharpness_set=B1:D885 d:?BI?FC85_BIT1_APPLY?HDMI_INPUT=0005 d:?BI?RX_INTERLACE_SET?HDMI_INPUT=0004 d:?fc85_bit1_apply?BIT=0005 d:?rx_interlace_set?BIT=0004 d:?sharpness_set?BIT=0005
+B1:AE93	9	hdmi_input.c	fc85_bit1_apply	EXACT	c:_regModifyBool=B1:8781 d:?BI?FC85_BIT1_APPLY?HDMI_INPUT=0005 d:?fc85_bit1_apply?BIT=0005
+B1:AEC8	0	hdmi_input.c	output_recycle	EXACT	c:_delay_units=C:32FB c:_regModify=B1:87A9 c:f5ed_f5cf_enable=B1:98E2 c:f660_bit0_apply=B1:AF00 c:rx_f5c0_bit0_set=B1:AEF7 d:?f5ed_f5cf_enable?BIT=0004 d:?f660_bit0_apply?BIT=0004
+B1:AEF7	0	reg_modify.c	rx_f5c0_bit0_set	EXACT	c:_regSetBits=B1:80F4
+B1:AF00	0	hdmi_input.c	f660_bit0_apply	EXACT	c:_regModifyBool=B1:8781 d:?BI?F660_BIT0_APPLY?HDMI_INPUT=0004 d:?f660_bit0_apply?BIT=0004
+B1:AF0A	0	hdmi_input.c	video_output_mute	EXACT	c:video_mute_set=B1:9999 c:video_status_get=B1:AF33 d:?XD?HDMI_INPUT=2002 d:?video_mute_set?BIT=0004 d:pic_mute_saved=2643
+B1:AF1D	7	hdmi_rx_eq.c	reg_f5c0_bit0	EXACT	
+B1:AF33	0	hdmi_input.c	video_status_get	EXACT	
+B1:AF45	0	hdmi_input.c	video_out_reapply	EXACT	c:_video_mute_byte=B1:AF97 c:video_path_reapply=B1:AF52 d:?video_path_reapply?BIT=0003
+B1:AF52	0	hdmi_input.c	video_path_reapply	EXACT	c:?C?UIDIV=C:1495 c:_input_colour_format_apply=B1:D194 c:_spin2=C:32E9 c:_video_mute_byte=B1:AF97 c:capture_release=B1:96F2 c:frame_rate_apply=B1:AAE1 c:output_recycle=B1:AEC8 c:video_mute_set=B1:9999 d:?BI?HDMI_INPUT=0013 d:?BI?VIDEO_PATH_REAPPLY?HDMI_INPUT=0003 d:?XD?HDMI_INPUT=2002 d:?XD?VIDEO_PATH_REAPPLY?HDMI_INPUT=1BD3 d:?_input_colour_format_apply?BYTE=1BD8 d:?video_mute_set?BIT=0004 d:?video_path_reapply?BIT=0003 d:?video_path_reapply?BYTE=1BD3 d:hdmi_source_fmt=23E7 d:in_is_valid=0015 d:in_vfreq_x100=2425 d:stream_fps=0032
+B1:AF97	0	hdmi_input.c	_video_mute_byte	EXACT	c:video_mute_set=B1:9999 d:?video_mute_set?BIT=0004
+B1:AFD2	0	video_out_timing.c	_brightness_apply	EXACT	c:?C?IMUL=C:1483 c:?C?UIDIV=C:1495 d:?XD?VIDEO_OUT_TIMING=10C3 d:pu_brightness=1165 d:vo_brightness=10C4
+B1:B035	0	video_out_timing.c	_hue_apply	EXACT	c:?C?IMUL=C:1483 c:?C?UIDIV=C:1495 d:?XD?VIDEO_OUT_TIMING=10C3 d:pu_hue=1167 d:vo_tint=10C5
+B1:B168	0	hdmi_input.c	_ram_block_digits	EXACT	c:?C?CSTOPTR=C:1461 c:?C?CSTPTR=C:144F c:?C?ILDOPTR=C:1541 c:?C?UIDIV=C:1495 d:?XD?_RAM_BLOCK_DIGITS?HDMI_INPUT=1B98 d:?_ram_block_digits?BYTE=1B98 d:config_desc=1350
+B1:B26F	0	hdmi_input.c	_usb_desc_stage	EXACT	c:_flash_write=B1:B685 c:_pin_mux_select=B1:B529 c:_pixel_pll_program=B1:9039 c:_ram_block_digits=B1:B168 c:_spi_read=B1:B654 c:spi_flash_master_init=B1:B743 c:usb_start=C:73B3 d:?XD?HDMI_INPUT=2002 d:?XD?_USB_DESC_STAGE?HDMI_INPUT=1B8D d:?_flash_write?BYTE=115A d:?_spi_read?BYTE=1178 d:?_usb_desc_stage?BYTE=1B8D d:device_desc_hs=1DCA d:device_desc_ss=1DDC d:erase_pending=001C d:fh_prod_h=1FD6 d:fh_prod_l=1FD7 d:fh_sound=1FF0 d:fh_vend_h=1FD4 d:fh_vend_l=1FD5 d:fh_video=1FE0 d:hid_only=001B d:product_name_usb2=2898 d:product_name_usb3_str2=264F d:pu_brightness=1165 d:pu_contrast=116B d:pu_hue=1167 d:pu_sat=1169 d:stock_audio_ss=1E3A d:stock_audio_usb2=1E7A d:stock_capture_ss=1DEE d:stock_capture_usb2=1E14 d:str_audio_ss=201C d:str_audio_usb2=2176 d:str_stock_serial_ss=1DA6 d:str_stock_serial_usb2=1DB8 d:v_1e93=1EB4
+B1:B529	0	video_out_timing_api.c	_pin_mux_select	EXACT	
+B1:B55A	0	hdmi_input.c	_win_out_stride_set	EXACT	d:v_1e90=1EB1
+B1:B654	0	spi_nor_flash.c	_spi_read	EXACT	c:?C?LSTXDATA=C:18A4 c:_flash_read=B1:A50D d:?XD?_SPI_READ?SPI_NOR_FLASH=1178 d:?_flash_read?BYTE=114D d:?_spi_read?BYTE=1178
+B1:B685	0	spi_nor_flash.c	_flash_write	EXACT	c:?C?IILDX=C:14EA c:?C?LSTXDATA=C:18A4 c:_flash_page_program=B1:A686 c:flash_write_enable=B1:A4E6 d:?XD?_FLASH_WRITE?SPI_NOR_FLASH=115A d:?_flash_page_program?BYTE=1140 d:?_flash_write?BYTE=115A
+B1:B743	0	lut_pad_spi_init_b1.c	spi_flash_init_api	WEAK	c:spi_flash_master_init=D:E678
+B1:B746	0	lut_pad_spi_init_b1.c	_flash_read_api	EXACT	c:_spi_read=B1:B654 d:?XD?_FLASH_READ_API?LUT_PAD_SPI_INIT_B1=1B99 d:?_flash_read_api?BYTE=1B99 d:?_spi_read?BYTE=1178
+B1:B75C	0	lut_pad_spi_init_b1.c	_flash_write_api	EXACT	c:_flash_write=B1:B685 d:?XD?_FLASH_WRITE_API?LUT_PAD_SPI_INIT_B1=1B90 d:?_flash_write?BYTE=115A d:?_flash_write_api?BYTE=1B90
+B1:B799	0	video_out_timing.c	_saturation_apply	EXACT	c:?C?IMUL=C:1483 c:?C?UIDIV=C:1495 d:?XD?VIDEO_OUT_TIMING=10C3 d:pu_sat=1169 d:vo_saturation=10C9
+B1:B7EA	0	hdmi_input.c	_scaler_ratio_set	EXACT	c:?C?ILDOPTR=C:1541 c:?C?ILDPTR=C:1516 c:?C?LIMUL=C:1AB6 c:?C?LSTKXDATA=C:18B0 c:?C?LSTXDATA=C:18A4 c:?C?ULDIV=C:169D c:_s2_in_size_set=B1:BB16 c:_s2_out_size_set=B1:BB3B c:_s2_scale_ratio_set=B1:BB60 c:s2_h_scale_enable=B1:B93A c:s2_v_scale_enable=B1:BBB9 d:?BI?_SCALER_RATIO_SET?HDMI_INPUT=0004 d:?XD?_SCALER_RATIO_SET?HDMI_INPUT=1BEB d:?_scaler_ratio_set?BIT=0004 d:?_scaler_ratio_set?BYTE=1BEB d:?s2_h_scale_enable?BIT=0006 d:?s2_v_scale_enable?BIT=0006
+B1:B93A	0	hdmi_input.c	s2_h_scale_enable	EXACT	c:_regModifyBool=B1:8781 d:?BI?S2_H_SCALE_ENABLE?HDMI_INPUT=0006 d:?s2_h_scale_enable?BIT=0006
+B1:B974	0	hdmi_input.c	_scaler_decim_set	EXACT	c:?C?ILDOPTR=C:1541 c:?C?ILDPTR=C:1516 c:?C?UIDIV=C:1495 c:_regModify=B1:87A9 d:?XD?_SCALER_DECIM_SET?HDMI_INPUT=1BF2 d:?_scaler_decim_set?BYTE=1BF2
+B1:BA53	0	hdmi_input.c	_scaler_set_size	EXACT	c:?C?ILDOPTR=C:1541 c:?C?ILDPTR=C:1516 c:_regClearBits=B1:86A4 c:_regModify=B1:87A9 c:_regSetBits=B1:80F4 c:_scaler_decim_set=B1:B974 d:?XD?_SCALER_SET_SIZE?HDMI_INPUT=1BEB d:?_scaler_decim_set?BYTE=1BF2 d:?_scaler_set_size?BYTE=1BEB
+B1:BB16	0	hdmi_input.c	_s2_in_size_set	EXACT	
+B1:BB3B	0	hdmi_input.c	_s2_out_size_set	EXACT	
+B1:BB60	0	hdmi_input.c	_s2_scale_ratio_set	EXACT	c:?C?SLDIV=C:00AD d:?XD?_S2_SCALE_RATIO_SET?HDMI_INPUT=1BF5 d:?_s2_scale_ratio_set?BYTE=1BF5
+B1:BBA7	0	hdmi_input.c	s2_defaults	EXACT	c:_s2_sizes_mode_set=B1:BC19 c:out_fmt_bit1_clear=B1:BD82 c:out_fmt_bit2_set=B1:BD74 c:s2_h_scale_enable=B1:B93A c:s2_v_scale_enable=B1:BBB9 d:?out_fmt_bit1_clear?BIT=0004 d:?out_fmt_bit2_set?BIT=0004 d:?s2_h_scale_enable?BIT=0006 d:?s2_v_scale_enable?BIT=0006
+B1:BBB9	0	hdmi_input.c	s2_v_scale_enable	EXACT	c:_regModifyBool=B1:8781 d:?BI?S2_V_SCALE_ENABLE?HDMI_INPUT=0006 d:?s2_v_scale_enable?BIT=0006
+B1:BBC9	0	hdmi_input.c	scaler_picture_defaults	EXACT	c:_fcba_low_set=B1:BBDC c:_regModify=B1:87A9 c:_scaler_picture_init=B1:BBCE c:picture_proc_defaults=B1:BBF5 c:s2_defaults=B1:BBA7 d:?XD?HDMI_INPUT=2002 d:?XD?_SCALER_PICTURE_INIT?HDMI_INPUT=1BEB d:?_scaler_picture_init?BYTE=1BEB d:in_arg_sts=21B6
+B1:BBCE	5	hdmi_input.c	_scaler_picture_init	EXACT	c:_fcba_low_set=B1:BBDC c:_regModify=B1:87A9 c:picture_proc_defaults=B1:BBF5 c:s2_defaults=B1:BBA7 d:?XD?_SCALER_PICTURE_INIT?HDMI_INPUT=1BEB d:?_scaler_picture_init?BYTE=1BEB
+B1:BBF5	0	hdmi_input.c	picture_proc_defaults	EXACT	c:_regModifyBool=B1:8781 c:chroma_stage0_enable=B1:BDB2 c:chroma_stage4_enable=B1:BC09 c:luma_stage0_enable=B1:BD92 c:luma_stage4_enable=B1:BDA2 d:?BI?CHROMA_STAGE4_ENABLE?HDMI_INPUT=0004 d:?chroma_stage0_enable?BIT=0004 d:?chroma_stage4_enable?BIT=0004 d:?luma_stage0_enable?BIT=0004 d:?luma_stage4_enable?BIT=0004
+B1:BC19	0	hdmi_input.c	_s2_sizes_mode_set	EXACT	c:_regModifyBool=B1:8781 d:?BI?_S2_SIZES_MODE_SET?HDMI_INPUT=0004 d:?_s2_sizes_mode_set?BIT=0004
+B1:BC56	0	video_mode_table.c	_mode_not_in_table	EXACT	c:?C?ILDOPTR=C:1541 d:?CO?VIDEO_MODE_TABLE=25B2 d:?XD?_MODE_NOT_IN_TABLE?VIDEO_MODE_TABLE=1BDE d:?_mode_not_in_table?BYTE=1BDE
+B1:BCA6	0	hdmi_input.c	bandwidth_high_check	EXACT	c:_mode_not_in_table=B1:BC56 d:?XD?HDMI_INPUT=2002 d:cur_format=0030 d:hdmi_source_fmt=23E7 d:out_timing=240E d:stream_bw_high=2627
+B1:BD74	0	hdmi_input.c	out_fmt_bit2_set	EXACT	c:_regModifyBool=B1:8781 d:?BI?OUT_FMT_BIT2_SET?HDMI_INPUT=0004 d:?out_fmt_bit2_set?BIT=0004
+B1:BD82	0	hdmi_input.c	out_fmt_bit1_clear	EXACT	c:_regModifyBool=B1:8781 d:?BI?OUT_FMT_BIT1_CLEAR?HDMI_INPUT=0004 d:?out_fmt_bit1_clear?BIT=0004
+B1:BD92	0	hdmi_input.c	luma_stage0_enable	EXACT	c:_regModifyBool=B1:8781 d:?BI?LUMA_STAGE0_ENABLE?HDMI_INPUT=0004 d:?luma_stage0_enable?BIT=0004
+B1:BDA2	0	hdmi_input.c	luma_stage4_enable	EXACT	c:_regModifyBool=B1:8781 d:?BI?LUMA_STAGE4_ENABLE?HDMI_INPUT=0004 d:?luma_stage4_enable?BIT=0004
+B1:BDB2	0	hdmi_input.c	chroma_stage0_enable	EXACT	c:_regModifyBool=B1:8781 d:?BI?CHROMA_STAGE0_ENABLE?HDMI_INPUT=0004 d:?chroma_stage0_enable?BIT=0004
+B1:BDC2	0	paged_word_window.c	_winWordWrite	EXACT	c:?C?CLDOPTR=C:13EF c:?C?CLDPTR=C:13D6 c:?C?LMUL=C:1612 c:?C?LSTXDATA=C:18A4 c:?C?ULDIV=C:169D c:_win_page_set=B1:97EC d:?XD?_WINWORDWRITE?PAGED_WORD_WINDOW=1B61 d:?_winWordWrite?BYTE=1B61
+B1:BE48	0	hdmi_input.c	_out_format_apply	EXACT	c:?C?CLDOPTR=C:13EF c:_out_f637_low_set=B1:BE63 c:_out_format_set=B1:BE6E c:_regModify=B1:87A9 d:?XD?_OUT_FORMAT_APPLY?HDMI_INPUT=1BEB d:?_out_format_apply?BYTE=1BEB
+B1:BE6E	0	hdmi_input.c	_out_format_set	EXACT	c:_regClearBits=B1:86A4 c:_regModify=B1:87A9 c:_regSetBits=B1:80F4 d:?XD?_OUT_FORMAT_SET?HDMI_INPUT=1BEE d:?_out_format_set?BYTE=1BEE
+B1:BED7	0	hdmi_input.c	_audio_path_apply	EXACT	c:?C?CLDOPTR=C:13EF c:?C?CLDPTR=C:13D6 c:_audio_i2s_route=B1:D5AF c:_audio_in_route=B1:D5F5 c:_audio_out_route=B1:D45A c:_ddc_f065_bit4_set=B1:BFC9 c:audio_clk_block_init=B1:C0A4 c:audio_f025_init=B1:BF4F c:audio_pads_init=B1:DC9A c:audio_serial_port_init=B1:D6A8 d:?XD?_AUDIO_PATH_APPLY?HDMI_INPUT=1B8D d:?_audio_path_apply?BYTE=1B8D
+B1:BF4F	0	hdmi_input.c	audio_f025_init	EXACT	
+B1:BF68	0	new_b1ab12.c	_audio_in_rate_set	EXACT	c:?C?LCASE=C:1A76 c:?C?LSTXDATA=C:18A4 d:?XD?_AUDIO_IN_RATE_SET?NEW_B1AB12=1B51 d:?_audio_in_rate_set?BYTE=1B51
+B1:BFC9	0	hdmi_input.c	_ddc_f065_bit4_set	EXACT	
+B1:BFE5	0	pixel_clock_pll.c	_pll_fixed_program	EXACT	d:pll_slot=1EC5
+B1:C119	0	new_b1ab12.c	_audio_in_enable	EXACT	
+B1:C131	0	new_b1ab12.c	_audio_in_format_set	EXACT	
+B1:C15E	0	hdmi_input.c	video_output_resume	EXACT	c:?C?UIDIV=C:1495 c:_spin2=C:32E9 c:capture_release=B1:96F2 c:video_mute_set=B1:9999 d:?XD?HDMI_INPUT=2002 d:?video_mute_set?BIT=0004 d:in_vfreq_x100=2425 d:pic_mute_saved=2643 d:stream_fps=0032
+B1:C185	0	paged_word_window.c	_winWordRead	EXACT	c:?C?CSTOPTR=C:1461 c:?C?CSTPTR=C:144F c:?C?LMUL=C:1612 c:?C?LSTXDATA=C:18A4 c:?C?ULDIV=C:169D c:_win_page_set=B1:97EC d:?XD?_WINWORDREAD?PAGED_WORD_WINDOW=1B61 d:?_winWordRead?BYTE=1B61
+B1:C447	0	hdmi_input.c	_win_buf_end_set	EXACT	c:?C?LIMUL=C:1AB6 c:?C?LSTXDATA=C:18A4 c:?C?ULDIV=C:169D c:?C?ULSHR=C:1763 d:?XD?_WIN_BUF_END_SET?HDMI_INPUT=1BEB d:?_win_buf_end_set?BYTE=1BEB d:v_1e90=1EB1
+B1:C4B8	0	spi_nor_flash.c	_flash_erase_sector	EXACT	c:?C?COPY=C:13B0 c:?C?LSTXDATA=C:18A4 c:?C?ULSHR=C:1763 c:_flash_read_status=B1:A749 c:_spi_flash_exchange=B1:A418 c:flash_cs_release=B1:A50A c:spi_cs_low=B1:A746 d:?CO?SPI_NOR_FLASH=2792 d:?XD?_FLASH_ERASE_SECTOR?SPI_NOR_FLASH=1B95 d:?_flash_erase_sector?BYTE=1B95
+B1:C509	0	spi_nor_flash.c	_flash_erase_sector_checked	EXACT	c:?C?LSTXDATA=C:18A4 c:_flash_erase_sector=B1:C4B8 c:_flash_page_program=B1:A686 c:_flash_read=B1:A50D c:flash_write_enable=B1:A4E6 d:?XD?_FLASH_ERASE_SECTOR_CHECKED?SPI_NOR_FLASH=1B90 d:?_flash_erase_sector_checked?BYTE=1B90 d:?_flash_page_program?BYTE=1140 d:?_flash_read?BYTE=114D
+B1:C591	0	spi_nor_flash.c	spi_flash_read_id	EXACT	c:?C?COPY=C:13B0 c:?C?LSHL=C:1776 c:_spi_flash_exchange=B1:A418 c:_spi_flash_read=B1:C5EF c:flash_cs_release=B1:A50A c:spi_cs_low=B1:A746 d:?CO?SPI_NOR_FLASH=2792 d:?XD?SPI_FLASH_READ_ID?SPI_NOR_FLASH=1B61 d:?spi_flash_read_id?BYTE=1B61
+B1:C5EF	0	spi_master.c	_spi_flash_read	EXACT	c:?C?CSTOPTR=C:1461 c:?C?CSTPTR=C:144F c:spi_read_byte=B1:C6C2 d:?XD?_SPI_FLASH_READ?SPI_MASTER=101D d:?_spi_flash_read?BYTE=101D
+B1:C6C2	0	spi_master.c	spi_read_byte	EXACT	
+B1:C719	0	spi_master.c	_spi_flash_stream	EXACT	
+B1:C773	0	spi_nor_flash.c	_flash_read_to_usbram	EXACT	c:?C?COPY=C:13B0 c:?C?LSTXDATA=C:18A4 c:?C?ULSHR=C:1763 c:_spi_flash_exchange=B1:A418 c:_spi_flash_stream=B1:C719 c:flash_cs_release=B1:A50A c:spi_cs_low=B1:A746 d:?CO?SPI_NOR_FLASH=2792 d:?XD?_FLASH_READ_TO_USBRAM?SPI_NOR_FLASH=1B57 d:?_flash_read_to_usbram?BYTE=1B57
+B1:C7D9	0	housekeeping_and_timer0_b1.c	housekeeping_pass	EXACT	c:?C?LSTKXDATA=C:18B0 c:_spin2=C:32E9 c:flash_erase_chip_checked=B1:A562 c:usb_reenumerate=C:3548 d:?XD?HOUSEKEEPING_PASS?HOUSEKEEPING_AND_TIMER0_B1=1B8D d:?housekeeping_pass?BYTE=1B8D d:dev_config=118F d:erase_pending=001C d:hk_run=004C d:reenum_if_usb2=11BA d:usb_idle_elapsed=004D
+B1:CFDD	0	spi_master.c	_spi_xfer_byte	EXACT	
+B1:CFE7	0	hdmi_input.c	_hdcp_keys_set	EXACT	c:_hdmirx_hdcp_init=B0:A585 d:?XD?HDMI_INPUT=2002 d:?XD?_HDCP_KEYS_SET?HDMI_INPUT=1B8D d:?_hdcp_keys_set?BYTE=1B8D d:?_hdmirx_hdcp_init?BYTE=1B93 d:hdcp_dkeys=205C d:own_ksv_val=21B8
+B1:D04E	0	hdmi_rx_eq.c	rx_eq_train	EXACT	c:_delay_units=C:32FB c:_rx_eq_set=B1:D116 c:reg_f5c0_bit0=B1:AF1D c:rx_eq_defaults=B1:D12B c:rx_f5c0_bit0_set=B1:AEF7 c:rx_reset_pulse=B1:D104 d:?BI?RX_EQ_TRAIN?HDMI_RX_EQ=0004 d:?XD?RX_EQ_TRAIN?HDMI_RX_EQ=1BD9 d:?rx_eq_train?BIT=0004 d:?rx_eq_train?BYTE=1BD9
+B1:D104	0	hdmi_rx_eq.c	rx_reset_pulse	EXACT	c:_delay_units=C:32FB c:_regClearBits=B1:86A4 c:_regSetBits=B1:80F4
+B1:D116	0	hdmi_rx_eq.c	_rx_eq_set	EXACT	c:_regModify=B1:87A9
+B1:D12B	0	hdmi_rx_eq.c	rx_eq_defaults	EXACT	c:_regClearBits=B1:86A4 c:_regModify=B1:87A9 c:_rx_eq_set=B1:D116 c:rx_reset_pulse=B1:D104 d:?XD?HDMI_RX_EQ=1EB5
+B1:D16E	0	hdmi_rx_eq.c	f5e0_probe	EXACT	c:_spin2=C:32E9 c:rx_eq_defaults=B1:D12B
+B1:D194	0	hdmi_input.c	_input_colour_format_apply	EXACT	c:?C?CLDOPTR=C:13EF c:?C?COPY=C:13B0 c:?C?ILDPTR=C:1516 c:?C?ISTPTR=C:15C6 c:?C?PLDPTR=C:192B c:_regModify=B1:87A9 c:_regSetBits=B1:80F4 d:?XD?_INPUT_COLOUR_FORMAT_APPLY?HDMI_INPUT=1BD8 d:?_input_colour_format_apply?BYTE=1BD8
+B1:D211	0	hdmi_input.c	in_format_enable	EXACT	c:_regSetBits=B1:80F4
+B1:D227	0	video_out_timing.c	_contrast_apply	EXACT	c:?C?IMUL=C:1483 c:?C?UIDIV=C:1495 d:?XD?VIDEO_OUT_TIMING=10C3 d:pu_contrast=116B d:vo_contrast=10D0
+B1:D2AB	0	hdmi_input.c	_otg_htotal_set	EXACT	
+B1:D2B4	0	hdmi_input.c	_otg_vtotal_set	EXACT	
+B1:D2BD	0	hdmi_input.c	_otg_hsync_set	EXACT	
+B1:D2C6	0	hdmi_input.c	scaler_differ_check	EXACT	c:_abs=C:2265 d:?XD?HDMI_INPUT=2002 d:cur_format=0030 d:hdmi_source_fmt=23E7 d:out_timing=240E
+B1:D39C	0	hdmi_input.c	_otg_vsync_set	EXACT	
+B1:D3B3	0	hdmi_input.c	_mix3_mode_apply	EXACT	
+B1:D423	0	hdmi_input.c	_audio_mix_apply	EXACT	c:_mix3_mode_apply=B1:D3B3 c:_mix3_route_apply=B1:D429
+B1:D429	6	hdmi_input.c	_mix3_route_apply	EXACT	
+B1:D45A	0	hdmi_input.c	_audio_out_route	EXACT	c:_audio_mix_apply=B1:D423 c:_audio_pad_route=B1:D47A d:?XD?_AUDIO_OUT_ROUTE?HDMI_INPUT=1B90 d:?_audio_out_route?BYTE=1B90
+B1:D47A	0	hdmi_input.c	_audio_pad_route	EXACT	
+B1:D5AF	0	hdmi_input.c	_audio_i2s_route	EXACT	c:_audio_mix_apply=B1:D423 c:_audio_pad_route=B1:D47A d:?XD?_AUDIO_I2S_ROUTE?HDMI_INPUT=1B90 d:?_audio_i2s_route?BYTE=1B90
+B1:D5F5	0	hdmi_input.c	_audio_in_route	EXACT	c:_audio_mix_apply=B1:D423 c:_audio_pad_route=B1:D47A d:?XD?_AUDIO_IN_ROUTE?HDMI_INPUT=1B90 d:?_audio_in_route?BYTE=1B90
+B1:D6A8	0	hdmi_input.c	audio_serial_port_init	EXACT	c:_regClearBits=B1:86A4 c:_regModify=B1:87A9 c:_regSetBits=B1:80F4 c:f00c_bit5_update=B1:D734 d:?BI?AUDIO_SERIAL_PORT_INIT?HDMI_INPUT=0001 d:?audio_serial_port_init?BIT=0001 d:?f00c_bit5_update?BIT=0002
+B1:D734	0	new_b1ab12.c	f00c_bit5_update	EXACT	c:_regModifyBool=B1:8781 d:?BI?F00C_BIT5_UPDATE?NEW_B1AB12=0002 d:?f00c_bit5_update?BIT=0002
+B1:D742	0	new_b1ab12.c	audio_out_apply	EXACT	c:?C?LCASE=C:1A76 c:_reg_modify=B1:D817 d:?XD?AUDIO_OUT_APPLY?NEW_B1AB12=1B5F d:?audio_out_apply?BYTE=1B5F d:dev_config=118F
+B1:D817	0	new_b1ab12.c	_reg_modify	EXACT	d:?XD?_REG_MODIFY?NEW_B1AB12=1B64 d:?_reg_modify?BYTE=1B64
+B1:D83D	0	hdmi_input.c	_otg_win2_hstart_set	EXACT	
+B1:D846	0	hdmi_input.c	_otg_win2_hend_set	EXACT	
+B1:D84F	0	hdmi_input.c	_otg_win2_vstart_set	EXACT	
+B1:D858	0	hdmi_input.c	_otg_win2_vend_set	EXACT	
+B1:D861	0	hdmi_input.c	_otg_win1_hstart_set	EXACT	
+B1:D86A	0	hdmi_input.c	_otg_win1_hend_set	EXACT	
+B1:D873	0	hdmi_input.c	_otg_win1_vstart_set	EXACT	
+B1:D87C	0	hdmi_input.c	_otg_win1_vend_set	EXACT	
+B1:D885	0	new_b1ab12.c	sharpness_set	EXACT	c:_regModifyBool=B1:8781 d:?BI?SHARPNESS_SET?NEW_B1AB12=0005 d:?sharpness_set?BIT=0005
+B1:D893	0	hdmi_input.c	win_interlace_set	EXACT	c:_regModifyBool=B1:8781 d:?BI?WIN_INTERLACE_SET?HDMI_INPUT=0004 d:?win_interlace_set?BIT=0004 d:v_1e90=1EB1
+B1:D8B6	0	hdmi_input.c	_video_path_hw_init	EXACT	c:win_path_bypass_init=B1:8753 c:win_path_direct_mjpeg_init=B1:832F c:win_path_nv12_init=B1:8104 c:win_path_scaler_init=B1:860C c:win_path_slow_init=B1:8587 d:?XD?_VIDEO_PATH_HW_INIT?HDMI_INPUT=1BEB d:?_video_path_hw_init?BYTE=1BEB
+B1:D8E6	0	reg_modify.c	rx_f500_bit0_set	EXACT	c:_regSetBits=B1:80F4
+B1:D8EF	0	pixel_clock_pll.c	_fracpll_band_set	EXACT	c:?C?LLDCODE=C:1823 c:?C?LSTXDATA=C:18A4 c:?C?ULCMP=C:1752 c:_regModify=B1:87A9 d:?CO?PIXEL_CLOCK_PLL=27BE d:?XD?_FRACPLL_BAND_SET?PIXEL_CLOCK_PLL=1BEC d:?_fracpll_band_set?BYTE=1BEC d:pll_slot=1EC5
+B1:D981	0	pixel_clock_pll.c	pixclk_wait_ready	EXACT	c:_delay_units=C:32FB d:?XD?PIXCLK_WAIT_READY?PIXEL_CLOCK_PLL=1BEC d:?pixclk_wait_ready?BYTE=1BEC d:pll_slot=1EC5
+B1:D9B7	0	mjpeg_encoder.c	mjpeg_head_clear	EXACT	
+B1:D9C0	0	lut_pad_spi_init_b1.c	_lut128_load	EXACT	d:?CO?LUT_PAD_SPI_INIT_B1=2271 d:lut128=2271
+B1:D9EB	0	mjpeg_encoder.c	_mjpeg_slice_config	EXACT	d:?XD?MJPEG_ENCODER=1EC7 d:v_1ea6=1EC7 d:v_1ea7=1EC8
+B1:DA46	0	hdmi_input.c	f600_bit0_set	EXACT	c:_regSetBits=B1:80F4
+B1:DA4F	0	i2c_bitbang.c	i2c_bus_clear	EXACT	c:_delay_units_copy=C:7FD9 d:?DT?I2C_BUS_CLEAR?I2C_BITBANG=001B d:i2c_dly=002D
+B1:DA90	0	i2c_bitbang.c	_i2c_send_byte	EXACT	c:_delay_units=C:32FB c:_delay_units_copy=C:7FD9 d:?DT?_I2C_SEND_BYTE?I2C_BITBANG=001B d:?XD?_I2C_SEND_BYTE?I2C_BITBANG=1B96 d:?_i2c_send_byte?BYTE=1B96 d:i2c_dly=002D
+B1:DAEB	0	i2c_bitbang.c	_i2c_write_reg	EXACT	c:_i2c_send_byte=B1:DA90 c:i2c_bb_start=B1:DB46 c:i2c_bb_stop=B1:DB96 d:?XD?_I2C_WRITE_REG?I2C_BITBANG=1B92 d:?_i2c_write_reg?BYTE=1B92
+B1:DB1F	0	i2c_bitbang.c	_i2c_read_reg	EXACT	c:_i2c_recv_byte=B1:DB52 c:_i2c_send_byte=B1:DA90 c:i2c_bb_start=B1:DB46 c:i2c_bb_stop=B1:DB96 d:?XD?_I2C_READ_REG?I2C_BITBANG=1B92 d:?_i2c_read_reg?BYTE=1B92
+B1:DB46	0	i2c_bitbang.c	i2c_bb_start	EXACT	c:_delay_units_copy=C:7FD9 d:i2c_dly=002D
+B1:DB52	0	i2c_bitbang.c	_i2c_recv_byte	EXACT	c:_delay_units_copy=C:7FD9 d:?DT?_I2C_RECV_BYTE?I2C_BITBANG=001B d:?XD?_I2C_RECV_BYTE?I2C_BITBANG=1B95 d:?_i2c_recv_byte?BYTE=1B95 d:i2c_dly=002D
+B1:DB96	0	i2c_bitbang.c	i2c_bb_stop	EXACT	c:_delay_units_copy=C:7FD9 d:i2c_dly=002D
+B1:DBE4	0	lut_pad_spi_init_b1.c	timers_start	WEAK	c:timer0_start=C:7EE4 c:timer1_start=C:7F6E
+B1:DBEA	0	lut_pad_spi_init_b1.c	spi_flash_size_bytes	EXACT	c:spi_flash_read_id=B1:C591
+B1:DC5E	0	spi_nor_flash.c	_flash_read_if_any	EXACT	c:?C?LSTXDATA=C:18A4 c:_flash_read_to_usbram=B1:C773 d:?XD?_FLASH_READ_IF_ANY?SPI_NOR_FLASH=1B51 d:?_flash_read_if_any?BYTE=1B51 d:?_flash_read_to_usbram?BYTE=1B57
+B1:DC7C	0	pixel_clock_pll.c	_cpu_clock_set	EXACT	c:?C?IMUL=C:1483 c:_pixel_pll_program=B1:9039 d:cpu_mhz=002E
+B1:DC9A	0	hdmi_input.c	audio_pads_init	EXACT	
+B1:DCD9	0	hdmi_input.c	intr_resume	WEAK	c:irq_enable=C:0016
+B1:DCDF	0	hdmi_input.c	sys_default_hdmi_video_config	EXACT	d:?XD?HDMI_INPUT=2002
+B1:DCF5	0	hdmi_input.c	sys_default_hdmi_vendor_specific_config	EXACT	d:?XD?HDMI_INPUT=2002
+B1:DD01	0	hdmi_input.c	sys_default_hdmi_audio_config	EXACT	d:?XD?HDMI_INPUT=2002
+B1:DD0E	0	hdmi_input.c	_edid_install	EXACT	c:?C?CLDOPTR=C:13EF c:?C?COPY=C:13B0 c:_hdmi_rx_edid_config=B0:8320 d:?XD?HDMI_INPUT=2002 d:?XD?_EDID_INSTALL?HDMI_INPUT=1B8D d:?_edid_install?BYTE=1B8D d:fallback_edid_img=2427
+B1:DE10	0	video_out_timing_api.c	hd_tx_hpd_api	WEAK	c:hd_tx_shell_hpd=B0:9E97
+B1:DE13	0	reg32_port.c	_win_read	EXACT	c:?C?CSTOPTR=C:1461 d:?XD?_WIN_READ?REG32_PORT=1C06 d:?_win_read?BYTE=1C06
+B1:DE67	0	reg32_port.c	_reg_set_bits32	EXACT	c:?C?LSTXDATA=C:18A4 c:_reg_modify32=B1:8092 d:?XD?_REG_SET_BITS32?REG32_PORT=1BEE d:?_reg_modify32?BYTE=1BF4 d:?_reg_set_bits32?BYTE=1BEE

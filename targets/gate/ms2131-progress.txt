@@ -1,0 +1,7 @@
+matched 1307 of 1307 functions
+  compared 55890 bytes, 54968 distinct
+  PROVEN   47186 of 54956 vendor bytes, 85.86%
+           692 more are RAM addresses copied from the image as literals; counting them,
+           47878, 87.12%. See work/plan/r106/plan.md S0.
+  masked   7077 distinct bytes are link fixups and were never compared
+  129 rows prove fewer than 3 bytes: exact, but not distinctive

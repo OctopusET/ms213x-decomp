@@ -1,0 +1,295 @@
+#!/usr/bin/env python3
+"""Judge one row built with OBJECTADVANCED, which tools/c51match structurally cannot see.
+
+Under OBJECTADVANCED the compiler stops choosing jump sizes and prints NO byte column in the
+listing, so the listing oracle has nothing to read. The manifest holds no OBJECTADVANCED row:
+the five this tool once judged (0x7626 0xE9AB 0xEB42 0xEE9C 0xEFE8) match under OMF2 alone,
+which OBJECTADVANCED implies, and the image places them as size sorted modules, which an
+OBJECTADVANCED module is not. Kept for measurement. See work/analysis/59.
+
+So this links instead. Two builds through one pipeline, everything else held equal:
+
+    control   plain compile, LX51 link, no packing
+    pack      OBJECTADVANCED, LX51 NOAJMP MINOPTLENGTH(n)
+
+and both are compared to the image. The control calibrates the rig: a byte it gets wrong is
+the rig, not the directive.
+
+WHERE THE ADDRESSES COME FROM, because this is the whole difference from tools/c51packmatch.
+A link needs every callee to exist, so the callees are stubs. c51packmatch puts them wherever
+the linker likes and then forgives the operand of every LCALL, LJMP and MOV DPTR, which is how
+it can print MATCH for a build addressing completely different memory. Here each stub is
+PLACED at the address the MANIFEST independently records for that function, so the call operand
+is compared, not forgiven, and agreement is a real cross check: the build calls regModify, the
+manifest says regModify is at 0xE4B0 on other evidence, and the firmware holds 0xE4B0 at that
+site. Only a callee with no known address is masked, and how many were masked is reported.
+
+usage: c51pack <addr-hex> <file.c> <func> <reg|-> [--minopt N] [--stubs f.c] [c51 dirs...]
+"""
+import json, os, re, subprocess, sys, tempfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'tools/lib'))
+from mcs51dis import LEN
+import target
+
+TGT = target.get(os.environ.get('C51MATCH_TARGET', 'ms2131'))
+IMG = target.image(TGT)
+# The inventory bounds the comparison. Without it a build that stops early is compared against
+# a target truncated to its own length and passes on a prefix, and one that runs long claims
+# bytes it does not own.
+INV, STARTS = {}, set()
+for _ln in open(os.path.join(TGT['decomp'], '00-index.tsv')):
+    _f = _ln.rstrip('\n').split('\t')
+    if len(_f) >= 3 and _f[0] != 'addr':
+        INV[int(_f[0], 16)] = int(_f[2])
+        STARTS.add(int(_f[0], 16))
+KEIL = target.keil_bin()
+ADDR16 = {0x02, 0x12, 0x90}
+
+
+def w(p):
+    return 'Z:' + os.path.realpath(p).replace('/', '\\')
+
+
+def run(exe, args):
+    env = dict(os.environ, WINEDEBUG='-all', DISPLAY='', WINEPREFIX=target.wineprefix())
+    return subprocess.run(['wine', exe] + args, cwd=KEIL, env=env,
+                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True).stdout
+
+
+def c51(args):
+    """Compile through tools/c51, which is the one place that knows about compiler versions.
+
+    Calling C51.exe here instead passed the row's C51VER(956) pseudo-directive straight to the
+    compiler as if it were real, and every row carrying one came back compile-failed. Only
+    tools/c51 strips it and switches binary.
+    """
+    return subprocess.run([os.path.join(ROOT, 'tools/c51')] + args,
+                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True).stdout
+
+
+def known_addresses():
+    """C name -> firmware address, from the manifest only. Independent of the row under test."""
+    out = {}
+    for ln in open(os.path.join(ROOT, 'src/ms2131/manifest.tsv')):
+        f = ln.rstrip('\n').split('\t')
+        if len(f) < 4 or f[0] == 'addr' or f[3].startswith(('L?', '?C', 'Com')):
+            continue
+        a = int(f[0], 16)
+        # C51 prefixes an underscore when the function takes register parameters, so the
+        # manifest's _regModify is the C source's regModify.
+        out.setdefault(f[3], a)
+        out.setdefault(f[3].lstrip('_'), a)
+    return out
+
+
+def stub_symbols(path, dirs):
+    """The C51 SYMBOL of every function the stub file defines, read from its own listing.
+
+    Guessing the segment name from the C name does not work: C51 prefixes an underscore when
+    a function takes register parameters, so regModify becomes ?PR?_REGMODIFY?MODULE and a
+    placement naming ?PR?REGMODIFY?MODULE is rejected with L110 CANNOT FIND SEGMENT.
+    """
+    tmp = tempfile.mkdtemp()
+    lst = os.path.join(tmp, 's.lst')
+    c51([w(path), 'OBJECT(%s)' % w(os.path.join(tmp, 's.obj')),
+         'PRINT(%s)' % w(lst)] + list(dirs))
+    if not os.path.exists(lst):
+        return []
+    t = open(lst, errors='replace').read()
+    ban = 'ASSEMBLY LISTING OF GENERATED OBJECT CODE'
+    if ban in t:
+        t = t[t.index(ban):]
+    return re.findall(r'^\s*; FUNCTION (\S+) \(BEGIN\)\s*$', t, re.M)
+
+
+def build(src, want, reg, stubs, dirs, adv, minopt, loc, place):
+    tmp_root = os.path.join(ROOT, 'build/tmp')
+    os.makedirs(tmp_root, exist_ok=True)
+    tmp = tempfile.mkdtemp(dir=tmp_root)
+    objs = []
+    for n, f in enumerate([src] + ([stubs] if stubs else [])):
+        obj = os.path.join(tmp, 'o%d.obj' % n)
+        a = [w(f), 'OBJECT(%s)' % w(obj), 'PRINT(%s)' % w(os.path.join(tmp, 'o%d.lst' % n))]
+        if n == 0 and os.path.isdir(TGT['assets']):
+            a.append('INCDIR(%s)' % w(TGT['assets']))
+        if n == 0 and reg and reg != '-':
+            a.append('REGFILE(%s)' % w(reg))
+        d = list(dirs) + (['OBJECTADVANCED'] if (adv and n == 0) else [])
+        c51(a + d)
+        if not os.path.exists(obj):
+            return None, 'compile-failed', ({}, [])
+        objs.append(obj)
+    out, up = os.path.join(tmp, 'a'), os.path.join(tmp, 'A')
+    segs = ['%s(C:0X%s)' % (want, loc)] + ['%s(C:0X%04X)' % (s, a) for s, a in place]
+    pinned = {want.upper()} | {s.upper() for s, _ in place}
+    ld = ['NOAJMP', 'SEGMENTS(%s)' % ','.join(segs)]
+    if adv:
+        ld.append('MINOPTLENGTH(%d)' % minopt)
+    log = run('LX51.exe', [','.join(w(o) for o in objs), 'TO', w(out)] + ld)
+    hx = up + '.hex'
+    run('Ohx51.exe', [w(up), 'HEXFILE(%s)' % w(hx)])
+    if not os.path.exists(hx):
+        return None, 'link-failed: ' + log[-200:].replace('\n', ' '), ({}, [])
+    mem = {}
+    for ln in open(hx, errors='replace'):
+        ln = ln.strip()
+        if not ln.startswith(':'):
+            continue
+        n, a, t = int(ln[1:3], 16), int(ln[3:7], 16), int(ln[7:9], 16)
+        if t == 0:
+            for k in range(n):
+                mem[a + k] = int(ln[9 + 2 * k:11 + 2 * k], 16)
+    placed, rig = {}, []
+    for ln in open(up + '.MAP', errors='replace'):
+        g = re.match(r'\s*([0-9A-F]{6})H\s+[0-9A-F]{6}H\s+([0-9A-F]{6})H\s+\S+\s+\S+\s+'
+                     r'(CODE|XDATA|DATA)\s+(\S+)', ln)
+        if not g:
+            continue
+        lo, ln_, space, nm = int(g.group(1), 16) & 0xFFFF, int(g.group(2), 16), g.group(3), g.group(4).upper()
+        if space == 'CODE':
+            placed[nm] = (lo, ln_)
+        # An operand is comparable only when it points at a segment we PINNED to its firmware
+        # address. Everything else in the linked image is at whatever address the linker chose
+        # and cannot equal the firmware's, so it is the rig. Listing the rig instead and
+        # comparing the complement left the gaps between segments unmasked, and 0x7626's two
+        # halves of a code table address fell in one.
+        if ln_ and nm in pinned:
+            rig.append((lo, lo + ln_))
+    key = next((k for k in placed if k == want or k.endswith('?' + want)
+                or ('?' + want + '?') in k), None)
+    if key is None:
+        return None, 'segment-not-found', (placed, rig)
+    oa, size = placed[key]
+    return bytes(mem.get(oa + k, 0) for k in range(size)), None, (placed, rig)
+
+
+def mask_of(b, real):
+    """Mask an addr16 operand unless it points at a segment pinned to its firmware address.
+
+    tools/c51packmatch forgave the operand of every 0x02, 0x12 and 0x90 by opcode, which is how
+    it could report MATCH for a build addressing completely different memory. Here a call to a
+    function the manifest places, and every jump inside the row itself, is COMPARED.
+    """
+    def incode(v):
+        return any(lo <= v < hi for lo, hi in real)
+
+    def space_of(o):
+        """Which space a MOV DPTR,#imm16 loads for, from what consumes DPTR next.
+
+        The operand of 0x90 is a number and nothing in it says code or xdata. A pinned CODE
+        range and the rig's own xdata collide numerically: the stub's acc_a landed at 0x0008,
+        inside regClearBits pinned at 0x0006, so six xdata loads were compared against a code
+        range and reported as differences. MOVX means xdata, MOVC means code.
+        """
+        k, n = o + 3, 0
+        while k < len(b) and n < 6:
+            if b[k] in (0xE0, 0xF0):
+                return 'xdata'
+            if b[k] == 0x93:
+                return 'code'
+            k += LEN[b[k]]
+            n += 1
+        return 'unknown'
+
+    m, o, adds = [False] * len(b), 0, []
+    while o < len(b):
+        if b[o] in ADDR16 and o + 2 < len(b):
+            v = (b[o + 1] << 8) | b[o + 2]
+            # Nothing is pinned in xdata, so an xdata load is never comparable.
+            notcode = (space_of(o) != 'code') if b[o] == 0x90 else False
+            if notcode or not incode(v):
+                m[o + 1] = m[o + 2] = True
+        # A 16 bit address also reaches code as two immediates, ADD A,#LOW sym then
+        # ADDC A,#HIGH sym, and masking by opcode alone leaves both halves compared against
+        # a firmware address the rig cannot have. Pair them and judge the combined value.
+        if b[o] == 0x24 and o + 1 < len(b):
+            adds.append((o + 1, b[o + 1]))
+        if b[o] == 0x34 and o + 1 < len(b) and adds:
+            k, low = adds[-1]
+            if o + 1 - k <= 10 and not incode((b[o + 1] << 8) | low):
+                m[k] = m[o + 1] = True
+        o += LEN[b[o]]
+    return m
+
+
+def main():
+    a = sys.argv[1:]
+    if len(a) < 4:
+        print(__doc__)
+        return 2
+    addr, src, func, reg = a[0], a[1], a[2], a[3]
+    rest = a[4:]
+    minopt, stubs = 6, None
+    for flag in ('--minopt', '--stubs'):
+        while flag in rest:
+            i = rest.index(flag)
+            v = rest[i + 1]
+            del rest[i:i + 2]
+            if flag == '--minopt':
+                minopt = int(v)
+            else:
+                stubs = v
+    dirs = rest
+    ad = int(addr, 16)
+    module = re.sub(r'[^A-Z0-9_]', '_', os.path.basename(src).rsplit('.', 1)[0].upper())
+    want = func.upper()
+    if not want.startswith('?'):
+        want = '?PR?%s?%s' % (want, module)
+    if stubs is None:
+        print('error: --stubs FILE is required')
+        return 2
+    if not os.path.exists(stubs):
+        print('no stubs: %s' % stubs)
+        return 2
+    smod = re.sub(r'[^A-Z0-9_]', '_', os.path.basename(stubs).rsplit('.', 1)[0].upper())
+    ka = known_addresses()
+    place, unknown = [], []
+    # Both modules. The file under test usually holds several functions and only one of them
+    # is the row; the others are placed wherever the linker likes unless they are pinned too,
+    # and then every call to one of them has to be forgiven.
+    for src_file, mod in ((stubs, smod), (src, module)):
+        for sym in sorted(set(stub_symbols(src_file, dirs))):
+            seg = '?PR?%s?%s' % (sym.upper(), mod)
+            if seg == want:
+                continue
+            a2 = ka.get(sym, ka.get(sym.lstrip('_')))
+            if a2 is None:
+                unknown.append(sym)
+            else:
+                place.append((seg, a2))
+    # A call whose callee has no known address cannot be compared and is forgiven; report it.
+    res = {'addr': addr, 'placed': len(place), 'unplaced': unknown, 'minopt': minopt}
+    for tag, adv in (('ctl', False), ('pack', True)):
+        b, err, (placed, rig) = build(os.path.realpath(src), want, reg, stubs, dirs, adv,
+                                      minopt, addr, place)
+        if b is None:
+            res[tag] = {'err': err}
+            continue
+        want_len = INV.get(ad)
+        if want_len is not None:
+            if len(b) < want_len:
+                res[tag] = {'err': 'short want=%d got=%d' % (want_len, len(b))}
+                continue
+            if (len(b) > want_len and (ad + len(b)) not in STARTS
+                    and ad + len(b) < len(IMG)):
+                res[tag] = {'err': 'overruns want=%d got=%d, %04x is not a function start'
+                                   % (want_len, len(b), ad + len(b))}
+                continue
+        m = mask_of(b, rig)
+        fw = IMG[ad:ad + len(b)]
+        bad = [k for k in range(min(len(b), len(fw))) if not m[k] and b[k] != fw[k]]
+        # 'masked' was a COUNT and tools/c51match printed it into the masked= field, which
+        # every caller parses as a list of INDICES. progress then read masked=86 as "index 86
+        # is masked" and counted the other 85 as PROVEN. Emit the indices, and keep the count
+        # under its own key so nothing that wanted a number is broken.
+        res[tag] = {'size': len(b), 'nbad': len(bad), 'bad': bad[:40],
+                    'maskidx': [k for k in range(len(b)) if m[k]],
+                    'masked': sum(1 for x in m if x), 'hex': b.hex(),
+                    'pinned': ['%04x-%04x' % r for r in rig]}
+    print(json.dumps(res))
+    return 0
+
+
+sys.exit(main())

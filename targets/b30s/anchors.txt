@@ -1,0 +1,6 @@
+# b30s RAM anchors for tools/s8link (zero CODE, CONST, or DATA pins).
+# X:0x1F00 (path_mode_reg) is declared as _at_ 0x1F00 in hdmi_input.c (1 B absolute XDATA).
+# ?XD?HDMI_INPUT (717 B -> 0x1B50..0x1E1C) and _XDATA_GROUP_ (187 B -> 0x1E1D..0x1ED7)
+# land automatically by LX51 first-fit with no 0x2000 or _XDATA_GROUP_ pin.
+SEGMENTS(?XD?_SPI_FLASH_READ?SPI_MASTER(X:0x101D),?XD?UVC_UAC_REQUESTS(X:0x1123),?XD?USB_GLOBALS(X:0x118E),?XD?MAIN(X:0x1FC0))
+L15KEEP(?PR?_FLASH_ERASE_SECTOR_CHECKED?SPI_NOR_FLASH,?PR?_FLASH_ERASE_SECTOR?SPI_NOR_FLASH)

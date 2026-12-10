@@ -1,0 +1,471 @@
+#!/usr/bin/env python3
+"""The whole program link, compared whole.
+
+Compiles every src/ms2131 module with the directives its manifest rows carry (one set per
+file; a data only module has no rows and takes C51's defaults), assembles STARTUP.A51 and
+INIT.A51, links all objects with LX51 against C51L.LIB and compares the result with the
+target's image byte by byte.
+
+usage: s8link [--target NAME] [--dir DIR] [--jobs N] [--nocompile] [--order FILE|-]
+              [--startup-before MODULE] [--anchors FILE|-] [--ld "extra LX51 controls"]
+              [--no-overlay-excl]
+  --target          build of the tree (work/scripts/target.py, default ms2131): manifest,
+                    image, link files and the DEFINE every C compile gets
+  --dir             build directory, {obj,lst,out} under it (default work/scratch/link, or
+                    work/scratch/link-NAME for another target)
+  --jobs            C51 compiles at once (default 8)
+  --order           object order, one module per line (default <link>/order.txt, made by
+                    s8order; '-' for manifest order)
+  --startup-before  link STARTUP just before MODULE (default INIT)
+  --anchors         RAM anchors, LX51 controls one per line (default <link>/anchors.txt;
+                    '-' for none). A banked target's line L15KEEP(?PR?f?m,...) is not
+                    LX51's: those functions stay in the overlay group though L15 names them
+
+A banked target (b31s: target.py views) links work/link/<target>/groups.txt instead: its
+objects in order, consecutive objects of one area one COMMON{}, BANK0{} or BANK1{} group,
+INIT.obj in a trailing COMMON{} and C51L.LIB as LX51's default library. A src object takes its
+manifest directives (one set per file) and REGFILE, else groups.txt's. An object
+<link>/open/LIST.tsv names is compiled from <link>/open, alone or merged into its src file
+(placeholders, plan M1). STARTUP.A51 and L51_BANK.A51 come from the install with plan 3's
+edits, INIT.A51 unchanged, into DIR/rt. target lx51 (b31s: LX51_952.exe) and OHX51 run by absolute
+path with cwd DIR, every output in a file under DIR/out: BANKAREA(0x8000,0xFFFF) REMOVEUNUSED,
+no NOAJMP, no ?CO?MAIN pin; OHX51 H386 into out/NAME.bin by physical address (0x18000 bytes).
+Prints `differ: C n B0 n B1 n window n` against the image: B0:FFD0-FFFF against FF (D12),
+the window the bank 0/1 equal run of the image (b31s D:DDD9-E044), counted once and out of B0
+and B1. Exit 0 whatever differs; exit 2 when the map gate fails: a common segment at or above
+0x8000 not in one run with no hole after the longer bank or unequal in the two bank views, or
+one that straddles 0x8000 (LX51_956's silent run-on, plan 3), or with no hex. Compiles run one
+at a time; --jobs, --order and --startup-before do not apply.
+"""
+import collections, concurrent.futures as cf, os, re, subprocess, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+sys.path.insert(0, ROOT + '/tools/lib')
+import target
+KEIL = target.keil_root()
+KEIL_BIN = target.keil_bin()
+ENV = dict(os.environ, WINEDEBUG='-all', DISPLAY='',
+           WINEDLLOVERRIDES='winemenubuilder.exe=d;mscoree=d;mshtml=d',
+           WINEPREFIX=target.wineprefix())
+
+
+def arg(flag, default=None):
+    return sys.argv[sys.argv.index(flag) + 1] if flag in sys.argv else default
+
+
+TGT = target.get(arg('--target', 'ms2131'))
+IMG = target.image(TGT)
+SRC = TGT['src']
+DIR = os.path.abspath(arg('--dir', ROOT + '/build/link'
+                          + ('' if TGT['name'] == 'ms2131' else '-' + TGT['name'])))
+OBJ, LST, OUT = DIR + '/obj', DIR + '/lst', DIR + '/out'
+
+
+def w(p):
+    return 'Z:' + os.path.realpath(p).replace('/', '\\')
+
+
+def units():
+    """(srcfile, regfile, directives, first row addr) per source file, manifest order."""
+    u = collections.OrderedDict()
+    for ln in open(TGT['manifest']):
+        p = ln.rstrip('\n').split('\t')
+        if p[0] == 'addr':
+            continue
+        key = p[2]
+        if key in u:
+            assert u[key][:2] == (p[4], p[5]), 'two directive sets for ' + key
+            continue
+        u[key] = (p[4], p[5], -1 if p[0] == '-' else int(p[0], 16))
+    # Data only modules have no rows; no code, so C51's default directives.
+    for f in sorted(os.listdir(SRC)):
+        if f.endswith('.c') and f not in u:
+            u[f] = ('-', '', -1)
+    return u
+
+
+def srcpath(f):
+    return target.resolve_src(SRC, f)
+
+
+def objname(f):
+    return os.path.splitext(os.path.basename(f))[0].upper()
+
+
+def compile_one(f, reg, dirs):
+    m = objname(f)
+    o, l = '%s/%s.obj' % (OBJ, m), '%s/%s.lst' % (LST, m)
+    for x in (o, l):
+        if os.path.exists(x):
+            os.remove(x)
+    d = dirs.split()
+    if f.lower().endswith('.a51'):
+        src = srcpath(f)
+        r = subprocess.run([ROOT + '/tools/a51', w(src), 'OBJECT(%s)' % w(o), 'PRINT(%s)' % w(l)]
+                           + d, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    else:
+        a = [w(srcpath(f)), 'OBJECT(%s)' % w(o), 'PRINT(%s)' % w(l)]
+        if os.path.isdir(TGT['assets']):
+            a.append('INCDIR(%s)' % w(TGT['assets']))
+        if reg != '-':
+            a.append('REGFILE(%s)' % w(SRC + '/' + reg))
+        if TGT['define']:
+            d.append(TGT['define'])
+        r = subprocess.run([ROOT + '/tools/c51'] + a + d, stdout=subprocess.PIPE,
+                           stderr=subprocess.STDOUT, text=True)
+    msg = r.stdout
+    err = re.findall(r'(\d+) ERROR', msg)
+    wrn = re.findall(r'(\d+) WARNING', msg)
+    return f, m, os.path.exists(o), int(err[0]) if err else 0, int(wrn[0]) if wrn else 0, msg
+
+
+# ---------------------------------------------------------------- banked (a target with views)
+# a placeholder file of an object with no manifest row and no groups.txt directives (GUESS:
+# the commonest manifest set)
+OPEN_DIRS = 'CODE SYMBOLS LARGE OPTIMIZE(9,SPEED) OBJECTADVANCED'
+RUNTIME = ('STARTUP.obj', 'L51_BANK.obj', 'INIT.obj')
+
+
+def tsv(path):
+    rows = [ln.rstrip('\n').split('\t') for ln in open(path) if ln.strip() and not ln.startswith('#')]
+    return [dict(zip(rows[0], r)) for r in rows[1:]]
+
+
+def runtime_src(rt):
+    """STARTUP.A51 and L51_BANK.A51 of the install with plan 3's edits, INIT.A51 unchanged
+    (step 5: text equal to R: layout k/rt): STARTUP selects bank 0 (#if 0 -> #if 1, LCALL
+    ?B_SWITCH0); L51_BANK ?B_MODE 4 and SWITCHn = MOV 0FFH,#n"""
+    lib = KEIL + '/LIB/'
+    s = open(lib + 'STARTUP.A51', 'rb').read().decode('latin1')
+    assert s.count('#if 0   ') == 1
+    open(rt + '/STARTUP.A51', 'wb').write(s.replace('#if 0   ', '#if 1   ').encode('latin1'))
+    b = open(lib + 'L51_BANK.A51', 'rb').read().decode('latin1')
+    b, k = re.subn(r'(\?B_MODE\s+EQU\s+)0(\s)', r'\g<1>4\2', b)
+    assert k == 1
+    for i, (p15, p33) in enumerate((('CLR', 'CLR'), ('SETB', 'CLR'), ('CLR', 'SETB'), ('SETB', 'SETB'))):
+        pat = r'(\r?\n)(\s+)%s\s+P1\.5[^\n]*\n\s+%s\s+P3\.3[^\n]*\n' % (p15, p33)
+        b, k = re.subn(pat, r'\1\2MOV     0FFH,#%d\r\n' % i, b, count=1)
+        assert k == 1, i
+    open(rt + '/L51_BANK.A51', 'wb').write(b.encode('latin1'))
+    open(rt + '/INIT.A51', 'wb').write(open(lib + 'INIT.A51', 'rb').read())
+
+
+def keil(cmd, log, cwd=None):
+    """one Keil tool, its output into the file log (never a pipe)"""
+    with open(log, 'w') as fh:
+        return subprocess.run(cmd, cwd=cwd, env=ENV,
+                              stdin=subprocess.DEVNULL, stdout=fh, stderr=subprocess.STDOUT).returncode
+
+
+def merge(o, src, opn, members, tu):
+    """the translation unit of an object with src members and placeholders: src's text with
+    each '/* PLACEHOLDER <addr>' block of the open file before the definition of the next
+    src member in definition order (members.tsv), the rest at the end; the open file's
+    preamble (open.h, data) before the first block. Slot order is definition order."""
+    text = open(src).read()
+    bare = re.sub(r'/\*.*?\*/|//[^\n]*', lambda m: re.sub(r'[^\n]', ' ', m.group(0)), text, flags=re.S)
+    parts = re.split(r'(?m)^(?=/\* PLACEHOLDER )', open(opn).read())
+    blocks = {b.split()[2]: b for b in parts[1:] if b.split()[2] != '-'}
+    tail = [b for b in parts[1:] if b.split()[2] == '-']
+    at, pend = collections.defaultdict(list), []
+
+    def defat(name):
+        for n in (name, name.lstrip('_')):
+            for m in re.finditer(r'(?m)^[A-Za-z_][^\n;{}()]*\b%s\s*\(' % re.escape(n), bare):
+                if re.match(r'[^;{]*\{', bare[m.end():]):
+                    return m.start()
+        sys.exit('s8link: no definition of %s (%s) in %s' % (name, o, src))
+    for m in members:
+        if m['addr'] in blocks:
+            pend.append(blocks.pop(m['addr']))
+        elif pend:
+            at[defat(m['name'])] += pend
+            pend = []
+    end = pend + list(blocks.values()) + tail
+    first = min(at) if at else len(text)
+    at[first].insert(0, parts[0])
+    out, k = [], 0
+    for p in sorted(at):
+        out += [text[k:p]] + at[p]
+        k = p
+    open(tu, 'w').write(''.join(out + [text[k:]] + ['\n'] + end))
+
+
+def mapsegs(text):
+    """CODE and CONST segments of a banked LX51 map: (bank or None for common, start, end,
+    name); a common segment past 0x8000 is the overflow both banks hold"""
+    out = []
+    for m in re.finditer(r'^([0-9A-F]{6})H\s+([0-9A-F]{6})H\s+[0-9A-F]{6}H\s+\S+\s+\S+\s+'
+                         r'(CODE|CONST)(?:/B(\d))?\s+(\S+)', text, re.M):
+        out.append((None if m.group(4) is None else int(m.group(4)), int(m.group(1), 16),
+                    int(m.group(2), 16), m.group(5)))
+    return out
+
+
+def mapgate(segs, mem):
+    """plan 3: the common segments at or above 0x8000 form one run with no hole, after the
+    longer bank, equal in both bank views; no common segment straddles 0x8000. -> list of
+    failures. MEASURED: LX51_956 prints no GAP row inside the run of its 18 one run overflow
+    links (s3/lx51-lic), only the one before it."""
+    bad = ['%s %04X-%04X straddles 0x8000' % (n, lo, hi) for b, lo, hi, n in segs
+           if b is None and lo < 0x8000 <= hi]
+    com = sorted((lo, hi, n) for b, lo, hi, n in segs if b is None and lo >= 0x8000)
+    if com:
+        ends = [max([hi for b, lo, hi, n in segs if b == k] or [0x7FFF]) for k in (0, 1)]
+        lo, hi = com[0][0], max(x[1] for x in com)
+        if lo <= max(ends):
+            bad.append('common %04X-%04X not after the longer bank (ends %04X, %04X)'
+                       % (lo, hi, ends[0], ends[1]))
+        end = lo - 1
+        for a, z, n in com:
+            if a != end + 1:
+                bad.append('%s %04X-%04X not contiguous with the common run before it (ends %04X)'
+                           % (n, a, z, end))
+            end = max(end, z)
+        bad += ['%s %04X-%04X bank 0 and bank 1 views differ' % (n, a, z) for a, z, n in com
+                if mem[a:z + 1] != mem[a + 0x8000:z + 0x8001]]
+    return bad
+
+
+def banked():
+    """groups.txt objects from the target's src and <link>/open (LIST.tsv), STARTUP and
+    L51_BANK derived from the install, target lx51 banked, OHX51 H386, compared by view"""
+    for d in (OBJ, LST, OUT, OUT + '/c51', DIR + '/rt'):
+        os.makedirs(d, exist_ok=True)
+    ws = lambda p: 'Z:' + os.path.abspath(p).replace('/', '\\')
+    groups = tsv(TGT['link'] + '/groups.txt')
+    if any(g['area'] == 'SEGMENTS' for g in groups):
+        sys.exit('s8link: groups.txt SEGMENTS rows are not linked yet')
+    sets = collections.defaultdict(set)
+    for r in tsv(TGT['manifest']):
+        sets[r['srcfile']].add((r['regfile'], r['directives']))
+    func = {(r['srcfile'], r['addr']): r['func'] for r in tsv(TGT['manifest'])}
+    opn = TGT['link'] + '/open'
+    lpath = opn + '/LIST.tsv'
+    lst = tsv(lpath) if os.path.exists(lpath) else []
+    opens = {r['object'] for r in lst if r['file'] != '-'}
+    # a member LIST.tsv builds nothing for (a vector, a hole piece) is in no text to merge
+    unbuilt = {(r['object'], r['addr']) for r in lst if r['file'] == '-'}
+    members = collections.defaultdict(list)
+    for m in tsv(TGT['link'] + '/members.tsv'):
+        m['name'] = func.get((m['object'], m['addr']), m['name'])
+        if (m['object'], m['addr']) not in unbuilt:
+            members[m['object']].append(m)
+    os.makedirs(DIR + '/tu', exist_ok=True)
+    units, seq = [], []         # (path, module, regfile, directives); (area, module)
+    for g in groups:
+        o, area = g['object'], g['area']
+        if o == 'C51L.LIB':
+            continue
+        if o in RUNTIME:
+            seq.append((area, o[:-4]))
+            continue
+        assert len(sets[o]) <= 1, 'two directive sets for ' + o
+        reg, dirs = next(iter(sets[o]), ('-', None))
+        if dirs is None:
+            dirs = '' if g['dirs'] in ('-', '(C51 defaults)') else g['dirs']
+        p = srcpath(o)
+        if o in opens:
+            # placeholders (LIST.tsv, plan M1): merged into the object's own text, or alone
+            incs = [ws(SRC), ws(opn)] + ([ws(TGT['assets'])] if os.path.isdir(TGT['assets']) else [])
+            dirs = (dirs or OPEN_DIRS) + ' INCDIR(%s)' % ';'.join(incs)
+            if os.path.exists(p):
+                merge(o, p, opn + '/' + o, members[o], DIR + '/tu/' + o)
+                p = DIR + '/tu/' + o
+            else:
+                p = opn + '/' + o
+        elif not os.path.exists(p):
+            continue
+        elif os.path.isdir(TGT['assets']):
+            dirs = (dirs + ' ' if dirs else '') + 'INCDIR(%s)' % ws(TGT['assets'])
+        units.append((p, objname(p), reg, dirs))
+        seq.append((area, objname(p)))
+    if '--nocompile' not in sys.argv:
+        rt = DIR + '/rt'
+        runtime_src(rt)
+        res = []
+        for p, m, reg, dirs in units:
+            o, l, lg = '%s/%s.obj' % (OBJ, m), '%s/%s.lst' % (LST, m), '%s/c51/%s.log' % (OUT, m)
+            for x in (o, l):
+                if os.path.exists(x):
+                    os.remove(x)
+            a = [ws(p), 'OBJECT(%s)' % ws(o), 'PRINT(%s)' % ws(l)]
+            if reg != '-':
+                a.append('REGFILE(%s)' % ws(SRC + '/' + reg))
+            keil([ROOT + '/tools/c51'] + a + dirs.split() + ([TGT['define']] if TGT['define'] else []), lg)
+            msg = open(lg, errors='replace').read()
+            err = re.findall(r'(\d+) ERROR', msg)
+            wrn = re.findall(r'(\d+) WARNING', msg)
+            res.append((os.path.relpath(p, ROOT), os.path.exists(o), int(err[0]) if err else 0,
+                        int(wrn[0]) if wrn else 0, msg))
+        for m in RUNTIME:
+            m = m[:-4]
+            keil([ROOT + '/tools/a51', ws('%s/%s.A51' % (rt, m)), 'OBJECT(%s)' % ws('%s/%s.obj' % (OBJ, m)),
+                  'PRINT(%s)' % ws('%s/%s.lst' % (LST, m))], '%s/c51/%s.log' % (OUT, m))
+            msg = open('%s/c51/%s.log' % (OUT, m), errors='replace').read()
+            err = re.findall(r'(\d+) ERROR', msg)
+            res.append(('rt/%s.A51' % m, os.path.exists('%s/%s.obj' % (OBJ, m)),
+                        int(err[0]) if err else 0, 0, msg))
+        bad = [r for r in res if not r[1] or r[2]]
+        with open(OUT + '/compile.log', 'w') as fh:
+            for r in res:
+                fh.write('==== %s obj=%s errors=%d warnings=%d\n%s\n' % r)
+        print('compiled %d units, %d failed, %d with warnings (%d warnings)'
+              % (len(res), len(bad), sum(1 for r in res if r[3]), sum(r[3] for r in res)))
+        for r in bad:
+            print('  FAIL', r[0])
+    # consecutive objects of one area form one {} group; INIT's trailing COMMON{} ends
+    # ?C_INITSEG with its 00; C51L.LIB is LX51's default library
+    grp = []
+    for area, m in seq:
+        if not grp or grp[-1][0] != area:
+            grp.append((area, []))
+        grp[-1][1].append(ws('%s/%s.obj' % (OBJ, m)))
+    ctl = ['BANKAREA(0x8000,0xFFFF)', 'REMOVEUNUSED']
+    afile = arg('--anchors', TGT['link'] + '/anchors.txt')
+    keep = []
+    if afile != '-' and os.path.exists(afile):
+        for x in open(afile):
+            if x.startswith('L15KEEP'):
+                keep += re.findall(r'\?PR\?[^\s,()]+', x)
+            elif x.strip() and not x.startswith('#'):
+                ctl.append(x.strip())
+    ctl += (arg('--ld') or '').split()
+    out = OUT + '/' + TGT['name']
+    absf = OUT + '/' + TGT['name'].upper()     # LX51 writes its TO file in upper case
+    excl = []
+    for it in range(4):
+        for x in (absf, out + '.map', out + '.hex', out + '.bin'):
+            if os.path.exists(x):
+                os.remove(x)
+        ov = ['OVERLAY(%s)' % ','.join('%s ! *' % e for e in excl)] if excl else []
+        cmd = ',&\n'.join('%s{%s}' % (a, ',&\n'.join(o)) for a, o in grp) + '&\nTO %s PRINT(%s)&\n%s\n' % (
+            ws(absf), ws(out + '.map'), ' &\n'.join(ctl + ov))
+        open(OUT + '/link.cmd', 'w', newline='\r\n').write(cmd)
+        keil(['wine', ws(KEIL_BIN + '/' + TGT['lx51']), '@' + ws(OUT + '/link.cmd')], OUT + '/link.log', DIR)
+        log = open(OUT + '/link.log', errors='replace').read()
+        l15 = re.findall(r'L15: MULTIPLE CALL TO FUNCTION\s+NAME:\s+(\S+)/(\S+)', log)
+        new = ['?PR?%s?%s' % (f, m) for f, m in l15 if '?PR?%s?%s' % (f, m) not in excl + keep]
+        if '--no-overlay-excl' in sys.argv or not new:
+            break
+        excl += new
+        print('pass %d: %d functions called from main and an interrupt excluded from overlay' % (it + 1, len(new)))
+    if os.path.exists(absf):
+        keil(['wine', ws(KEIL_BIN + '/Ohx51.exe'), ws(absf), 'HEXFILE(%s)' % ws(out + '.hex'), 'H386'],
+             OUT + '/ohx.log', DIR)
+    print('\n'.join(x for x in log.splitlines() if re.match(r'(LX51 LINKER/LOCATER V|Program Size|LX51 RUN)', x)))
+    if not os.path.exists(out + '.hex'):
+        print('NO HEX')
+        return 2
+    mem = target.h386(out + '.hex')
+    open(out + '.bin', 'wb').write(mem)
+    # B0:FFD0-FFFF is the container's (D12): a link leaves it FF
+    img = bytearray(IMG)
+    for p in target.parse_ranges(TGT['ff']):
+        img[p] = 0xFF
+    w = target.window(IMG)
+    win = set(range(*w)) if w else set()
+    d = lambda lo, hi: sum(1 for p in range(lo, hi) if p not in win and p - 0x8000 not in win
+                           and mem[p] != img[p])
+    dw = sum(1 for p in win if mem[p] != img[p] or mem[p + 0x8000] != img[p + 0x8000])
+    print('window %s, %d B' % ('%s-%04X' % (target.fmt_addr(w[0], True), w[1] - 1) if w else 'none', len(win)))
+    print('differ: C %d B0 %d B1 %d window %d' % (d(0, 0x8000), d(0x8000, 0x10000),
+                                                  d(0x10000, 0x18000), dw))
+    bad = mapgate(mapsegs(open(out + '.map', errors='replace').read()), mem)
+    print('map gate: %s' % ('clean' if not bad else '%d failures' % len(bad)))
+    for x in bad[:20]:
+        print('  ' + x)
+    return 2 if bad else 0
+
+
+def main():
+    if 'views' in TGT:
+        return banked()
+    for d in (OBJ, LST, OUT):
+        os.makedirs(d, exist_ok=True)
+    u = units()
+    if '--nocompile' not in sys.argv:
+        with cf.ThreadPoolExecutor(int(arg('--jobs', 8))) as ex:
+            res = list(ex.map(lambda k: compile_one(k, *u[k][:2]), [k for k in u if not k.lower().endswith('.a51')]))
+        # A51 runs are serialised by tools/a51's lock anyway.
+        res += [compile_one(k, *u[k][:2]) for k in u if k.lower().endswith('.a51')]
+        bad = [r for r in res if not r[2] or r[3]]
+        with open(OUT + '/compile.log', 'w') as fh:
+            for r in res:
+                fh.write('==== %s obj=%s errors=%d warnings=%d\n%s\n' % (r[0], r[2], r[3], r[4], r[5]))
+        print('compiled %d units, %d failed, %d with warnings (%d warnings)'
+              % (len(res), len(bad), sum(1 for r in res if r[4]), sum(r[4] for r in res)))
+        for r in bad:
+            print('  FAIL', r[0])
+    # Link order: --order names object basenames one per line; the rest follow in manifest order.
+    names = [objname(k) for k in u]
+    order = []
+    ofile = arg('--order', TGT['link'] + '/order.txt')
+    if ofile != '-' and os.path.exists(ofile):
+        order = [x.strip().upper() for x in open(ofile) if x.strip() and not x.startswith('#')]
+    seq = [n for n in order if n in names] + [n for n in names if n not in order]
+    # INIT last: its ?C_INITSEG contribution is the table's terminating 0, and
+    # ?C_INITSEG is concatenated in link order (from the library it would come last too).
+    # STARTUP just before INIT: LX51 takes overlay roots in link order, and the vendor link
+    # took STARTUP from the library, after every object, so INT0's tree is the first root.
+    seq.remove('INIT')
+    seq.append('INIT')
+    seq.remove('STARTUP')
+    seq.insert(seq.index(arg('--startup-before', 'INIT').upper()), 'STARTUP')
+    objs = ['%s/%s.obj' % (OBJ, n) for n in seq]
+    objs.append(KEIL + '/LIB/C51L.LIB')
+    ctl = ['NODEFAULTLIBRARY', 'NOAJMP', 'REMOVEUNUSED']
+    if 'comain' in TGT:
+        ctl.append('SEGMENTS(?CO?MAIN(C:0x%04X))' % TGT['comain'])
+    afile = arg('--anchors', TGT['link'] + '/anchors.txt')
+    if afile != '-':
+        ctl += [x.strip() for x in open(afile) if x.strip() and not x.startswith('#')]
+    ctl += (arg('--ld') or '').split()
+    out = OUT + '/' + TGT['name']
+    # Functions reached from main and an interrupt keep their frames out of the overlay group
+    # in the image (note 91: OVERLAY(f ! *)). LX51 names them in L15; exclude and relink.
+    excl = []
+    for it in range(4):
+        for x in (out, out + '.map', out + '.hex'):
+            if os.path.exists(x):
+                os.remove(x)
+        ov = ['OVERLAY(%s)' % ','.join('%s ! *' % e for e in excl)] if excl else []
+        cmd = ',&\n'.join(w(o) for o in objs) + '&\nTO %s PRINT(%s)&\n%s\n' % (
+            w(out), w(out + '.map'), ' &\n'.join(ctl + ov))
+        open(OUT + '/link.cmd', 'w', newline='\r\n').write(cmd)
+        r = subprocess.run(['wine', 'LX51.exe', '@' + w(OUT + '/link.cmd')], cwd=KEIL_BIN,
+                           env=ENV, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                           errors='replace')
+        open(OUT + '/link.log', 'w').write(r.stdout)
+        l15 = re.findall(r'L15: MULTIPLE CALL TO FUNCTION\s+NAME:\s+(\S+)/(\S+)', r.stdout)
+        new = ['?PR?%s?%s' % (f, m) for f, m in l15 if '?PR?%s?%s' % (f, m) not in excl]
+        if '--no-overlay-excl' in sys.argv or not new:
+            break
+        excl += new
+        print('pass %d: %d functions called from main and an interrupt excluded from overlay' % (it + 1, len(new)))
+    subprocess.run(['wine', 'Ohx51.exe', w(out), 'HEXFILE(%s)' % w(out + '.hex')],
+                   cwd=KEIL_BIN, env=ENV, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    tail = r.stdout[r.stdout.find('Program Size') - 200:] if 'Program Size' in r.stdout else r.stdout[-600:]
+    print(tail.strip())
+    if not os.path.exists(out + '.hex'):
+        print('NO HEX')
+        return 2
+    mem = bytearray(b'\xff' * 0x10000)
+    have = bytearray(0x10000)
+    for ln in open(out + '.hex'):
+        ln = ln.strip()
+        if ln[7:9] == '00':
+            n, a = int(ln[1:3], 16), int(ln[3:7], 16)
+            mem[a:a + n] = bytes.fromhex(ln[9:9 + 2 * n])
+            for k in range(n):
+                have[a + k] = 1
+    open(out + '.bin', 'wb').write(bytes(mem[:max(i for i in range(0x10000) if have[i]) + 1]))
+    img = IMG + b'\xff' * (0x10000 - len(IMG))
+    d64 = sum(1 for i in range(0x10000) if mem[i] != img[i])
+    dimg = sum(1 for i in range(len(IMG)) if mem[i] != IMG[i])
+    print('placed %d bytes, top %04X; differ: %d of 65536, %d of the image\'s %d'
+          % (sum(have), max(i for i in range(0x10000) if have[i]), d64, dimg, len(IMG)))
+    return 0
+
+
+sys.exit(main())

@@ -1,0 +1,525 @@
+#!/usr/bin/env python3
+"""Check an S object list against a banked image: the S counterpart of c51partcheck (plan 5.1).
+
+groups.txt gives the LX51 input objects in command file order, members.tsv their functions in
+definition order (formats in their headers). Violations:
+  table     no object or no interbank table; an area not COMMON, BANK0, BANK1; a tag not
+            MEASURED, READ, GUESS (object or member); a GUESS object without a deciding test;
+            a cc not 952, 956, 961 or '-'; a name or origin with leading or trailing blanks; an n
+            column that is not the row order in its object; two objects of one module name
+            (the file name stem, case blind: C51 takes the module name from it, F8); an
+            address not C: 0000-7FFF, B0:, B1: or D: 8000-FFFF, or on FF fill; a D: address
+            outside the window, or a B0: or B1: one inside it (the window: the longest run
+            both banks hold alike, FF ends trimmed; b31s D:DDD9-E044); a SEGMENTS row whose
+            segment is no listed object's or whose address holds no member of that object
+  twice     one name, or one MS2131 origin (file:function, not an L? block), at members of
+            two objects or twice in one .c object; two members at one address, unless one is a
+            slotted wrapper folded into the other, its unslotted callee (jump column = its own
+            address: LX51 drops a wrapper's jump to the next byte, s4/refute-modules r2/link
+            api_b.map 108-115); a jump column that is not the 2 or 3 byte LJMP, AJMP or SJMP the
+            image holds there
+  compiler  members that need two compilers (the cc column and, for the target's own image,
+            different C51VER builds across their manifest rows)
+  slots     a slot claimed twice or by nobody; a removed member at a slot that is not null
+  init      an object's ?C_INITSEG records not one run or a range written backwards, a record
+            claimed twice or past the last, records out of input order
+  runtime   for the target's own image: a member inside a target.py runtime extent in an
+            object not named after it (STARTUP, INIT, L51_BANK); a member inside a
+            00-library.tsv row outside a .LIB object, or a .LIB member outside every row; an
+            interrupt vector (C:0003 + 8n below C:0100 holding a jump to a member) apart from
+            its function's object (C51 emits the vector in the interrupt function's module);
+            the INIT object before an object with ?C_INITSEG records (INIT.A51 ends them)
+  cover     for the target's own image when its decomp has 00-index.tsv (b31s): an index
+            function, or a function the decomp 00-place.tsv places (its entry less its entry
+            code), that is no member; a member at none of these, a function the target's own
+            place table (<link>/00-place.tsv, its src rows) places, a slot target or a
+            runtime extent start
+and, for an object no SEGMENTS row names (a warning for one it names): slots not one run, slot
+order not definition order, slots before an earlier object's, a member's address or a claimed
+slot's bank (null slots included) outside the object's area. LX51 lists the interbank table in
+input object order, then definition order; SEGMENTS can split a run and move a segment to
+another area (R: modules toys v3, v5, v6).
+INFO lines name the ?C_INITSEG records whose owner the object order forces: an unowned run
+between the records of two adjacent objects belongs to one of them or splits between them.
+
+Limits. Nothing here models LX51 packing: an unslotted member with no ?C_INITSEG record can move
+to another object of its area, or along its object's definition order, unseen (M8 links decide
+that). A folded wrapper has no bytes, so any slotted member can be declared one at a phantom
+member's address; a REMOVED member without a slot leaves no byte at all. Names and origins are
+checked for uniqueness, not truth; cover trusts the index, an inventory's estimate. The window
+is LX51_956's form, after the longer bank (note 97); one at the bank start is not found.
+
+usage: s8modcheck [--target NAME] [--groups FILE] [--members FILE] [--image FILE | --hex FILE]
+                  [--initseg ADDR] [--no-cover]
+  --target   work/scripts/target.py target (default b31s): image, manifest, link directory
+  --groups   default <link>/groups.txt; --members default members.tsv beside it
+  --image    a physical image (common 0000-7FFF, bank 0 8000-FFFF, bank 1 at 0x10000)
+  --hex      an OHX51 H386 file of a banked link instead
+  --initseg  ?C_INITSEG's address (default the target's for the target's own image; with
+             --image or --hex and no --initseg the records are not read)
+  --no-cover skip the cover check
+Exit 1 on any violation.
+"""
+import collections, os, re, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+sys.path.insert(0, ROOT + '/tools/lib')
+import target
+
+TAGS = ('MEASURED', 'READ', 'GUESS')
+CCS = ('-', '952', '956', '961')
+AREA = {None: 'COMMON', 0: 'BANK0', 1: 'BANK1'}
+BANK = {'COMMON': None, 'BANK0': 0, 'BANK1': 1}
+RANGE = {'C': (0, 0x7FFF), 'B0': (0x8000, 0xFFFF), 'B1': (0x8000, 0xFFFF), 'D': (0x8000, 0xFFFF)}
+SEGADDR = re.compile(r'-|(C|B[01]):(0X)?[0-9A-F]{1,4}', re.I)
+
+
+def opt(k, d=None):
+    return sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
+
+
+def h386(path):
+    """OHX51 H386 of a banked link: page 0 is common and bank 0, page 1 holds bank 1 at
+    0x18000 (MEASURED R: lx51)"""
+    mem, base = bytearray(b'\xff' * 0x18000), 0
+    for ln in open(path):
+        ln = ln.strip()
+        if not ln.startswith(':'):
+            continue
+        b = bytes.fromhex(ln[1:])
+        n, a, t = b[0], b[1] << 8 | b[2], b[3]
+        if t == 4:
+            base = (b[4] << 8 | b[5]) << 16
+        elif t == 0:
+            for k in range(n):
+                q = base + a + k
+                if q < 0x10000:
+                    mem[q] = b[4 + k]
+                elif 0x18000 <= q < 0x20000:
+                    mem[q - 0x8000] = b[4 + k]
+    return bytes(mem)
+
+
+def table(mem, at=0x0144):
+    """interbank table: 5 byte entries MOV DPTR,#target (90 hi lo) and AJMP ?B_BANKn.
+    -> [(slot, bank, physical target or 0)]; the bank is the n of the switch entry's
+    MOV 0FFH,#n (L51_BANK ?B_MODE 4, plan 3)"""
+    out = []
+    while mem[at] == 0x90 and mem[at + 3] & 0x1F == 0x01:
+        sw = ((at + 5) & 0xF800) | (mem[at + 3] >> 5) << 8 | mem[at + 4]
+        bank = next((mem[q + 2] for q in range(sw, sw + 0x20)
+                     if mem[q:q + 2] == b'\x75\xff' and mem[q + 3] == 0x22), None)
+        if bank is None:
+            sys.exit('s8modcheck: no MOV 0FFH,#n in the switch entry C:%04X of slot %d'
+                     % (sw, len(out)))
+        t = mem[at + 1] << 8 | mem[at + 2]
+        out.append((len(out), bank, t and t + 0x8000 * bank))
+        at += 5
+    return out
+
+
+def jump(mem, p):
+    """physical target of the LJMP, AJMP or SJMP at p, else None"""
+    op, base = mem[p], 0x8000 if p >= 0x10000 else 0
+    lp = p - base
+    if op == 0x02:
+        t = mem[p + 1] << 8 | mem[p + 2]
+    elif op & 0x1F == 0x01:
+        t = ((lp + 2) & 0xF800) | (op >> 5) << 8 | mem[p + 1]
+    elif op == 0x80:
+        t = lp + 2 + (mem[p + 1] ^ 0x80) - 0x80
+    else:
+        return None
+    return t + base if t >= 0x8000 else t
+
+
+def window(mem):
+    """(lo, hi) physical bank 0 range of the common overflow both banks hold, else None. The
+    longest run of bank 0 bytes equal to bank 1's: LX51_956 places the overflow after the
+    longer bank, so its run takes in both FF tails (MEASURED: b31s 620 B; empty in the step 5
+    and toy links, whose longest run is FF only)"""
+    if len(mem) < 0x18000:
+        return None
+    best, a = (0, 0), None
+    for q in range(0x8000, 0x10001):
+        if q < 0x10000 and mem[q] == mem[q + 0x8000]:
+            a = q if a is None else a
+        elif a is not None:
+            best, a = max(best, (a, q), key=lambda x: x[1] - x[0]), None
+    lo, hi = best
+    while lo < hi and mem[lo] == 0xFF:
+        lo += 1
+    while hi > lo and mem[hi - 1] == 0xFF:
+        hi -= 1
+    return (lo, hi) if hi > lo else None
+
+
+def initseg(mem, at):
+    """number of ?C_INITSEG records (INIT.A51's encoding) before the 00 terminator"""
+    n = 0
+    while at < len(mem) and mem[at]:
+        t = mem[at]
+        if t & 0xC0 == 0xC0:
+            at += 1 + (t & 0x3F)
+        else:
+            k = t & 0x1F
+            at += 1
+            if t & 0x20:
+                k, at = k * 256 + mem[at], at + 1
+            at += (2 if t & 0xC0 == 0x40 else 1) + k
+        n += 1
+    return n
+
+
+def ranges(s):
+    out = []
+    for part in s.split(',') if s != '-' else []:
+        a, _, b = part.partition('-')
+        if int(b or a) < int(a):
+            raise ValueError(part)
+        out += range(int(a), int(b or a) + 1)
+    return out
+
+
+def span(xs):
+    xs = sorted(xs)
+    return '-' if not xs else str(xs[0]) if xs[0] == xs[-1] else '%d-%d' % (xs[0], xs[-1])
+
+
+def rows(path):
+    if not os.path.exists(path):
+        sys.exit('s8modcheck: no %s' % path)
+    with open(path) as fh:
+        lines = [ln.rstrip('\n').split('\t') for ln in fh if ln.strip() and not ln.startswith('#')]
+    if not lines:
+        sys.exit('s8modcheck: %s has no header' % path)
+    return lines[0], lines[1:]
+
+
+def dicts(path):
+    head, rs = rows(path)
+    return [dict(zip(head, r)) for r in rs]
+
+
+def addr(s):
+    """-> (physical, bank) of a C:, B0:, B1: or D: address in its area's range, else None"""
+    pre, _, v = s.upper().rpartition(':')
+    try:
+        lo, hi = RANGE[pre]
+        if not lo <= int(v, 16) <= hi:
+            return None
+        return target.parse_addr(s)
+    except (KeyError, ValueError):
+        return None
+
+
+def stem(name):
+    return os.path.splitext(name)[0].upper()
+
+
+def main():
+    tgt = target.get(opt('--target', 'b31s'))
+    gpath = opt('--groups', tgt['link'] + '/groups.txt')
+    mpath = opt('--members', os.path.join(os.path.dirname(gpath), 'members.tsv'))
+    own = '--image' not in sys.argv and '--hex' not in sys.argv
+    mem = h386(opt('--hex')) if '--hex' in sys.argv else \
+        open(opt('--image'), 'rb').read() if '--image' in sys.argv else target.image(tgt)
+    win = window(mem)
+    viol, warn, info = [], [], []
+
+    head, grows = rows(gpath)
+    objs, segments = collections.OrderedDict(), []
+    for r in grows:
+        if r[0] == 'SEGMENTS':
+            segments.append(r[1:])
+            continue
+        if len(r) != len(head):
+            viol.append('groups.txt row %s: %d fields, the header %d' % (r[:2], len(r), len(head)))
+            continue
+        g = dict(zip(head, r))
+        if g['object'] in objs:
+            viol.append('%s: listed twice in groups.txt' % g['object'])
+        g['members'] = []
+        objs[g['object']] = g
+    if not objs:
+        viol.append('groups.txt lists no object')
+    mods = collections.Counter(stem(n) for n in objs)
+    viol += ['module %s: %d objects' % (k, v) for k, v in mods.items() if v > 1]
+    bystem = {stem(n): n for n in objs}
+
+    head, mrows = rows(mpath)
+    byaddr = collections.defaultdict(list)
+    for r in mrows:
+        if len(r) != len(head):
+            viol.append('members.tsv row %s: %d fields, the header %d' % (r[:3], len(r), len(head)))
+            continue
+        m = dict(zip(head, r))
+        o = objs.get(m.get('object'))
+        if o is None:
+            viol.append('%s: member %s of no groups.txt object' % (m.get('object'), m.get('name')))
+            continue
+        n = o['object']
+        if m.get('n') != str(len(o['members'])):
+            viol.append('%s: member %s n %s, row %d of the object'
+                        % (n, m.get('name'), m.get('n'), len(o['members'])))
+        if m.get('tag') not in TAGS:
+            viol.append('%s: %s tag %r' % (n, m.get('name'), m.get('tag')))
+        if m.get('cc', '-') not in CCS:
+            viol.append('%s: %s cc %r' % (n, m.get('name'), m['cc']))
+        for c in ('name', 'origin'):
+            if m.get(c, '-') != m.get(c, '-').strip():
+                viol.append('%s: %s %r has blanks' % (n, c, m[c]))
+        m['phys'] = m['bank'] = m['jp'] = None
+        if m['addr'] != '-':
+            pb = addr(m['addr'])
+            if pb is None:
+                viol.append('%s: %s address %s out of form or range' % (n, m['name'], m['addr']))
+            elif mem[pb[0]:pb[0] + 2] == b'\xff\xff':     # MOV R7,A twice: no C51 output
+                viol.append('%s: %s at %s, FF fill' % (n, m['name'], m['addr']))
+            else:
+                m['phys'], m['bank'] = pb
+                byaddr[m['phys']].append(m)
+                pre = m['addr'].split(':')[0].upper()
+                lp = pb[0] - 0x8000 if pre == 'B1' else pb[0]
+                if bool(win and win[0] <= lp < win[1]) != (pre == 'D'):
+                    viol.append('%s: %s %s the window%s' % (
+                        n, m['addr'], 'outside' if pre == 'D' else 'inside',
+                        ' D:%04X-%04X' % (win[0], win[1] - 1) if win else ' (none)'))
+        if m.get('jump', '-') != '-':
+            pb = addr(m['jump'])
+            if pb is None or m['phys'] is None:
+                viol.append('%s: %s jump %s without an address or out of form'
+                            % (n, m['name'], m['jump']))
+            else:
+                m['jp'] = pb[0]
+        m['obj'] = n
+        o['members'].append(m)
+
+    named = set()                                     # objects a SEGMENTS row names
+    for s in segments:
+        mod = s[0].rpartition('?')[2].upper() if s and s[0].startswith('?') else ''
+        if len(s) != 2 or mod not in bystem or not SEGADDR.fullmatch(s[1]):
+            viol.append('SEGMENTS %s: not <segment of a listed object> <-|C:|B0:|B1:addr>'
+                        % ' '.join(s))
+            continue
+        o = objs[bystem[mod]]
+        named.add(o['object'])
+        pb = addr(re.sub('0x', '', s[1], flags=re.I)) if s[1] != '-' else None
+        if s[1] != '-' and (pb is None or all(m['phys'] != pb[0] for m in o['members'])):
+            viol.append('SEGMENTS %s %s: no member of %s there' % (s[0], s[1], o['object']))
+
+    slots = table(mem)
+    if not slots:
+        viol.append('no interbank table at C:0144')
+    at = {t: (s, b) for s, b, t in slots if t}
+
+    # one function twice
+    ms_all = [m for o in objs.values() for m in o['members']]
+    for col, skip in (('name', ('-',)), ('origin', ('-', 'new', 'new?'))):
+        by = collections.defaultdict(list)
+        for m in ms_all:
+            # an L? origin is a C51 lifted block: each module that lifts the run has its own
+            if m.get(col, '-') not in skip and ':L?' not in m[col]:
+                by[m[col]].append(m['obj'])
+        for v, ns in by.items():
+            if len(set(ns)) > 1 or len(ns) > 1 and ns[0].endswith('.c'):
+                viol.append('%s %s in %s' % (col, v, ', '.join(ns)))
+    for m in ms_all:
+        if m['jp'] is not None and m['jp'] != m['phys'] and jump(mem, m['phys']) != m['jp']:
+            viol.append('%s: %s jump column %s, the image has no LJMP, AJMP or SJMP there to it'
+                        % (m['obj'], m['addr'], m['jump']))
+    for p, ms in byaddr.items():
+        fold = [m for m in ms if m['slot'] != '-' and m['jp'] == p]
+        if len(ms) > 1 and not (len(ms) == 2 and len(fold) == 1 and p in at and
+                                all(m['slot'] == '-' for m in ms if m is not fold[0])):
+            viol.append('%s: %s at one address' % (target.fmt_addr(p), ', '.join(
+                '%s (%s)' % (m['name'], m['obj']) for m in ms)))
+        elif len(ms) == 1 and ms[0]['jp'] == p:
+            viol.append('%s: %s folded into no member' % (target.fmt_addr(p), ms[0]['name']))
+
+    claimed = collections.defaultdict(list)
+    manifest = {}
+    if own and os.path.exists(tgt['manifest']):
+        for x in dicts(tgt['manifest']):
+            if x['addr'] != '-':
+                m = re.search(r'C51VER\((952|956)\)', x['directives'])
+                manifest[target.parse_addr(x['addr'])[0]] = m.group(1) if m else '961'
+
+    last = None                                       # (object, highest slot) of the table so far
+    for o in objs.values():
+        name, ms = o['object'], o['members']
+        bad, soft_bad = [], []
+        if o['area'] not in BANK:
+            bad.append('area %r' % o['area'])
+        if o['tag'] not in TAGS:
+            bad.append('tag %r' % o['tag'])
+        if o['tag'] == 'GUESS' and o.get('test', '-').strip() in ('', '-'):
+            bad.append('GUESS without a deciding test')
+        sl = []
+        for m in ms:
+            if m['slot'] != '-' and not m['slot'].isdigit():
+                bad.append('%s slot %r' % (m['name'], m['slot']))
+                continue
+            if m['phys'] is not None:
+                s = at.get(m['phys'], (None,))[0]
+                if m['slot'] != '-' and str(s) != m['slot']:
+                    bad.append('%s slot column %s, image %s' % (m['addr'], m['slot'], s))
+                if m['slot'] == '-' and len(byaddr[m['phys']]) > 1:
+                    s = None                          # the callee of a folded wrapper
+            elif m['slot'] != '-':
+                s = int(m['slot'])
+                if s >= len(slots) or slots[s][2]:
+                    bad.append('removed %s at slot %s, which is not null' % (m['name'], s))
+                    continue
+            else:
+                s = None
+            if s is not None:
+                sl.append(s)
+                claimed[s].append(name)
+        cc = collections.defaultdict(list)
+        for m in ms:
+            for c in {m.get('cc', '-'), manifest.get(m['phys'], '-')} - {'-'}:
+                cc[c].append(m['name'] if m['name'] != '-' else m['addr'])
+        if len(cc) > 1:
+            bad.append('two compilers: ' + ', '.join('%s (%s)' % (c, ' '.join(v[:2]))
+                                                       for c, v in sorted(cc.items())))
+        areas = {AREA[m['bank']] for m in ms if m['phys'] is not None}
+        if areas - {o['area']}:
+            soft_bad.append('spans %s' % '+'.join(sorted(areas | {o['area']})))
+        off = sorted(s for s in sl if slots[s][1] != BANK.get(o['area']))
+        if off:
+            soft_bad.append('slots %s in bank %s' % (','.join(map(str, off)),
+                                                     '+'.join(sorted({str(slots[s][1]) for s in off}))))
+        if sl and sorted(sl) != list(range(min(sl), max(sl) + 1)):
+            soft_bad.append('slots %s not one run' % ','.join(map(str, sorted(sl))))
+        if sl != sorted(sl):
+            soft_bad.append('slot order %s not definition order' % ','.join(map(str, sl)))
+        soft = name in named
+        if sl and last and min(sl) < last[1]:
+            soft_bad.append('slots %s before %s\'s %d, an earlier input' % (span(sl), last[0], last[1]))
+            soft = soft or last[0] in named and len(soft_bad) == 1
+        if sl:
+            last = (name, max(sl))
+        viol += ['%s: %s' % (name, x) for x in bad]
+        (warn if soft else viol).extend('%s: %s' % (name, x) for x in soft_bad)
+        o['line'] = '%-7s %-30s %-8s n=%-3d slots=%-7s init=%-7s cc=%-3s %s' % (
+            o['area'], name, o['tag'], len(ms), span(sl), o.get('init', '-'),
+            '+'.join(sorted(cc)) or '-',
+            'VIOLATION' if bad or soft_bad and not soft else 'WARN' if soft_bad else 'ok')
+
+    for s, b, t in slots:
+        if len(claimed[s]) > 1:
+            viol.append('slot %d claimed by %s' % (s, ', '.join(claimed[s])))
+        if not claimed[s]:
+            viol.append('slot %d (%s) in no object' % (s, target.fmt_addr(t) if t else 'null'))
+
+    ini = int(opt('--initseg').split(':')[-1], 16) if '--initseg' in sys.argv else \
+        tgt.get('initseg') if own else None
+    nrec = initseg(mem, ini) if ini is not None else None
+    owner, prev = {}, None
+    for o in objs.values():
+        try:
+            rs = ranges(o.get('init', '-'))
+        except ValueError:
+            viol.append('%s: init %r' % (o['object'], o['init']))
+            continue
+        if rs and sorted(rs) != list(range(min(rs), max(rs) + 1)):
+            viol.append('%s: ?C_INITSEG records %s not one run' % (o['object'], o['init']))
+        for r in rs:
+            if nrec is not None and r >= nrec:
+                viol.append('%s: record %d, the image has %d' % (o['object'], r, nrec))
+            if r in owner:
+                viol.append('record %d claimed by %s and %s' % (r, owner[r], o['object']))
+            owner[r] = o['object']
+        if rs and prev and min(rs) <= prev[1]:
+            viol.append('%s: ?C_INITSEG records %s before %s\'s %d, an earlier input'
+                        % (o['object'], span(rs), prev[0], prev[1]))
+        if rs:
+            prev = (o['object'], max(rs))
+    idx, names = {n: k for k, n in enumerate(objs)}, list(objs)
+    r = 0
+    while nrec and r < nrec:
+        if r in owner:
+            r += 1
+            continue
+        a = r
+        while r < nrec and r not in owner:
+            r += 1
+        lo = idx[owner[a - 1]] if a else 0
+        hi = idx[owner[r]] if r < nrec else len(names) - 1
+        if 0 <= hi - lo <= 1:
+            info.append('?C_INITSEG records %s unowned: %s (input order)' % (
+                span(range(a, r)), names[lo] if hi == lo else '%s or %s%s' % (
+                    names[lo], names[hi], ', or split between them' if r - a > 1 else '')))
+
+    rt, want = {}, []
+    if own:
+        for k, v in tgt.get('runtime', {}).items():
+            rt[k] = [(target.parse_addr(x.split('-')[0])[0], target.parse_addr(x.split('-')[-1])[0])
+                     for x in v.split(',')]
+        lp = tgt['decomp'] + '/00-library.tsv'
+        lib = [(target.parse_addr(x['addr'])[0], int(x['size'])) for x in dicts(lp)] \
+            if os.path.exists(lp) else []
+        for m in ms_all:
+            p, n = m['phys'], m['obj']
+            if p is None:
+                continue
+            k = next((k for k, v in rt.items() if any(a <= p <= b for a, b in v)), None)
+            if k and stem(n) != k:
+                viol.append('%s: %s in the %s runtime extent' % (n, m['addr'], k))
+            inlib = any(a <= p < a + z for a, z in lib)
+            if lib and inlib != n.upper().endswith('.LIB'):
+                viol.append('%s: %s %s a 00-library.tsv row' % (n, m['addr'], 'in' if inlib else 'not in'))
+            t = jump(mem, p) if p < 0x100 and p % 8 == 3 else None
+            if t in byaddr and byaddr[t][0]['obj'] != n:
+                viol.append('%s: interrupt vector %s, its function %s is in %s'
+                            % (n, m['addr'], target.fmt_addr(t), byaddr[t][0]['obj']))
+        init = [k for k, o in enumerate(objs.values()) if any(
+            m['phys'] is not None and any(a <= m['phys'] <= b for a, b in rt.get('INIT', ()))
+            for m in o['members'])]
+        recs = [k for k, o in enumerate(objs.values()) if o.get('init', '-') != '-']
+        if init and recs and init[0] < recs[-1]:
+            viol.append('INIT before %s, an object with ?C_INITSEG records' % names[recs[-1]])
+
+    index = tgt['decomp'] + '/00-index.tsv'
+    cover = own and '--no-cover' not in sys.argv and os.path.exists(index)
+    if cover:
+        want = [('00-index', x['name'], x['addr'], 0) for x in dicts(index)]
+        want += [('00-place', x['func'], x['addr'], int(x['prefix']))
+                 for x in dicts(tgt['decomp'] + '/00-place.tsv') if x['addr'] != '-']
+        for src, fn, a, k in want:
+            p = target.parse_addr(a)[0] - k
+            if p not in byaddr:
+                viol.append('cover: %s %s at %s%s is no member' % (
+                    src, fn, a, ', segment %s' % target.fmt_addr(p) if k else ''))
+        tree = tgt['link'] + '/00-place.tsv'
+        known = {target.parse_addr(a)[0] - k for _, _, a, k in want} | set(at) | \
+            {a for v in rt.values() for a, _ in v} | \
+            {target.parse_addr(x['addr'])[0] - int(x['prefix'])
+             for x in (dicts(tree) if os.path.exists(tree) else ()) if x['addr'] != '-'}
+        for m in ms_all:
+            if m['phys'] is not None and m['phys'] not in known:
+                viol.append('%s: %s is no 00-index function, 00-place segment start, src row, '
+                            'slot target or runtime extent start' % (m['obj'], m['addr']))
+
+    for o in objs.values():
+        print(o['line'])
+    for x in viol:
+        print('VIOLATION', x)
+    for x in warn:
+        print('WARN', x)
+    for x in info:
+        print('INFO', x)
+    tags = collections.Counter((o['area'], o['tag']) for o in objs.values())
+    print('objects %d (%s); members %d; slots %d, %d claimed; ?C_INITSEG %s records, %d owned, '
+          '%d forced; SEGMENTS %d; window %s; cover %s; %d violations, %d warnings'
+          % (len(objs), ' '.join('%s %s %d' % (a, t, n) for (a, t), n in sorted(tags.items())),
+             len(ms_all), len(slots), sum(1 for s in claimed if claimed[s]),
+             '-' if nrec is None else nrec, len(owner), len(info), len(segments),
+             'D:%04X-%04X' % (win[0], win[1] - 1) if win else 'none',
+             '%d functions' % len(want) if cover else 'off', len(viol), len(warn)))
+    return 1 if viol else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

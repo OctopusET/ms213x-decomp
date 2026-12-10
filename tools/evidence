@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""Report what a reconstruction claims and on what footing.
+
+A byte match proves the instruction stream. It does not prove a single name. A struct
+field's OFFSET is forced by the access that reads it; the field's name and often its type
+are not. A function name never is. So the oracle answers one question and the comments
+answer another, and the second one needs its own marking or a later reader will take the
+byte match as backing for everything in the file.
+
+Four tags, written as the first word of a comment or right after the opening delimiter:
+
+  MEASURED   seen on hardware or in a dump
+  PROVEN     the bytes force it, or a specification pins it: a checksum rule, a descriptor
+             layout, an arithmetic identity that only one reading satisfies
+  INFERRED   consistent with the bytes, not forced by them
+  GUESS      chosen because it reads well, with nothing behind it
+
+An unmarked name or comment counts as INFERRED. That is the default on purpose: only the
+two ends change how a reader should treat a claim, so only they are worth writing down,
+and no retrofit of the existing files is needed.
+
+usage: evidence [--guesses] [--legacy] [path...]
+"""
+import os, re, sys, collections
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TAGS = ('MEASURED', 'PROVEN', 'INFERRED', 'GUESS')
+TAG = re.compile(r'(?:/\*|//|\*)\s*(' + '|'.join(TAGS) + r')\b[:\s]\s*(.*)')
+# The words the project used before the tags existed, still worth finding.
+LEGACY = re.compile(r'\b(measured|verified|confirmed|proven|guessed?|assumed|inferred|'
+                    r'speculative|unverified|not verified)\b', re.I)
+
+args = [a for a in sys.argv[1:] if not a.startswith('--')]
+paths = args or [os.path.join(ROOT, 'src/ms2131'), os.path.join(ROOT, 'src')]
+files = []
+for p in paths:
+    if os.path.isfile(p):
+        files.append(p)
+    else:
+        for d, _, fs in os.walk(p):
+            files += [os.path.join(d, f) for f in fs if f.endswith(('.c', '.h'))]
+files = sorted(set(files))
+
+counts = collections.Counter()
+guesses, legacy = [], collections.Counter()
+for f in files:
+    for i, line in enumerate(open(f, errors='replace'), 1):
+        m = TAG.search(line)
+        if m:
+            counts[m.group(1)] += 1
+            if m.group(1) == 'GUESS':
+                guesses.append((f, i, m.group(2).strip()))
+        elif LEGACY.search(line) and ('/*' in line or '*' in line[:4] or '//' in line):
+            legacy[LEGACY.search(line).group(1).lower()] += 1
+
+print('%d files' % len(files))
+for t in TAGS:
+    print('  %-9s %4d' % (t, counts[t]))
+print('  %-9s %4s  anything unmarked' % ('(default)', 'INFERRED'))
+if '--guesses' in sys.argv:
+    print('\nmarked GUESS, worth attacking:')
+    for f, i, s in guesses:
+        print('  %s:%d  %s' % (os.path.relpath(f, ROOT), i, s[:88]))
+if legacy:
+    print('\n%d comment lines use the older scattered vocabulary rather than a tag:'
+          % sum(legacy.values()))
+    for w, n in legacy.most_common(8):
+        print('  %-14s %4d' % (w, n))
+    if '--legacy' in sys.argv:
+        print('\nThese are not wrong, they are just not countable. Retag the ones that carry')
+        print('a real claim; leave prose that merely narrates a measurement alone.')

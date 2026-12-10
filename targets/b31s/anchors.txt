@@ -1,0 +1,37 @@
+# b31s RAM anchors for tools/s8link (plan 3 XDATA pins, step 9; the MS2131 form is
+# work/link/anchors.txt, note 91). LX51 places each RAM class largest first, ties in input
+# order, first fit. A SEGMENTS entry is a vendor pin, GUESS each (the image does not tell a
+# vendor pin from first fit, plan 3), but _XDATA_GROUP_'s, which says why below.
+# MEASURED the addresses: ?XD?USB_GLOBALS 0x118E (records 42 and 25 at 0x118E and 0x118F),
+# ?XD?HDMI_INPUT 0x2000 (record 146), spi_flash_read's frame 0x101D (13 of 13 operand pairs,
+# work/scratch/s3/s-layout xseg_B.tsv). READ s3/s-layout NOTES.md:162: 0x101D and 0x118E are
+# fixed in b31s, b30s and z6; 0x2000 in b31s and z6 only, b30s has no block there.
+# The deciding test of a pin: link its segment whole (the image's size, its names sorted as the
+# image) without the pin; a pin first fit reproduces is dropped. MEASURED the skeleton without
+# anchors (work/scratch/s11/b/link3na): USB_GLOBALS at 0x1008, the 693 byte HDMI_INPUT at
+# 0x1682, the frame at 0x1C97; the image's HDMI_INPUT is 2269 bytes.
+# Step 10 round 4 part L4 (work/scratch/s15/L4: seg.py the image's base per segment from the
+# place table's binds, sim.py the rule on the link's segments, 50 of 50 image bases):
+# ?XD?MAIN 0x1FC0: MEASURED the address (7 binds, work/link/b31s/00-place.tsv), MS2131's pin
+# (work/link/anchors.txt); GUESS vendor pin: first fit puts the 64 bytes at 0x1145 (MEASURED
+# work/scratch/s15/L4/link0).
+# ?XD?UVC_UAC_REQUESTS 0x1123: MEASURED record 22 at 0x1124; INFERRED something splits
+# 0x1026..0x118D: unsplit, first fit puts the overlay group or ?XD?RAM_1C82 (0x131, 0x11F
+# bytes) there and the image has them at 0x1B50 and 0x1C81; MS2131 pins a two byte segment at
+# 0x1123 too (hdmirx_reserved3, iec958_fs_code). GUESS that it is this segment and a pin.
+# _XDATA_GROUP_ 0x1B50: not a vendor pin. MEASURED 0x1B50 is its first referenced byte (usb_event's
+# frame); first fit puts it there once the segments above are right (sim.py), but
+# hdmi_tx_ddc.c's pblk is absolute at 0x1BE3 inside it, which LX51 places first: the pin lets
+# the group lie over it, as work/link/anchors.txt does for MS2131.
+# L15KEEP is tools/s8link's, not LX51's: MEASURED flash_erase_sector_checked's and
+# flash_erase_sector's frames lie inside the overlay group in the image (0x1B90, 0x1B95,
+# work/link/b31s/00-place.tsv) though main (mode_save, flash_erase_api) and the USB interrupt
+# (vendor_cmd_exec) both reach them: the vendor link left their L15 warnings standing.
+# Zero CODE, CONST, or DATA pins remain (only the 6 XDATA anchors below).
+# MEASURED: C51 V9.52.0.0 (C51_952.exe via C51VER(952)) emits ?CO?MAIN (Block A, C:0343..1399,
+# 4183 B = ?SC_0 + 20 code tables + _?ix1000/_?ix1001) natively in class CODE while keeping all
+# other 10 ?CO?* tables in class CONST (Keil C51 V9.55 Release_Notes.txt:637-664: C51 <= V9.54
+# emits class CODE for a module with both code arrays and string literals). LX51 V4.66.1.0
+# places ?CO?MAIN automatically at C:0343..1399 with 0 differing bytes across C:0343..2850.
+SEGMENTS(?XD?_SPI_FLASH_READ?SPI_MASTER(X:0x101D),?XD?USB_GLOBALS(X:0x118E),?XD?HDMI_INPUT(X:0x2000),?XD?MAIN(X:0x1FC0),?XD?UVC_UAC_REQUESTS(X:0x1123),_XDATA_GROUP_(X:0x1B50))
+L15KEEP(?PR?_FLASH_ERASE_SECTOR_CHECKED?SPI_NOR_FLASH,?PR?_FLASH_ERASE_SECTOR?SPI_NOR_FLASH)

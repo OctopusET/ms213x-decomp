@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+# Every register file entry must name a symbol the files that use it still define or call.
+#
+# A C51 REGFILE binds register usage to a FUNCTION NAME. Rename the function and the entry
+# silently stops applying: no warning, and C51 falls back to assuming the callee clobbers every
+# register. Rows can still match (the entry was not load bearing for them) while the module's
+# common block layout quietly changes: usb_device_ctrl.reg kept naming _EP_ADDR_INDEX after
+# round 103 renamed it, and the unit fit fell from 5 of 8 entries to 2 with every row still
+# matching. So this is checked, not assumed.
+#
+#   usage: c51regaudit [--target NAME]   list stale entries, exit 1 if any
+#          (the target's manifest and sources, work/scripts/target.py; default ms2131)
+import os, re, sys, collections
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'tools', 'lib'))
+import target
+TGT = target.get(sys.argv[sys.argv.index('--target') + 1] if '--target' in sys.argv else 'ms2131')
+SRC = TGT['src']
+
+man = [l.split('\t') for l in open(TGT['manifest']).read().splitlines()[1:] if l]
+users = collections.defaultdict(set)
+for r in man:
+    if r[4] != '-':
+        users[r[4]].add(r[2])
+
+
+def entries(path):
+    for n, ln in enumerate(open(path), 1):
+        s = ln.split(';')[0].strip()
+        if not s or s.startswith('#'):
+            continue
+        p = s.split()
+        if len(p) >= 2 and re.fullmatch(r'[0-9A-Fa-f]{4}|\$[0-9A-Fa-f]{8}', p[0]):
+            yield n, p[0], p[1]
+
+
+stale = []
+for reg, files in sorted(users.items()):
+    path = os.path.join(SRC, reg)
+    if not os.path.exists(path):
+        stale.append((reg, 0, '', 'register file missing', ''))
+        continue
+    # comments do not count: a header that mentions the old name kept usb_device_ctrl.reg's
+    # stale entry invisible
+    text = ''.join(re.sub(r'/\*.*?\*/', ' ', open(os.path.join(SRC, f)).read(), flags=re.S)
+                   for f in files if os.path.exists(os.path.join(SRC, f)))
+    idents = {m.lower() for m in re.findall(r'\b[A-Za-z_]\w*\b', text)}
+    for n, mask, sym in entries(path):
+        if sym.lstrip('_').lower() not in idents and sym.lower() not in idents:
+            stale.append((reg, n, mask, sym, ' '.join(sorted(files))))
+for s in stale:
+    print('%-32s :%-3d %s %-26s used by %s' % (s[0], s[1], s[2], s[3], s[4][:50]))
+sys.stderr.write('%d register files, %d stale entries\n' % (len(users), len(stale)))
+sys.exit(1 if stale else 0)

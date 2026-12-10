@@ -1,0 +1,271 @@
+# Symbolic names for the MS213x disassembler. space<TAB>kind<TAB>addr<TAB>name<TAB>evidence
+# space: sfr = 8 bit direct address, xdata = 16 bit MOV DPTR immediate, code = call target
+# Only names this project has established are listed. A wrong name in a listing is worse
+# than no name, so anything uncertain is left out.
+sfr	std	0x80	P0	MCS-51 standard
+sfr	std	0x81	SP	MCS-51 standard
+sfr	std	0x82	DPL	MCS-51 standard
+sfr	std	0x83	DPH	MCS-51 standard
+sfr	std	0x87	PCON	MCS-51 standard
+sfr	std	0x88	TCON	MCS-51 standard
+sfr	std	0x89	TMOD	MCS-51 standard
+sfr	std	0x8A	TL0	MCS-51 standard
+sfr	std	0x8B	TL1	MCS-51 standard
+sfr	std	0x8C	TH0	MCS-51 standard
+sfr	std	0x8D	TH1	MCS-51 standard
+sfr	std	0x90	P1	MCS-51 standard
+sfr	std	0x98	SCON	MCS-51 standard
+sfr	std	0x99	SBUF	MCS-51 standard
+sfr	std	0xA0	P2	MCS-51 standard
+sfr	std	0xA8	IE	MCS-51 standard
+sfr	std	0xB0	P3	MCS-51 standard
+sfr	std	0xB8	IP	MCS-51 standard
+sfr	std	0xD0	PSW	MCS-51 standard
+sfr	std	0xE0	ACC	MCS-51 standard
+sfr	std	0xF0	B	MCS-51 standard
+sfr	vendor	0xA1	P1_CFG	regmap.md 9: a per pin register of the P0/P1 port pair, set together with P1 direction bits (MS2131S common area 0x30AE); pull-up is the likely reading, not proven
+sfr	vendor	0xB1	P3_CFG	regmap.md 9 and note 93 2.1: a per pin register of the P2/P3 port pair, written together with the P3 direction (gpio_init.c 0xED76 bit 1, the MS91xx SPI pad undo bits 5:2); pull-up is the likely reading, not proven
+sfr	vendor	0xBC	T1_BC	00-CORRECTIONS "SFR 0xBC to 0xBE are timer 1"
+sfr	vendor	0xBD	T1_BD	same
+sfr	vendor	0xBE	T1_BE	same
+sfr	vendor	0xBF	T1_BF	codemap.md, timer 1 programmed through 0xBC-0xBF; a 32 bit reload, low byte in 0xBC (cpu_clock.c timer1_start)
+sfr	vendor	0xC7	SPIM_CFG	vendortool.md 4.2 and the MS91xx driver's flash bring-up write 0xD1 (note 93 2.1); lut_pad_spi_init.c ORs 0xD0 at init, spi_master.c clears bit 6 and ORs 0xD0 around every burst; what the bits do is not established
+sfr	vendor	0xC8	SPIM_CMD	note 93 2.1, SPI master command and status: bit 7 polled for done and acked by SETB, 0xC0 written after every word (spi_master.c); the MS91xx bring-up writes the same 0xC0
+sfr	vendor	0xC9	SPIM_DATA	note 93 2.1, SPI master data: MOV 0xC9,#0FFH then MOV R7,0xC9 at 0xEF38
+sfr	vendor	0xCA	SPIM_CTRL	note 93 2.1, SPI master mode bits 7:6, set for a burst and cleared after (spi_master.c); the MS91xx bring-up writes 0x00
+sfr	vendor	0xD1	REGA_D0	matched source sfr_reg_window.c, 32 bit register window A, data byte 0 of 0xD1..0xD4, little endian
+sfr	vendor	0xD2	REGA_D1	same, data byte 1
+sfr	vendor	0xD3	REGA_D2	same, data byte 2
+sfr	vendor	0xD4	REGA_D3	same, data byte 3
+sfr	vendor	0xD5	REGA_ADDR_L	same, window A address low byte
+sfr	vendor	0xD6	REGA_ADDR_H	same, window A address high byte
+sfr	vendor	0xD9	REGB_D0	matched source sfr_reg_window.c, 32 bit register window B, data byte 0 of 0xD9..0xDC, little endian, auto incrementing
+sfr	vendor	0xDA	REGB_D1	same, data byte 1
+sfr	vendor	0xDB	REGB_D2	same, data byte 2
+sfr	vendor	0xDC	REGB_D3	same, data byte 3
+sfr	vendor	0xDD	REGB_ADDR_L	same, window B address low byte
+sfr	vendor	0xDE	REGB_ADDR_H	same, window B address high byte; usb_setup_fetch.c reads the SETUP packet at 0xFB00
+sfr	vendor	0xFF	BANK	12-code-model.md, code bank register, four stubs at 0x0100
+xdata	timing	0xE09C	hdmi_ckm_result	SDK7200 REG_HDMI_CKM_RESULT; bit 17 stable, [15:0] count: TMDS clock = count * 24 MHz / 0xFFF as the SDK's ms7200drv_hdmi_rx_get_tmds_clk and 0xCE19 (2400/4095 in 10 kHz); / 4096 fits the 23 measured modes as well (PRIOR-ART 4.1)
+xdata	timing	0xE14C	md_ht1	SDK7200 REG_MD_HT1; [31:16] (0xE14E) h total, 2200 at 1080p (regmap-measured), what the SDK's _drv_mdt_get_htotal reads
+xdata	timing	0xE15C	md_vsc	SDK7200 REG_MD_VSC, v sync width in 24 MHz clocks: E15C / (E160 / vtotal) equals the v sync lines of 0xE192 on 23 modes (PRIOR-ART 4.1, 12.1)
+xdata	timing	0xE160	md_vtc	DWC HDMI RX DWC_MD_VTC, offset 0x160 (dwc-hdmirx khadas_hdmi_rx_reg.h: "vertical timing - frame duration", field VTOT_CLK; SDK7200 has only MDT_VTOT_CLK_ISTS); 24 bit LE at 24 MHz, fps = 24e6 / value
+xdata	timing	0xE170	md_vtl	SDK7200 REG_MD_VTL, v total lines, regmap-measured
+xdata	timing	0xE184	md_htiming1	SDK7200 REG_MD_HTIMING1, [15:0] h active, 1920 at 1080p30 (measured live); [31:16] (0xE186) h blank, 280 at 1080p30 (measured live)
+xdata	timing	0xE188	md_htiming2	SDK7200 REG_MD_HTIMING2, [15:0] h front porch, [31:16] (0xE18A) h sync (regmap-measured)
+xdata	timing	0xE18C	md_vtiming1	SDK7200 REG_MD_VTIMING1, [15:0] v active, 1080 at 1080p30 (measured live); [31:16] (0xE18E) v blank, 45 at 1080p30 (measured live)
+xdata	timing	0xE190	md_vtiming2	SDK7200 REG_MD_VTIMING2, [15:0] v front porch, [31:16] (0xE192) v sync (regmap-measured); 0x5C70 reads the v sync width as MD_VTIMING2 >> 16
+xdata	timing	0xE194	md_vtiming3	SDK7200 REG_MD_VTIMING3, [15:0] v back porch, regmap-measured
+xdata	phy	0xE2C0	snps_phyg3_ctrl	DWC HDMI RX DWC_SNPS_PHYG3_CTRL, offset 0x2C0 (references/vendor-src/dwc-hdmirx; the I2CM_PHYG3 port beside it is IREG_*); the firmware writes 0x52 before it reprograms the PHY and 0x50 after (clock_rate_apply, hdmi_rx_controller_pixel_clk_config, rx_phy_default); only bit 1 moves, what it does is unknown
+xdata	phy	0xE2E0	i2cm_phyg3_ss_cnts	DWC HDMI RX DWC_I2CM_PHYG3_SS_CNTS, offset 0x2E0 in both dwc-hdmirx headers, the I2CM_PHYG3 port's standard mode SCL counts; clock_rate_apply writes (clk MHz << 16) | 1.1 * clk MHz (00-BRINGUP 4.3), rk628 0x018C01D2, both a high count and a low count proportional to the reference clock
+xdata	sys	0xF01F	pin_mux	bit 4 is the SPI pin select, the MS2130/MS2131 difference
+xdata	sys	0xF007	capture_ctl	bits 1:0 set by hdmi_input.c when it releases the capture path, cleared when it parks it; bits 6:4 the pixel mux input_colour_format_apply (0x4288) writes 0, 0x20 or 0x70 (work/analysis/90); what each mux value selects is unknown
+xdata	sys	0xF062	edid_gate	bit 7 opens the DDC EDID RAM window at 0xF900
+xdata	stream	0xF070	frame_bytes	24 bit LE, frame size in bytes, live JPEG size in MJPEG
+xdata	stream	0xF120	iso_ctl	matched source usb_uvc_stream.c: uvc_stream_start writes 0x80 first, before the whole block
+xdata	stream	0xF124	iso_window	matched source, 16 bit LE at F124:F125, twice the transfer window in bytes
+xdata	stream	0xF126	iso_bytes	matched source, 16 bit LE at F126:F127, the transfer window in bytes
+xdata	stream	0xF128	iso_buf_addr	matched source, 16 bit LE at F128:F129, the endpoint record's buffer
+xdata	stream	0xF12A	iso_pkt_size16	matched source, (max_packet & 0x7FF) >> 4 on the high speed format 3 path
+xdata	stream	0xF12E	iso_packets	matched source, the packets per interval count when it exceeds 1
+xdata	scaler	0xF604	scaler_in_w	regmap-measured
+xdata	scaler	0xF606	out_width	regmap-measured
+xdata	scaler	0xF60C	scaler_in_h	regmap-measured
+xdata	scaler	0xF60E	out_height	regmap-measured
+xdata	scaler	0xF660	scale_win_w	16 bit LE F660:F661, the scaler window width: scaler_ratio_set (0xC1A3) writes the window that scaler_set_size (0xBEA4) writes to 0xF606, and HSCALE is min(0x1000, 4096 * it / the requested width) (11-register-map.md V.2 R1, 34 of 34 dumps)
+xdata	scaler	0xF662	scale_win_h	16 bit LE F662:F663, the scaler window height, written with 0xF660; the numerator of VSCALE as 0xF660 is of HSCALE (11-register-map.md V.2 R1)
+xdata	scaler	0xF6A2	out_htotal	read only mirror of 0xF622 otg_htotal; no write site in either non-S image, round 105
+xdata	scaler	0xF6A4	out_vtotal	read only mirror of 0xF624 otg_vtotal, round 105
+xdata	scaler	0xF6E9	video_mute	bit 0 written only by video_mute_set (0xF016): set with every audio_mute_set in hdmi_input.c and cleared with its audio_mute_clear, the av_muted pair; reads 1 without a signal and 0 locked (11-register-map.md W.3); what a muted capture shows is unmeasured
+xdata	picture	0xF6B0	sharpness	regmap-measured
+xdata	picture	0xF6BE	luma_proc	bits 0 and 4 cleared enables processing
+xdata	picture	0xF6BF	chroma_proc	same
+xdata	picture	0xF6C0	brightness	signed, confirmed as a UVC control
+xdata	picture	0xF6C1	contrast	confirmed as a UVC control
+xdata	picture	0xF6C2	saturation	confirmed as a UVC control
+xdata	picture	0xF6C3	hue	confirmed as a UVC control
+xdata	edid	0xF900	edid_ram	gated by 0xF062 bit 7, 512 bytes
+xdata	ddc	0xFD80	ddc_slave	measured 0x50 with a sink on the loop out
+xdata	ddc	0xFD88	ddc_seg_pointer	E-DDC segment pointer: ddc_read_seg writes 0x30, the segment pointer's address 0x60 in DDC_SLAVE's 7 bit form (VESA E-DDC); was ddc_segment
+xdata	id	0xFF00	chip_id	A7 or B7 non-S, C7 for S, then 13 0A
+code	helper	0x0006	regClearBits	00-CORRECTIONS, clr a; mov r3,a; ljmp regModify
+code	helper	0xCB62	write32	00-CORRECTIONS A1
+code	helper	0xDBB4	read32	00-CORRECTIONS A1
+code	helper	0xE4B0	regModify	addr in R6:R7, mask in R5, value in R3
+code	helper	0xE896	regModifyBool	tests R3, then sets or clears
+code	helper	0xF0B4	regSetBits	value equals mask
+code	entry	0x53A3	main	at51 libfind, and 00-BRINGUP reached it independently
+code	entry	0xA7B6	reset_entry	reset vector target
+code	entry	0xA7FD	C_START	at51 libfind, the INIT.A51 table interpreter
+xdata	clock	0xD140	fracpll_ctl	round 105, bits 7:4 VCO band (1 up to 1.48 GHz, 2 above), bits 2:0 a three bit enable, 0 = on, driven with F00E.0 and D141.1
+xdata	clock	0xD145	fracpll_postdiv_sel	round 105, fout = VCO / 2^(D145+1), index 0..7 into code 0xF616; not a counter, 16 of 16 dumps agree
+xdata	clock	0xD148	fracpll_nint	round 105, integer part of VCO/2400, 2400 being 24 MHz in the block unit of 10 kHz
+xdata	clock	0xD149	fracpll_frac	round 105, 20 bit LE at D149:D14B, ((vco % 2400) << 20) / 2400
+xdata	clock	0xD156	fracpll_status	[2:0] read only (11-register-map.md W.3); pixclk_wait_ready (0xE012) polls it for 7 after pixel_pll_program (0x7626) programs 0xD140-0xD14B, so it reads as the generator's ready bits; what each bit reports is unknown
+xdata	hdcp	0xE0CC	hdcp_bksv1	SDK7200 REG_HDCP_BKSV1, REG_HDCP_BKSV0 at +4; round 105, HDCP 1.x KSV window, 8 bytes, the 5 KSV bytes at +0 and +4..+7
+xdata	hdcp	0xE0D8	hdcp_key1	SDK7200 REG_HDCP_KEY1, REG_HDCP_KEY0 at +4; round 105, HDCP 1.x device private key write port, 7 significant bytes per write
+xdata	timing	0xE168	md_val	SDK7200 REG_MD_VAL, [15:0] v active lines, as the SDK's _drv_mdt_get_vactive reads it; the same value as 0xE18C (11-register-map.md, measured)
+xdata	timing	0xE19C	md_htiming2_ll	SDK7200 REG_MD_HTIMING2_LL; round 105, input h front porch, low half of a 32 bit word whose high half 0xE19E is h sync; equals 0xE188 on 23 of 23 modes
+xdata	ireg	0xE2C8	ireg_index	round 105, index of the indirect register port; the only constant indices are the PHY register numbers 0x03 0x08 0x0D 0x31 0x51 0x71 0x72
+xdata	ireg	0xE2D0	ireg_rdata	round 105, read data of the port, read only when 0xEFE0[30:28] == 1
+xdata	phy	0xE2E4	phy_mode	round 105, low nibble is the running PHY mode index, computed and branched on
+xdata	audio	0xE390	pdec_acr_cts	SDK7200 REG_PDEC_ACR_CTS; round 105, 20 bit CTS latched from the HDMI Audio Clock Regeneration packet; N is at 0xE394
+xdata	sys	0xF024	src_detect	round 105, bit 0 reads 1 while an HDMI source is cabled to the RX port, independent of lock; never written
+xdata	sys	0xF028	slot_hold	round 105, MS2130/MS2131 only, per slot mask sel 0->0x04 1->0x01 2->0x02 8->0x10, held set while the slot is down
+xdata	sys	0xF051	timer0_en	work/analysis/16-firmware-plan.md 4.3 (PROVEN): timer 0 is this block, not TH0/TL0; written 0 to stop, 1 to run
+xdata	sys	0xF052	timer0_reload	work/analysis/16-firmware-plan.md 4.3 (PROVEN): 16 bit LE reload at F052:F053
+xdata	sys	0xF054	timer0_pend_clr	work/analysis/16-firmware-plan.md 4.3 (PROVEN): written 0 to clear the pending tick; timer0_isr does it last
+xdata	sys	0xF055	int1_pend_clr	work/analysis/16-firmware-plan.md 4.4 and codemap.md: written 0 first thing in the INT1 ISR (0xB823), the acknowledge, as timer0_isr writes 0xF054
+xdata	timing	0xF032	in_hsync	round 105, 16 bit LE F032:F033, input h sync width in pixels from 0xE19E, doubled on the 4:2:0 path
+xdata	timing	0xF034	in_hwin_end	round 105, 16 bit LE F034:F035, h_start + h_active of the staged input timing, exclusive
+xdata	timing	0xF036	in_hwin_start	round 105, 16 bit LE F036:F037, input h active start = h sync + h back porch
+xdata	timing	0xF030	in_format_a	name from 11-register-map.md; input_colour_format_apply (0x4288) writes [5,1,0]: bit 0 on the 2160 line or 4:2:0 path, bit 1 for YCbCr 4:2:2 and bit 5 for 4:2:0 on it (work/analysis/90); in_format_enable (0xEABF) sets bit 4
+xdata	timing	0xF031	in_win_ctrl	bit 7 set by 0x4288 after it writes IN_HSYNC, IN_HWIN_END and IN_HWIN_START, cleared when it leaves them for a standard 4K line; in_format_enable (0xEABF) sets bit 0
+xdata	timing	0xF038	in_colour_ctrl	the capture input format (work/analysis/90): 0x4288 writes bit 1 = colour space not RGB, bit 5 set on the path that doubles a 1920 pixel 2160 line
+xdata	timing	0xF039	in_format_b	name from 11-register-map.md; 0x4288 writes 0xA4 | code, code [1:0] below 2160 lines 0 RGB, 1 4:4:4, 2 4:2:2, 3 any other (the MS7210 SDK ms7210drv_csc_config_output code) and 1 for any YCbCr on the 2160 line path (work/analysis/90); bits 7, 5 and 2 unknown
+xdata	timing	0xF03A	in_pixel_rep	[7:4] the pixel repetition, AVI PR (CTA-861), written by 0x4288 (work/analysis/90); in_format_enable (0xEABF) sets bits 3 and 1, unknown
+xdata	timing	0xF03C	csc_ctrl	only writer csc_config (0xCD82): [1:0] and [3:2] two colour spaces in the code and layout of the MS7210 SDK REG_CSC_CTRL1 (ms7210drv_csc_config_input bits 1:0, _output bits 3:2: 0 RGB, 1 YCbCr 4:4:4, 2 YCbCr 4:2:2), the second the one cut back to what the sink EDID takes
+xdata	timing	0xF03D	pixel_rep_ctrl	only writer csc_config (0xCD82): [7:4] the pixel repetition (HDMI_CONFIG_T clk_rpt), bit 3 set; how it differs from 0xF03A[7:4], which takes the same value, is unknown
+xdata	usb	0xF106	ep5_xfer_size	round 105, 16 bit LE F106:F107, endpoint slot 5 transfer size
+xdata	otg	0xF621	otg_ctrl	round 105, control byte of the output timing generator; only writer 0x450F out_timing_apply
+xdata	otg	0xF622	otg_htotal	round 105, 16 bit LE, programmed output h total; 0xF6A2 OUT_HTOTAL is its read only mirror, no write site in either non-S image
+xdata	otg	0xF624	otg_vtotal	round 105, 16 bit LE, programmed output v total from record field +0x03; 0xF6A4 is its mirror
+xdata	otg	0xF626	otg_hsync	round 105, 16 bit LE, output h sync width in pixels from record field +0x11
+xdata	otg	0xF628	otg_vsync	round 105, 16 bit LE, output v sync width in lines from record field +0x13; 11 of 11 readbacks match the mode table
+xdata	otg	0xF62E	otg_win1	round 105, 12 bytes, six LE16 edges: hstart, hend, vstart, vend, v2start, v2end; ends exclusive, field 2 edges 0 when progressive
+xdata	otg	0xF63A	otg_win2	round 105, second of three identical copies of the 0xF62E window block
+xdata	otg	0xF646	otg_win3	round 105, third of three identical copies of the 0xF62E window block
+xdata	scaler	0xF65B	hscale	round 105, 16 bit LE Q12 at F65B:F65C, min(0x1000, 4096 * window width / output active width); 0x1000 = 1:1
+xdata	scaler	0xF65D	vscale	round 105, 16 bit LE Q12 at F65D:F65E, the same for height
+xdata	mjpeg	0xF800	mjpeg_head	mjpeg_encoder.c: 4 bytes, written 00 00 00 00 by mjpeg_head_clear before the geometry and 00 00 00 01 by mjpeg_head_set after it; same pair at 0xF500 in the MS2109 ROM (work/scratch/mjpeg/REPORT.md). Meaning unknown; regbank_base.c also starts its TRB pool at 0xF800
+xdata	mjpeg	0xF806	mjpeg_cfg_a	mjpeg_encoder.c: 4 bytes, mjpeg_encoder_setup writes 01 E2 00 00 at every resolution. Meaning unknown
+xdata	mjpeg	0xF804	mjpeg_frame_height	round 105, 16 bit BE F804:F805, frame height in pixels, MJPEG only, from the UVC frame table
+xdata	mjpeg	0xF80A	mjpeg_frame_128px_last	round 105, 16 bit BE F80A:F80B, W*H/128 - 1
+xdata	mjpeg	0xF80C	mjpeg_frame_width	round 105, 16 bit BE F80C:F80D, frame width in pixels, MJPEG only
+xdata	mjpeg	0xF80E	mjpeg_cfg_b	mjpeg_encoder.c: 4 bytes, fixed 00 01 00 00. Meaning unknown
+xdata	mjpeg	0xF812	mjpeg_blk0	mjpeg_encoder.c: 4 bytes, fixed 21 10 00 00. The first of three such blocks; 0x21 reads as the T.81 Hi<<4|Vi pair H=2 V=1, luma of 4:2:2, from the constant only, and 21 10 / 11 07 / 11 07 do not parse as SOF triples; other bytes unknown (work/scratch/mjpeg/REPORT.md)
+xdata	mjpeg	0xF816	mjpeg_blk1	mjpeg_encoder.c: 4 bytes, fixed 11 07 00 00. 0x11 reads as H=1 V=1, chroma of 4:2:2, from the constant only; other bytes unknown
+xdata	mjpeg	0xF81A	mjpeg_blk2	mjpeg_encoder.c: 4 bytes, fixed 11 07 00 00, as 0xF816
+xdata	mjpeg	0xF81E	mjpeg_cfg_c	mjpeg_encoder.c: 2 bytes, fixed 00 01. Meaning unknown
+xdata	mjpeg	0xF820	mjpeg_ctrl	mjpeg_encoder.c: the first encoder write, 02, eight NOPs, 00, then 01; MS2109 writes 02 00 at 0xF520 (work/scratch/mjpeg/REPORT.md). Read as reset asserted, released, then enabled from the order alone
+xdata	mjpeg	0xF821	enc_width	round 105, 16 bit LE F821:F822, the same width as 0xF80C, little endian
+xdata	mjpeg	0xF823	enc_height	round 105, 16 bit LE F823:F824, the same height as 0xF804, little endian
+xdata	mjpeg	0xF826	mjpeg_qtab_index	work/scratch/mjpeg/REPORT.md: written 0 by lut128_load (0xE0C0) before the 128 byte quantisation table row it sends to 0xF827; the MS2109 loader does the same at F526
+xdata	mjpeg	0xF827	mjpeg_qtab_data	work/scratch/mjpeg/REPORT.md: lut128_load writes the 128 bytes of one lut128 row (luma, table id 1, chroma) here back to back, so the index auto increments
+xdata	audio	0xF841	aud_rate_sts	note 86; only writer audio_rate_publish (0xAFF5): bit 3 set when AUD_RATE_HZ equals AUD_RATE2_HZ, else bit 0 set and bit 3 cleared; no other source line names 0xF841, so bit 0 is never cleared; what reads either bit is unknown
+xdata	audio	0xF842	aud_rate_hz	round 105, 24 bit LE F842:F844, current audio sample rate in Hz, UAC tSamFreq encoding; only writer 0xAFF5
+xdata	audio	0xF845	aud_rate2_hz	24 bit LE F845:F847, a second rate in AUD_RATE_HZ's encoding; only writer 0xAFF5, every caller passes 192000; what it means is unknown
+xdata	serm	0xFD1C	serm_status	round 105, bits 1:0, polled until non zero, 2 means the result is valid; cleared by writing 3 to 0xFD20
+xdata	serm	0xFD20	serial_status_ack	round 105, write only, shared by both engines: 0x03 acks 0xFD1C, 0x0C acks 0xFD17
+xdata	serm	0xFDE1	serm_reg	round 105, register number inside the device, written first in every transaction
+xdata	serm	0xFDE2	serm_arg	round 105, 16 bit BE FDE2:FDE3, the argument of a write
+xdata	serm	0xFDE6	serm_go	round 105, 0x01 starts a read (result at 0xFDE4:0xFDE5, high byte first), 0x10 a write
+xdata	serm	0xFDEB	serm_timing_a	round 105, 16 bit BE, clock cycles in 4.0 us, the I2C standard mode tHIGH minimum
+xdata	serm	0xFDED	serm_timing_b	round 105, 16 bit BE, clock cycles in 4.7 us, the I2C standard mode tLOW minimum
+xdata	serm	0xFD04	serm_mode	00-CORRECTIONS.md: [1:0] the serial master mode field: 1 before the PHY writes of hdmi_mode_apply, 0 then 2 after them (serial_master_mode_apply, serm_mode_select); what each value selects is unknown. Bit 3 cleared by hd_tx_phy_init, bit 2 set by 0xEEE5, unknown
+xdata	serm	0xFDE4	serm_result	round 105, 16 bit BE FDE4:FDE5, the result of a read (SERM_GO 0x01)
+xdata	serm	0xFDE9	serm_ctrl	hdmi_tx_ddc.c: bit 3 cleared by serial_master_timing_apply before the timing words; meaning unknown
+xdata	clock	0xD147	fracpll_frac_en	round 105 rejudge, bit 0 set when the 20 bit fraction in D149:D14B is nonzero; only writer 0x7626; 12 of 12 dumps agree
+xdata	timing	0xE198	md_htiming1_ll	SDK7200 REG_MD_HTIMING1_LL; round 105 rejudge, 16 bit LE E198:E199, input h active width read by hdmi_rx_get_input_timing; the high half E19A:E19B is h blank
+xdata	ireg	0xE2CC	ireg_wdata	round 105 rejudge, write data of the port, a 16 bit value zero extended to 32
+xdata	ireg	0xE2D4	ireg_cmd	round 105 rejudge, command, 1 write 2 read, written last; reads back 0
+xdata	evt	0xEFE0	hdmi_ists	SDK7200 REG_HDMI_ISTS; round 105 rejudge, word 2 of the event file 0xEF80 0xEFC8 0xEFE0 0xEFB0; read only, a bit is acked by writing it to 0xEFE8; bits 30:28 are the port completion code
+xdata	ddc	0xFD17	ddc_status	round 105 rejudge, bits 1:0, status of the DDC master, read only at 0x3BFA; cleared by writing 0x0C to 0xFD20
+xdata	ddc	0xFD81	ddc_offset	round 105 rejudge, byte offset inside the slave where the next transfer starts, written before each command to 0xFD84
+xdata	ddc	0xFD83	ddc_data	hdmi_tx_ddc.c: the byte a single byte command (1, 2) returns once DDC_STATUS reads 2
+xdata	ddc	0xFD84	ddc_cmd	hdmi_tx_ddc.c: written last, starts a transfer: 4 reads 8 bytes into DDC_FIFO, 1 one byte into DDC_DATA (ddc_read); 8 and 2 the same behind the E-DDC segment pointer (ddc_read_seg). 3 only in a removed stand-in, chosen
+xdata	ddc	0xFD87	ddc_ctrl	hdmi_tx_ddc.c: bit 3 cleared by serial_master_timing_apply before the DDC timing words, as SERM_CTRL bit 3 before the serial master's; meaning unknown
+xdata	ddc	0xFD8A	ddc_seg_index	hdmi_tx_ddc.c: written 1 right after DDC_SEG_POINTER before every E-DDC burst (ddc_read_seg), whose callers read EDID blocks 2 and 3 at offsets 0 and 0x80, which E-DDC puts in segment 1; read as the segment number, not shown by a second value
+xdata	ddc	0xFD8B	ddc_timing_a	hdmi_tx_ddc.c: 16 bit BE, clock cycles in 20.0 us, five times SERM_TIMING_A
+xdata	ddc	0xFD8D	ddc_timing_b	hdmi_tx_ddc.c: 16 bit BE, clock cycles in 23.5 us, five times SERM_TIMING_B
+xdata	ddc	0xFDA0	ddc_fifo	hdmi_tx_ddc.c: 8 bytes, 0xFDA0-0xFDA7, the result of an 8 byte burst (commands 4 and 8)
+xdata	receiver	0xE080	hdmi_mode_recover	SDK7200 REG_HDMI_MODE_RECOVER; hdmi_rx_config writes 0x30150020, the SDK 0x30110000 (PRIOR-ART 4.1)
+xdata	receiver	0xE084	hdmi_error_protect	DWC HDMI RX DWC_HDMI_ERROR_PROTECT, offset 0x084 (references/vendor-src/dwc-hdmirx, PRIOR-ART 4.1); not in SDK7200; hdmi_rx_config writes 0x3F18, fields unknown
+xdata	timing	0xE094	hdmi_ckm_evltm	SDK7200 REG_HDMI_CKM_EVLTM, clock measure evaluation time; hdmi_rx_config writes the SDK value 0x0112FFF0 (PRIOR-ART 4.1)
+xdata	timing	0xE098	hdmi_ckm_f	SDK7200 REG_HDMI_CKM_F, clock measure range; hdmi_rx_config writes the SDK value 0xFFFF0800 (PRIOR-ART 4.1)
+xdata	receiver	0xE0B0	hdmi_vm_cfg_ch_0_1	SDK7200 REG_HDMI_VM_CFG_CH_0_1, the video mute fill colour of channels 0 and 1, written only by the SDK's ms7200drv_hdmi_rx_controller_set_avmute_black_color (0xBF06); bit 15 (0xE0B1 bit 7) set for Y 2 or 3, 4:4:4 as well as 4:2:0 (PRIOR-ART 4.1, note 90)
+xdata	receiver	0xE0B4	hdmi_vm_cfg_ch_2	SDK7200 REG_HDMI_VM_CFG_CH_2, [15:0] the video mute fill colour of channel 2 (0xBF06); bit 15 set for Y 1 or 2 (PRIOR-ART 4.1, note 90)
+xdata	timing	0xE144	md_hctrl2	SDK7200 REG_MD_HCTRL2; hdmi_rx_config writes the SDK value 0x223A (PRIOR-ART 4.1)
+xdata	timing	0xE148	md_ht0	SDK7200 REG_MD_HT0; [31:16] at 0xE14A is the line period in 384 MHz ticks, equal to 384e6 * u24(0xE160) / 24e6 / vtotal on 23 modes (PRIOR-ART 4.1); mdt_get_hfreq (0xE40C) divides 384000000 by it, as the SDK's _drv_mdt_get_hfreq
+xdata	timing	0xE16C	md_vth	SDK7200 REG_MD_VTH; hdmi_rx_config writes the SDK value 0x0A92 (PRIOR-ART 4.1)
+xdata	receiver	0xE360	pdec_sts	SDK7200 REG_PDEC_STS; bit 28 DVI detected, the firmware HDMI flag is its inverse (PRIOR-ART 4.1, note 90); byte 2 (0xE362) reads 0x24 with no audio and 0x00 while audio flows (regmap-measured), which of bits 18 and 21 is UNVERIFIED
+xdata	audio	0xE394	pdec_acr_n	SDK7200 REG_PDEC_ACR_N, 20 bit N of the Audio Clock Regeneration packet (PRIOR-ART 4.1)
+xdata	receiver	0xE3A0	pdec_avi_hb	SDK7200 REG_PDEC_AVI_HB, received AVI InfoFrame header word, PR in [27:24] (PRIOR-ART 4.1, note 90)
+xdata	receiver	0xE3A4	pdec_avi_pb	SDK7200 REG_PDEC_AVI_PB, received AVI InfoFrame PB1..PB4, VIC in [30:24] (PRIOR-ART 4.1, note 90)
+xdata	evt	0xEF80	pdec_ists	SDK7200 REG_PDEC_ISTS, word 0 of the event file, acked through 0xEF88 (PRIOR-ART 4.1)
+xdata	evt	0xEF88	pdec_iclr	SDK7200 REG_PDEC_ICLR, write one to clear 0xEF80
+xdata	evt	0xEFB0	afifo_ists	SDK7200 REG_AFIFO_ISTS, audio FIFO word of the event file, acked through 0xEFB8 (PRIOR-ART 4.1)
+xdata	evt	0xEFB8	afifo_iclr	SDK7200 REG_AFIFO_ICLR, write one to clear 0xEFB0; hdmi_rx_phy.c acks it as the other three pairs
+xdata	evt	0xEFC8	md_ists	SDK7200 REG_MD_ISTS, mode detection word of the event file, acked through 0xEFD0 (PRIOR-ART 4.1)
+xdata	evt	0xEFD0	md_iclr	SDK7200 REG_MD_ICLR, write one to clear 0xEFC8
+xdata	evt	0xEFE8	hdmi_iclr	SDK7200 REG_HDMI_ICLR, write one to clear 0xEFE0
+xdata	evt	0xEFF0	sw_rst	SDK7200 REG_SW_RST, the controller soft reset word (PRIOR-ART 4.1)
+xdata	transmitter	0xFB02	hd_tx_shell_status	SDK7210 MS7210_HD_TX_SHELL_STATUS_REG; bit 0 the sink's hot plug, read by 0xEE9C, the SDK's ms7210drv_hd_tx_shell_hpd bit for bit
+xdata	transmitter	0xFB03	hd_tx_shell_dvi	SDK7210 MS7210_HD_TX_SHELL_DVI_REG, shell base 0x0500 = 0xFB00, bank n at + 0x100 * n (hdmi_bank, never written, note 93 2.3); bit 0 set = DVI out (PRIOR-ART 4.2)
+xdata	transmitter	0xFB05	hd_tx_shell_dc_dbg	SDK7210 MS7210_HD_TX_SHELL_DC_DBG; bit 0 set by hd_tx_shell_init, the SDK shell init in order (PRIOR-ART 4.2)
+xdata	transmitter	0xFB06	hd_tx_shell_swrst	SDK7210 MS7210_HD_TX_SHELL_SWRST_REG; bits 2:1 audio reset (PRIOR-ART 4.2)
+xdata	transmitter	0xFB07	hd_tx_shell_avmute	SDK7210 MS7210_HD_TX_SHELL_AVMUTE_REG; bit 1 video mute, set = muted, the MS91xx MS9132_XDATA_HDMITX_MUTE bit 1: 0x06 with the bank at reset, 0x00 once locked (note 93 2.3); bit 2 audio mute per the SDK, UNVERIFIED
+xdata	transmitter	0xFB08	hd_tx_shell_mode	SDK7210 MS7210_HD_TX_SHELL_MODE_REG; [7:6] colour space, [2] and [1:0] colour depth (PRIOR-ART 4.2)
+xdata	transmitter	0xFB09	hd_tx_shell_info_ver	SDK7210 MS7210_HD_TX_SHELL_INFO_VER_REG, InfoFrame version (PRIOR-ART 4.2)
+xdata	transmitter	0xFB0A	hd_tx_shell_info_type	SDK7210 MS7210_HD_TX_SHELL_INFO_TYPE_REG, InfoFrame type (PRIOR-ART 4.2)
+xdata	transmitter	0xFB0B	hd_tx_shell_info_len	SDK7210 MS7210_HD_TX_SHELL_INFO_LEN_REG, InfoFrame length (PRIOR-ART 4.2)
+xdata	transmitter	0xFB0D	hd_tx_shell_info_pack	SDK7210 MS7210_HD_TX_SHELL_INFO_PACK_REG, InfoFrame byte port, checksum and payload written in order (PRIOR-ART 4.2)
+xdata	transmitter	0xFB0E	hd_tx_shell_ctrl	SDK7210 MS7210_HD_TX_SHELL_CTRL_REG; bit 6 AVI and bit 5 audio InfoFrame enable (PRIOR-ART 4.2)
+xdata	transmitter	0xFB0F	hd_tx_shell_cfg	SDK7210 MS7210_HD_TX_SHELL_CFG_REG; bit 0 vendor InfoFrame enable (PRIOR-ART 4.2)
+xdata	transmitter	0xFB30	hd_tx_audio_cfg	SDK7210 MS7210_HD_TX_AUDIO_CFG_REG, audio base 0x0530; bit 0 set = S/PDIF, clear = I2S (PRIOR-ART 4.2)
+xdata	transmitter	0xFB31	hd_tx_audio_rate	SDK7210 MS7210_HD_TX_AUDIO_RATE_REG; one hot rate in [6:0], bit 7 enable (PRIOR-ART 4.2)
+xdata	transmitter	0xFB32	hd_tx_audio_ch_en	SDK7210 MS7210_HD_TX_AUDIO_CH_EN_REG; channel mask 1, 3, 7 or 15 in [3:0] (PRIOR-ART 4.2)
+xdata	transmitter	0xFB35	hd_tx_audio_cfg_i2s	SDK7210 MS7210_HD_TX_AUDIO_CFG_I2S_REG; [5:4] sample length (PRIOR-ART 4.2)
+xdata	transmitter	0xFB70	hd_tx_shell_volume_cfg0	SDK7210 MS7210_HD_TX_SHELL_VOLUME_CFG0_REG; bit 0 set by hd_tx_shell_init (PRIOR-ART 4.2)
+xdata	transmitter	0xFD00	hd_tx_misc_clk	SDK7210 MS7210_HD_TX_MISC_HD_CLK_REG by position: hd_tx_shell_init sets bits 0 and 2 where the SDK's shell init sets the video and audio clock enables (0x01 and 0x10 << channel); hd_tx_stop (0xEBB7) clears both. Which bit is which is unknown
+xdata	transmitter	0xFD01	hd_tx_misc_rst	SDK7210 MS7210_HD_TX_MISC_HD_RST_REG: [1:0] toggled by 0xEE5F with !enable where ms7210drv_hd_tx_shell_reset_enable toggles the video and audio reset (the SDK's bits 0 and 4, << channel), at the same two places in hdmi_mode_apply; set = released. Bit 2 set by audio mode 1, unknown: the SDK sets bit 1 of another register, MISC_RST_CTRL1, there
+xdata	transmitter	0xFD02	hd_tx_misc_aclk	SDK7210 MS7210_HD_TX_MISC_ACLK_SEL_REG: [1:0] = 0, 3, 1, 1 for audio modes 0 to 3, the SDK's commented out ACLK_SEL values for I2S, HBR, DSD, DST. Bits 4 and 2 set at boot by 0xDF5A, unknown
+xdata	receiver	0xE000	hdmi_setup_ctrl	SDK7200 REG_HDMI_SETUP_CTRL; bit 0 is the SDK's hot plug (controller_hpd_set and _get); hdmi_rx_controller_hpd_set (0xE6BE) drives it
+xdata	receiver	0xE090	hdmi_sync_ctrl	SDK7200 REG_HDMI_SYNC_CTRL; [29:28] 1 or 2, 0xE3E3 is the SDK's ms7200drv_hdmi_rx_controller_hdcp_data_enable bit for bit
+xdata	receiver	0xE0A8	hdmi_dcm_ctrl	SDK7200 REG_HDMI_DCM_CTRL; hdmi_rx_config sets [5:2] to 2, the SDK init's deep colour status clear after two frames
+xdata	receiver	0xE0BC	hdmi_sts	SDK7200 REG_HDMI_STS; [31:28] colour depth (0xEA38, the SDK's _drv_hdmi_status_get_color_depth), [9:8] sync polarity (0xDE6F, _drv_mdt_get_sync_polarity)
+xdata	hdcp	0xE0C0	hdcp_ctrl	SDK7200 REG_HDCP_CTRL; bit 0 encryption enable, 0xECAA is the SDK's ms7200drv_hdmi_rx_controller_hdcp_encryption_enable
+xdata	hdcp	0xE0FC	hdcp_sts	SDK7200 REG_HDCP_STS; bit 9 read by 0xEED7, the SDK's ms7200drv_hdmi_rx_controller_hdcp_get_status
+xdata	timing	0xE174	md_il_ctrl	SDK7200 REG_MD_IL_CTRL; hdmi_rx_config sets [31:24] to 0x11, as the SDK init
+xdata	timing	0xE180	md_sts	SDK7200 REG_MD_STS; & 0x1107 == 0x1107 is the SDK's ms7200drv_hdmi_rx_controller_mdt_syncvalid (0xE9AB); bit 3 ILACE (DWC MD_STS in both dwc-hdmirx headers); its inverse is bit 0 of the SDK's e_RxMdtPol, 1 = MDT_Progr (0xDE6F)
+xdata	audio	0xE240	aud_fifo_ctrl	SDK7200 REG_AUD_FIFO_CTRL; bit 0 the audio FIFO reset of the SDK's ms7200drv_hdmi_rx_audio_fifo_reset, set and cleared by 0xE59C
+xdata	audio	0xE258	aud_mute_ctrl	SDK7200 REG_AUD_MUTE_CTRL; bits 6:5 the automatic mute select, cleared by hdmi_rx_config as the SDK's audio_mute_ctrl(0)
+xdata	audio	0xE260	aud_sao_ctrl	SDK7200 REG_AUD_SAO_CTRL; bits 10:1 the I2S and S/PDIF output disables, 0xEC28 is the SDK's ms7200drv_hdmi_rx_audio_output_enable
+xdata	audio	0xE27C	aud_fifo_sts	SDK7200 REG_AUD_FIFO_STS; [4:0] read by 0xEFB8, the SDK's ms7200drv_hdmi_rx_get_audio_fifo_status
+xdata	audio	0xE330	pdec_acrm_ctrl	SDK7200 REG_PDEC_ACRM_CTRL; hdmi_rx_config sets [4:2] to 5, the SDK init's CTS change interrupt threshold
+xdata	receiver	0xE33C	pdec_err_filter	SDK7200 REG_PDEC_ERR_FILTER; hdmi_rx_config sets bits 11:0, as the SDK init
+xdata	receiver	0xE344	pdec_asp_err	DWC HDMI RX DWC_PDEC_ASP_ERR, audio sub packet errors, offset 0x344 (references/vendor-src/dwc-hdmirx/khadas_hdmi_rx_reg.h); not in SDK7200; read only by 0xF095, which input_state_task compares against 0x80
+xdata	receiver	0xE368	pdec_vsi_payload0	SDK7200 REG_PDEC_VSI_PAYLOAD0, the received HDMI vendor specific InfoFrame; the SDK reads [7:5] as HDMI_Video_Format, [15:8] as HDMI_VIC and [23:20] as 3D_Structure in _drv_pdec_get_video_format, _get_4Kx2K_vic and _get_3D_structure (0xE8D4, 0xE500, 0xC92F)
+xdata	receiver	0xE380	pdec_gcp_avmute	SDK7200 REG_PDEC_GCP_AVMUTE, the received General Control Packet: bit 1 AV mute (0xEE8D, the SDK's controller_get_gcp_avmute), [7:4] colour depth (the SDK's _drv_pdec_get_color_depth)
+xdata	audio	0xE3C8	pdec_aif_pb0	SDK7200 REG_PDEC_AIF_PB0, the received audio InfoFrame: [2:0] CC, [9:8] SS, [12:10] SF, [31:24] CA, read by the SDK's _drv_pdec_get_audio_channels, _bits and _speaker_locations (0xEFD0, 0xE7F3, 0xEF6C)
+xdata	receiver	0xE400	ceavid_config	SDK7200 MS7200_HDMI_RX_CEAVID_CONFIG; bit 31 the video FIFO reset, 0xEDE5 is the SDK's ms7200drv_hdmi_rx_video_fifo_reset
+xdata	receiver	0xE408	ceavid_hconfig_lo	SDK7200 MS7200_HDMI_RX_CEAVID_HCOMFIG_LO (sic); input_timing_program (MS2130 builds) writes h blank << 16 | h active
+xdata	receiver	0xE40C	ceavid_hconfig_hi	SDK7200 MS7200_HDMI_RX_CEAVID_HCONFIG_HI; input_timing_program writes h front << 16 | h sync
+xdata	receiver	0xE410	ceavid_vconfig_lo	SDK7200 MS7200_HDMI_RX_CEAVID_VCONFIG_LO; input_timing_program writes v blank << 16 | v active
+xdata	receiver	0xE414	ceavid_vconfig_hi	SDK7200 MS7200_HDMI_RX_CEAVID_VCONFIG_HI; input_timing_program writes v front << 16 | v sync
+xdata	receiver	0xE800	hdmi20_control	SDK7200 REG_HDMI20_CONTROL; the character error detection: [12:8] read enable (0xD9CA), bit 14 clear select (0xEDD3), bit 15 clear (0xE0EB), the SDK's _drv_errdet_* functions
+xdata	receiver	0xE808	scdc_config	SDK7200 REG_SCDC_CONFIG; bit 0 set with the error detection read enable (0xD9CA, the SDK's _drv_errdet_read_enable)
+xdata	receiver	0xE824	scdc_regs1	SDK7200 REG_SCDC_REGS1; [31:16] channel 0 character error count, valid when bit 31, the count's bit 15, is set (0x9C97, the SDK's _drv_errdet_counter)
+xdata	receiver	0xE828	scdc_regs2	SDK7200 REG_SCDC_REGS2; [15:0] channel 1 and [31:16] channel 2 character error counts (0x9C97)
+xdata	audio	0xF0B0	aud_ctrl	first register of the 0xF0B0-0xF0B8 block audio_clk_block_init (0xCBB0, called from audio_init) programs, ann_boot.md 6.6; bit 2 the mute UAC FU_MUTE SET_CUR drives (0xDDAF) and GET_CUR reads back (0xEFE8); bit 0 set at init; the other bits unknown
+xdata	audio	0xD091	asp_mclk_by_800	16 bit LE D091:D092 of the audio serial port 0xD090-0xD0AC (note 28 1.4): audio_serial_port_apply (0x7863) writes the rate record's MCLK / 800, doubled in the three 8.192 MHz records; reads 0x3C00, 12.288 MHz / 800, live; what the port does with it is unknown
+xdata	audio	0xD093	asp_mclk_ratio	audio serial port (note 28 1.4): audio_serial_port_apply (0x7863) writes the rate record's shift, set only in the 8.192 MHz records, to [1:0] and log2(MCLK / 64 fs) to [6:4]
+xdata	audio	0xD096	asp_format	audio serial port stream format (note 96): [2:0] channel code, 1/2/6/8 ch -> 0/1/2/3; [6:4] sample width code, 8/16/24/32 bit -> 0/1/2/3. The MS2131S builds (ZNXC006 b1:0xD79E, b1:0xD7D9) set it from the USB playback stream's channels and bits on SET_INTERFACE; reset 0x11 = 2 ch 16 bit; the S bring-up writes 0x21 and the live MS2131S reads 0x21. Bits 7 and 3 unknown
+xdata	audio	0xFC21	aupll_cfg_coef	SDK7200 REG_AUPLL_CFG_COEF at AUPLL base 0xFC17 (note 96): stream_start (0xDA39) writes 0x0A after FC22:FC23 = 0x0300, the order and values of the SDK's _drv_hdmi_rx_audio_init; the reset bytes fit the SDK layout from +0x0A to +0x23 (TH1..TH7, INC and DEC steps). Against: FC3B, the SDK's M_VAL slot, is toggled like CFG_CTRL bit 0, and FC17 (PWR), FC18 (M) read 0 while running
+xdata	audio	0xFC22	aupll_upd_timer_l	SDK7200 REG_AUPLL_UPD_TIMER_L, base 0xFC17 + 0x0B (see aupll_cfg_coef): stream_start writes 0, the low byte of the SDK's 0x0300; FC24 (UPD_TIMER_H) reads 0
+xdata	audio	0xFC23	aupll_upd_timer_m	SDK7200 REG_AUPLL_UPD_TIMER_M, base 0xFC17 + 0x0C (see aupll_cfg_coef): stream_start writes 3 through INC DPTR after FC22; also the reset value
+xdata	audio	0xD09D	uac_mute	the only writer, ep0_finish (0xE2C0), stores the SET_CUR mute byte of the UAC feature unit (entities 2 and 9); the MS2130 build does the same (24-crossmap); its effect is not measured
+xdata	audio	0xF0A0	aud_mix1	work/analysis/92 section 2: MIX1, [0] 8 pass one input, 9 sum both; [1] 0x00 input A, 0xFF input B. The S parts' D284:D285, written by the same seven mix3_mode cases
+xdata	audio	0xF0A2	aud_mix2	work/analysis/92 section 2: MIX2, laid out as AUD_MIX1; the S parts' D286:D287
+xdata	audio	0xF0A4	aud_mix3	work/analysis/92 section 2: MIX3, laid out as AUD_MIX1; the S parts' D288:D289
+xdata	phy	0xF5C1	rx_eq_tap	[4:0] the tap rx_eq_train (0x8D3C) sweeps for the longest run that locks, set only through rx_eq_set (0xEC95); read as the RX equaliser (hdmi_rx_eq_train.c)
+xdata	clock	0xD100	pll_slots	pixel_clock_pll.c: PLL register slots of 16 bytes, slot n at 0xD100 + (n << 4); slot 4 is the fractional PLL (FRACPLL_CTL); 0xA8CC, 0xC312, 0x574B, 0xA1B8 and 0xDC83 address a slot only through this base
+xdata	clock	0xD141	fracpll_ctl1	fracpll_enable.c: bit 1 set with the enable and cleared with it; bit 6 cleared by pixel_pll_program before it reprograms; meaning of both unknown
+xdata	clock	0xD143	fracpll_ctl3	pixel_clock_pll.c: written (fine << 4) | (mid << 2) from pll_table beside the FRACPLL_CTL band, 0x20 for every reachable entry; meaning of the fields unknown
+xdata	clock	0xD14F	fracpll_ctl15	pixel_clock_pll.c: written 0 by pixel_pll_program after the post divider, before the enable; meaning unknown
+xdata	clock	0xD150	fracpll_ctl16	pixel_clock_pll.c: written 1 by pixel_pll_program last, after the enable; a load strobe is the guess, unproven
+xdata	sys	0xF00E	clk_gate	work/analysis/86: the per slot clock output gate, one hot 0->0x08 1->0x04 2->0x02 8->0x01 (pll_gate); bit 0 is also driven with the fractional PLL enable (fracpll_enable); idle 0x04 on MS2130, 0x05 on MS2131
+xdata	sys	0xF015	unit_off	every known bit turns something off when set: bit 0 set at stream stop and cleared at start (ann_sysinit.md), bit 3 drops the RX hot plug (ms-tools issue 21), bits 2 and 4 cleared by audio route cases (work/analysis/28, 92); hw init sets 0x16; what bits 2 and 4 switch is unknown
+xdata	sys	0xF026	slot_pwr1	_pll_power_on: second step of the SLOT_HOLD, SLOT_PWR1, SLOT_PWR2 per slot power up, same masks as SLOT_HOLD; cleared by pll_power_off; what each step switches is unknown
+xdata	sys	0xF027	slot_pwr2	_pll_power_on: third step of that sequence, after which SLOT_HOLD is released; cleared by pll_power_off
+xdata	sys	0xFF13	cpu_clk_sel	cpu_clock.c: bit 0 set by cpu_clock_set once PLL slot 0 is locked at cpu_mhz, the CPU clock taken from the PLL; never touched otherwise; MS2131 idle value 0 (work/analysis/14 2.7)

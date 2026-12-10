@@ -1,0 +1,4 @@
+# s8ctl.py mutants whose verdict other than MISS is known and not explained by open=
+ctl	func	kind	item	why
+del	sys_default_hdmi_vendor_specific_config	del_pair	0	without CLR A; MOV DPTR,# its body is EXACT at B1:D8BF, inside its row B1:D8BB: a jump target (SJMP from sys_default_hdmi_audio_config's merged tail) no placed caller binds; bytes cannot tell (s5/refute-oracle C9, Open)
+nohint	sys_default_hdmi_vendor_specific_config	suffix	2	the same suffix hinted at B1:D8BF, a jump target: EXACT there for the same reason (s5/refute-oracle C10, C12)

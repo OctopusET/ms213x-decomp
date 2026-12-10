@@ -1,0 +1,7 @@
+# RAM anchors for s8link (note 91). LX51 places each RAM class in one pass, largest segment
+# first, ties in link order, at the lowest free address that fits. These are the objects the
+# image holds fixed; everything else in XDATA and DATA is placed by that rule.
+# spi_flash_read's frame and IEC958_FS_CODE stay put in the V2.0.27 lib build too. U, the
+# 1980 byte ?XD?USB_GLOBALS, would land at 0x1008 under first fit. _XDATA_GROUP_ sits where
+# first fit puts it but must be pinned: link_status_wait.c's link_sts is absolute inside it.
+SEGMENTS(?XD?_SPI_FLASH_READ?SPI_MASTER(X:0x101D),?XD?USB_GLOBALS(X:0x118E),?XD?IEC958_FS_CODE(X:0x1123),?XD?MAIN(X:0x1FC0),_XDATA_GROUP_(X:0x1A70))

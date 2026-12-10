@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+"""Compile one C function and judge it against a packed, banked S image, LX51's packing undone.
+
+usage: s8match [--bytes] [--target NAME] <addr|-> <file.c> <func> <regfile|-> [c51 directives...]
+Arguments as tools/c51match takes them. The target is a work/scripts/target.py entry whose oracle
+is s8match, from --target, else C51MATCH_TARGET; there is no default. addr (B1:CCA9, C:5D58) is
+where the row expects the function, a search hint: every entry of the image is tried. The
+directives are the manifest's: OMF2 becomes OBJECTADVANCED, CODE SYMBOLS is added, C51VER(952)
+or C51VER(956) picks V9.52 or V9.56, else the install's V9.60.7.0; the target's define is
+appended. A hit counts only if
+it holds against the other functions of the target's place table: callers place the function
+(and confirm entry code in front of it), callees and runtime routines sit where the table places
+them, an unplaced callee does not land on another function's address, every data symbol has one
+value. The table's stamp must be the one its sources give today (tools/s8place). One line, exit 0
+(exit 1 on usage, a missing or stale place table, a C51VER other than 952 or 956, or a banner
+without a serial):
+  EXACT|RELOC|CONST|WEAK|STUB <addr> evidence= own= unpacked= span= [entry_prefix=] [also=] [diffs=] [open=]
+  MISS <addr|-> <the first difference, or why the bytes found do not hold>
+EXACT is c51match's MATCH: every compared byte equal, link operands bound and consistent.
+RELOC: only MS2131 -> S register relocations differ; CONST: other constants differ (diffs=).
+WEAK: EXACT or RELOC on fewer than 3 compared bytes. STUB: the entry is a jump into the body.
+evidence: bytes compared with the listing; own, unpacked: image bytes of the function and of the
+linker blocks and tails it runs through; span = own + unpacked. also: other addresses that hold
+equally. open: bindings only these bytes fix (callees no row places, data no other row binds).
+--bytes adds own_at= unpacked_at= masked_at= differ_at=, image address ranges: masked bytes are
+read from the image (link symbols, unplaced callees, the linker's calls and jumps), differ bytes
+are the absolute operands that differ; the rest of own and unpacked is equal to the listing.
+"""
+import os, sys
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import s8oracle as so   # noqa: E402
+
+args, name, byte_sets = sys.argv[1:], os.environ.get('C51MATCH_TARGET'), False
+while args[:1] in (['--bytes'], ['--target']):
+    if args[0] == '--bytes':
+        args, byte_sets = args[1:], True
+    else:
+        args, name = args[2:], (args[1:2] or [None])[0]
+if len(args) < 4 or name not in so.TARGETS:
+    sys.exit(__doc__.split('\n\n')[1] + ('\ntarget %s is not one of %s' % (name, ', '.join(so.TARGETS))
+                                         if len(args) >= 4 else ''))
+addr, src, func, reg = args[:4]
+I = so.Img(name)
+try:
+    near = I.parse_addr(addr)[0] if addr != '-' else None
+except (KeyError, ValueError):
+    sys.exit('s8match: address %s is not C:, B0:, B1: or D: and four hex digits' % addr)
+tree = so.load_place(I)
+lst = None
+if os.path.isfile(src) and (reg in ('', '-') or os.path.isfile(reg)):
+    lst = I.compile(os.path.realpath(src), ' '.join(args[4:]), os.path.realpath(reg) if reg not in ('', '-') else None)
+items = so.Listing(lst).funcs.get(func) if lst else None
+if not items:
+    print('MISS - ' + ('function-not-in-listing' if lst else 'compile-failed'))
+    sys.exit()
+print(so.line(I, *so.judge_row(I, func, items, tree, near), byte_sets))

@@ -1,0 +1,9 @@
+# Rows the listing oracle cannot address, whatever the bytes do.
+#
+# A lifted run with no FUNCTION record is named by the label C51 put on it. When the compiler
+# emits the firmware's bytes but puts NO label of any kind on them, neither L?nnnn nor the
+# internal ?Cnnnn, there is nothing to name and c51match and c51unit cannot score the row.
+# That is a property of one compile, not of the address, so a row here can come back if some
+# file later emits the run with a label.
+#
+# Same six columns as manifest.tsv, plus the reason.

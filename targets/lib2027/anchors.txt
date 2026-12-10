@@ -1,0 +1,6 @@
+# RAM anchors for s8link --target lib2027: the objects V2.0.27 holds at the same address as
+# ours (101D frame, U, IEC958_FS_CODE, MAIN) and its _XDATA_GROUP_ base, which link_sts and
+# pblk sit in. 0x1123 keeps VIDEO_MODE_TABLE (294 B) out of the hole at 0x1026.
+# reg_read32_b's 6 byte frame takes X:0x1188 ahead of AUDIO_CLOCK's 6 bytes, which take
+# 0x1C3D ahead of reg_write32_b's frame: no link order gives that, so it is pinned.
+SEGMENTS(?XD?IEC958_FS_CODE(X:0x1123),?XD?_REG_READ32_B?SFR_REG_WINDOW(X:0x1188),?XD?_SPI_FLASH_READ?SPI_MASTER(X:0x101D),?XD?USB_GLOBALS(X:0x118E),?XD?MAIN(X:0x1FC0),_XDATA_GROUP_(X:0x194B))

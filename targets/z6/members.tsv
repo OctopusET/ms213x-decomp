@@ -1,0 +1,795 @@
+# z6 (MS2131S_ZNXC006) members of groups.txt objects in definition order.
+# Checked by tools/s8modcheck --target z6.
+object	n	addr	slot	jump	name	origin	oracle	inv	cc	tag	why
+L51_BANK.obj	0	C:00F1	-	-	L51_BANK	-	-	startup	-	MEASURED	target.py runtime extent
+L51_BANK.obj	1	C:0100	-	-	L51_BANK	-	-	startup	-	MEASURED	target.py runtime extent
+L51_BANK.obj	2	C:010A	-	-	-	-	-	runtime	-	MEASURED	target.py runtime extent
+main.c	0	C:2814	-	-	_dev_cfg_defaults	main.c:_dev_cfg_defaults	-	modified	-	GUESS	link/00-place.tsv (EXACT)
+main.c	1	C:28F7	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+main.c	2	C:2E43	-	-	-	new	-	modified	-	GUESS	LX51 lifted block or tail
+main.c	3	C:2F99	-	-	-	new	-	modified	-	GUESS	LX51 lifted block or tail
+main.c	4	C:2FFC	-	-	_dev_cfg_alt_set	new	-	s-only	-	GUESS	link/00-place.tsv (EXACT)
+main.c	5	C:3081	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+main.c	6	C:308F	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+main.c	7	C:30A6	-	-	board_init	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+main.c	8	C:30C2	-	-	main	main.c:main	-	modified	-	GUESS	link/00-place.tsv (EXACT)
+main.c	9	C:352E	-	-	codec_init	new	-	s-only	-	GUESS	link/00-place.tsv (EXACT)
+main.c	10	C:353F	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+main.c	11	C:3733	-	-	-	new	-	same	-	GUESS	LX51 lifted block or tail
+main.c	12	C:373A	-	-	-	new	-	same	-	GUESS	LX51 lifted block or tail
+main.c	13	C:3799	-	-	-	new	-	same	-	GUESS	LX51 lifted block or tail
+main.c	14	C:3CA0	-	-	-	new	-	rewritten	-	GUESS	LX51 lifted block or tail
+main.c	15	C:3CEF	-	-	-	new	-	same	-	GUESS	LX51 lifted block or tail
+main.c	16	C:3FBD	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+main.c	17	C:3FC0	-	-	-	new	-	rewritten	-	GUESS	LX51 lifted block or tail
+main.c	18	C:3FD0	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+main.c	19	C:40DC	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+main.c	20	C:45A3	-	-	-	new	-	modified	-	GUESS	LX51 lifted block or tail
+main.c	21	C:460B	-	-	-	new	-	rewritten	-	GUESS	LX51 lifted block or tail
+main.c	22	C:4D59	-	-	-	new	-	modified	-	GUESS	LX51 lifted block or tail
+main.c	23	C:4D95	-	-	-	new	-	modified	-	GUESS	LX51 lifted block or tail
+main.c	24	C:4EB5	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+main.c	25	C:4EC6	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+main.c	26	C:4FED	-	-	-	new	-	same	-	GUESS	LX51 lifted block or tail
+main.c	27	C:4FF8	-	-	-	new	-	same	-	GUESS	LX51 lifted block or tail
+main.c	28	C:5984	-	-	-	new	-	same	-	GUESS	LX51 lifted block or tail
+main.c	29	C:5F82	-	-	-	new	-	modified	-	GUESS	LX51 lifted block or tail
+main.c	30	C:5F98	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+main.c	31	C:60C0	-	-	-	new	-	modified	-	GUESS	LX51 lifted block or tail
+main.c	32	C:6285	-	-	-	new	-	modified	-	GUESS	LX51 lifted block or tail
+main.c	33	C:648C	-	-	-	new	-	modified	-	GUESS	LX51 lifted block or tail
+main.c	34	C:653C	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+main.c	35	C:6549	-	-	-	new	-	same	-	GUESS	LX51 lifted block or tail
+main.c	36	C:65D6	-	-	-	new	-	modified	-	GUESS	LX51 lifted block or tail
+main.c	37	C:6DAB	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+main.c	38	C:6F4B	-	-	-	new	-	same	-	GUESS	LX51 lifted block or tail
+main.c	39	C:7076	-	-	-	new	-	modified	-	GUESS	LX51 lifted block or tail
+main.c	40	C:707B	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+main.c	41	C:7110	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+main.c	42	C:7113	-	-	-	new	-	modified	-	GUESS	LX51 lifted block or tail
+main.c	43	C:7170	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+main.c	44	C:7271	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+main.c	45	C:727E	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+main.c	46	C:72FF	-	-	-	new	-	same	-	GUESS	LX51 lifted block or tail
+main.c	47	C:7304	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+main.c	48	C:75C8	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+main.c	49	C:7B11	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+main.c	50	D:E35C	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+main.c	51	D:E376	-	-	-	new	-	same	-	GUESS	LX51 lifted block or tail
+main.c	52	D:E385	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+main.c	53	D:E3B7	-	-	-	new	-	same	-	GUESS	LX51 lifted block or tail
+main.c	54	D:E499	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+main.c	55	D:E49C	-	-	-	new	-	modified	-	GUESS	LX51 lifted block or tail
+main.c	56	D:E4AE	-	-	-	new	-	modified	-	GUESS	LX51 lifted block or tail
+main.c	57	D:E4EA	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+main.c	58	D:E507	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+main.c	59	D:E514	-	-	-	new	-	modified	-	GUESS	LX51 lifted block or tail
+main.c	60	D:E572	-	-	-	new	-	same	-	GUESS	LX51 lifted block or tail
+main.c	61	D:E5DD	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+main.c	62	D:E642	-	-	-	new	-	modified	-	GUESS	LX51 lifted block or tail
+main.c	63	D:E650	-	-	-	new	-	modified	-	GUESS	LX51 lifted block or tail
+main.c	64	D:E686	-	-	-	new	-	modified	-	GUESS	LX51 lifted block or tail
+main.c	65	D:E6A2	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+main.c	66	D:E711	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+main.c	67	D:E71D	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+main.c	68	D:E76D	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+main.c	69	D:E779	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+main.c	70	D:E7DD	-	-	-	new	-	modified	-	GUESS	LX51 lifted block or tail
+main.c	71	D:E819	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+main.c	72	D:E81F	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+main.c	73	D:E833	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+main.c	74	D:E88E	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+main.c	75	D:E897	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+main.c	76	D:E8B2	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+main.c	77	D:E906	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+main.c	78	D:E90E	-	-	-	new	-	modified	-	GUESS	LX51 lifted block or tail
+main.c	79	D:E916	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+main.c	80	D:E92E	-	-	-	new	-	same	-	GUESS	LX51 lifted block or tail
+main.c	81	D:E945	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+main.c	82	D:E962	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+usb_app.c	0	C:37FB	-	-	plug_detect_poll	usb_app.c:plug_detect_poll	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+usb_app.c	1	C:383A	-	-	status_led_poll	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+usb_app.c	2	C:38A5	-	-	stream_state_sync	usb_app.c:stream_state_sync	-	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+usb_app.c	3	C:3FFE	-	-	mode_key_poll	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+usb_app.c	4	C:4026	-	-	mode_save	new	-	s-only	-	GUESS	link/00-place.tsv (EXACT)
+usb_app.c	5	C:7AC2	-	-	mode_load	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+usb_app.c	6	D:E1DF	-	-	mode_log_valid	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+uvc_uac_requests.c	0	C:5000	-	-	hdcp_default_keys	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+uvc_uac_requests.c	1	C:5013	-	-	uvc_pu_set_cur	uvc_uac_requests.c:uvc_pu_set_cur	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+uvc_uac_requests.c	2	C:50BB	-	-	uvc_vc_get_cur	uvc_uac_requests.c:uvc_vc_get_cur	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+uvc_uac_requests.c	3	C:559F	-	-	uac_get_cur	uvc_uac_requests.c:uac_get_cur	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+uvc_uac_requests.c	4	C:561C	-	-	uac_get_res	uvc_uac_requests.c:uac_get_res	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+uvc_uac_requests.c	5	C:5686	-	-	uac_get_max	usb_ep0_control.c:uac_get_max	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+uvc_uac_requests.c	6	C:57E4	-	-	vc_get_min	uvc_uac_requests.c:vc_get_min	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+uvc_uac_requests.c	7	C:5880	-	-	vc_get_res	uvc_uac_requests.c:vc_get_res	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+uvc_uac_requests.c	8	C:58D7	-	-	uvc_vc_get_info	uvc_uac_requests.c:uvc_vc_get_info	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+uvc_uac_requests.c	9	C:593A	-	-	vc_get_len	uvc_uac_requests.c:vc_get_len	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+uvc_uac_requests.c	10	C:6003	-	-	uvc_pu_get_def	uvc_uac_requests.c:uvc_pu_get_def	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+uvc_uac_requests.c	11	C:6091	-	-	uac_set_cur	uvc_uac_requests.c:uac_set_cur	-	same	-	GUESS	link/00-place.tsv (EXACT)
+uvc_uac_requests.c	12	C:61DE	-	-	ac_get_min	uvc_uac_requests.c:ac_get_min	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+dwc3_gadget.c	0	C:0011	-	-	nop_handler	nop_handler.c:nop_handler	WEAK	startup	-	GUESS	link/00-place.tsv (WEAK)
+dwc3_gadget.c	1	C:290E	-	-	___dwc3_gadget_ep_enable	dwc3_gadget.c:___dwc3_gadget_ep_enable	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+dwc3_gadget.c	2	C:2AB5	-	-	_dwc3_gadget_set_ep_config	dwc3_gadget.c:_dwc3_gadget_set_ep_config	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+dwc3_gadget.c	3	C:2C7C	-	-	_dwc3_send_gadget_ep_cmd	dwc3_gadget.c:_dwc3_send_gadget_ep_cmd	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+dwc3_gadget.c	4	C:2ED4	-	-	dwc3_gadget_conndone_interrupt	dwc3_gadget.c:dwc3_gadget_conndone_interrupt	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+dwc3_gadget.c	5	C:2FCC	-	-	_dwc3_gadget_ep_get_transfer_index	dwc3_gadget.c:_dwc3_gadget_ep_get_transfer_index	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+dwc3_gadget.c	6	C:33E6	-	-	_dwc3_gadget_init_in_out_endpoint	dwc3_gadget.c:_dwc3_gadget_init_in_out_endpoint	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+dwc3_gadget.c	7	C:3D04	-	-	___dwc3_prepare_one_trb	dwc3_gadget.c:___dwc3_prepare_one_trb	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+dwc3_gadget.c	8	C:4712	-	-	dwc3_gadget_reset_interrupt	dwc3_gadget.c:dwc3_gadget_reset_interrupt	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+dwc3_gadget.c	9	C:4F51	-	-	dwc3_gadget_set_speed	dwc3_gadget.c:dwc3_gadget_set_speed	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+dwc3_gadget.c	10	C:5D3E	-	-	___dwc3_gadget_kick_transfer	dwc3_gadget.c:___dwc3_gadget_kick_transfer	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+dwc3_gadget.c	11	C:5F04	-	-	___dwc3_gadget_ep_disable	dwc3_gadget.c:___dwc3_gadget_ep_disable	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+dwc3_gadget.c	12	C:628B	-	-	_dwc3_stop_active_transfer	dwc3_gadget.c:_dwc3_stop_active_transfer	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+dwc3_gadget.c	13	C:6398	-	-	___dwc3_gadget_ep_set_halt	dwc3_gadget.c:___dwc3_gadget_ep_set_halt	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+dwc3_gadget.c	14	C:649B	-	-	dwc3_clear_stall_all_ep	dwc3_gadget.c:dwc3_clear_stall_all_ep	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+dwc3_gadget.c	15	C:64EA	-	-	_dwc3_send_clear_stall_ep_cmd	dwc3_gadget.c:_dwc3_send_clear_stall_ep_cmd	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+dwc3_gadget.c	16	C:6557	-	-	_dwc3_gadget_start_config	dwc3_gadget.c:_dwc3_gadget_start_config	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+dwc3_gadget.c	17	C:65A3	-	-	_dwc3_gadget_set_xfer_resource	dwc3_gadget.c:_dwc3_gadget_set_xfer_resource	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+dwc3_gadget.c	18	C:66DD	-	-	_ep_stop_active_transfer	get_min_route.c:_ep_stop_active_transfer	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+dwc3_gadget.c	19	C:6C05	-	-	__dwc3_gadget_start	dwc3_gadget.c:__dwc3_gadget_start	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+dwc3_gadget.c	20	C:6C6E	-	-	_dwc3_gadget_run_stop	dwc3_gadget.c:_dwc3_gadget_run_stop	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+dwc3_gadget.c	21	C:6D4E	-	-	_dwc3_gadget_init_endpoints	dwc3_gadget.c:_dwc3_gadget_init_endpoints	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+dwc3_gadget.c	22	C:6D7E	-	-	dwc3_gadget_init	dwc3_gadget.c:dwc3_gadget_init	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+dwc3_gadget.c	23	C:6DBC	-	-	_trb_pool_base	regbank_base.c:_trb_pool_base	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+dwc3_gadget.c	24	C:6F91	-	-	dwc3_gadget_enable_irq	dwc3_gadget.c:dwc3_gadget_enable_irq	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+dwc3_gadget.c	25	C:6FDE	-	-	_ep_usb_number	ep_num_fracpll.c:_ep_usb_number	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+dwc3_gadget.c	26	C:7021	-	-	_dwc3_gadget_init_control_endpoint	dwc3_gadget.c:_dwc3_gadget_init_control_endpoint	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+dwc3_gadget.c	27	C:7085	-	-	_dwc3_gadget_init_endpoint	dwc3_gadget.c:_dwc3_gadget_init_endpoint	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+dwc3_gadget.c	28	C:7119	-	-	_dwc3_gadget_ep_set_desc	dwc3_gadget.c:_dwc3_gadget_ep_set_desc	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+dwc3_gadget.c	29	C:71A9	-	-	_dwc3_gadget_dctl_write_safe	dwc3_gadget.c:_dwc3_gadget_dctl_write_safe	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+dwc3_gadget.c	30	C:7437	-	-	_streamer_sfr_mode	streamer_window.c:_streamer_sfr_mode	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+dwc3_gadget.c	31	C:755B	-	-	dwc3_gadget_interrupt	dwc3_devt_dispatch.c:dwc3_gadget_interrupt	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+usb_device_ctrl.c	0	C:5F69	-	-	_dwc3_wIndex_to_dep	usb_device_ctrl.c:_dwc3_wIndex_to_dep	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+usb_device_ctrl.c	1	C:6208	-	-	dwc3_ep0_complete_data	usb_device_ctrl.c:dwc3_ep0_complete_data	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+usb_device_ctrl.c	2	C:6249	-	-	dwc3_ep0_xfer_complete	usb_device_ctrl.c:dwc3_ep0_xfer_complete	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+usb_device_ctrl.c	3	C:6365	-	-	dwc3_ep0_interrupt	usb_device_ctrl.c:dwc3_ep0_interrupt	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+usb_device_ctrl.c	4	C:65DE	-	-	_dwc3_ep0_start_trans	usb_device_ctrl.c:_dwc3_ep0_start_trans	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+usb_device_ctrl.c	5	C:66FE	-	-	dwc3_ep0_xfernotready	usb_device_ctrl.c:dwc3_ep0_xfernotready	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+usb_device_ctrl.c	6	C:670C	-	-	_dwc3_ep0_start_control_status	usb_device_ctrl.c:_dwc3_ep0_start_control_status	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+usb_device_ctrl.c	7	C:6758	-	-	_dwc3_gadget_set_test_mode	usb_device_ctrl.c:_dwc3_gadget_set_test_mode	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+usb_device_ctrl.c	8	C:67F0	-	-	_dwc3_ep0_handle_status	usb_device_ctrl.c:_dwc3_ep0_handle_status	-	s-only	-	GUESS	link/00-place.tsv (EXACT)
+usb_device_ctrl.c	9	C:6899	-	-	_dwc3_ep0_handle_endpoint	usb_device_ctrl.c:_dwc3_ep0_handle_endpoint	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+usb_device_ctrl.c	10	C:68F7	-	-	_dwc3_ep0_handle_feature	usb_device_ctrl.c:_dwc3_ep0_handle_feature	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+usb_device_ctrl.c	11	C:694D	-	-	_dwc3_ep0_handle_intf	usb_device_ctrl.c:_dwc3_ep0_handle_intf	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+usb_device_ctrl.c	12	C:695C	-	-	_dwc3_ep0_handle_device	usb_device_ctrl.c:_dwc3_ep0_handle_device	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+usb_device_ctrl.c	13	C:69E5	-	-	_dwc3_ep0_handle_test	usb_device_ctrl.c:_dwc3_ep0_handle_test	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+usb_device_ctrl.c	14	C:6A7F	-	-	_dwc3_ep0_handle_u1	usb_device_ctrl.c:_dwc3_ep0_handle_u1	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+usb_device_ctrl.c	15	C:6AAE	-	-	_dwc3_ep0_handle_u2	usb_device_ctrl.c:_dwc3_ep0_handle_u2	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+usb_device_ctrl.c	16	C:6ADD	-	-	_usb_ep_slot	usb_ep_slot.c:_usb_ep_slot	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+usb_device_ctrl.c	17	C:6B94	-	-	dwc3_ep0_complete_status	usb_device_ctrl.c:dwc3_ep0_complete_status	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+usb_device_ctrl.c	18	C:6BBF	-	-	dwc3_ep0_out_start	usb_device_ctrl.c:dwc3_ep0_out_start	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+usb_device_ctrl.c	19	C:6BE7	-	-	dwc3_ep0_stall_and_restart	usb_device_ctrl.c:dwc3_ep0_stall_and_restart	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+usb_device_ctrl.c	20	C:6E09	-	-	dwc3_ep0_inspect_setup	usb_device_ctrl.c:dwc3_ep0_inspect_setup	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+usb_device_ctrl.c	21	C:6E70	-	-	ep0_vendor_mode_request	usb_device_ctrl.c:ep0_vendor_mode_request	EXACT	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+usb_device_ctrl.c	22	C:6F19	-	-	_ep0_data_stage_submit	usb_device_ctrl.c:_ep0_data_stage_submit	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+usb_device_ctrl.c	23	C:71D8	-	-	_dwc3_ep0_prepare_one_trb	usb_device_ctrl.c:_dwc3_ep0_prepare_one_trb	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+usb_device_ctrl.c	24	C:74AE	-	-	usb_setup_fetch	usb_setup_fetch.c:usb_setup_fetch	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+vendor_cmd_channel.c	0	C:42CE	-	-	hid_feature_in	vendor_cmd_channel.c:hid_feature_in	EXACT	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+vendor_cmd_channel.c	1	C:43D6	-	-	_sdram_read	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+vendor_cmd_channel.c	2	C:4431	-	-	hid_feature_out	vendor_cmd_channel.c:hid_feature_out	EXACT	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+vendor_cmd_channel.c	3	C:452B	-	-	_sdram_write	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+vendor_cmd_channel.c	4	C:457C	-	-	_portb_write_block_4000	new	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+vendor_cmd_channel.c	5	C:45A7	-	-	_portb_read_block_0	sfr_reg_window.c:_portb_read_block_0	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+vendor_cmd_channel.c	6	C:47A9	-	-	vendor_cmd_exec	vendor_cmd_channel.c:vendor_cmd_exec	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+vendor_cmd_channel.c	7	C:4D74	-	-	_hw_store_b	sfr_reg_window.c:_hw_store_b	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+vendor_cmd_channel.c	8	C:7618	-	-	host_sfr_write	vendor_cmd_channel.c:host_sfr_write	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+vendor_cmd_channel.c	9	C:7727	-	-	host_sfr_read	vendor_cmd_channel.c:host_sfr_read	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+vendor_cmd_channel.c	10	C:78D3	-	-	flash_read_stream	vendor_cmd_channel.c:flash_read_stream	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+vendor_cmd_channel.c	11	C:7997	-	-	flash_write_stream	vendor_cmd_channel.c:flash_write_stream	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+vendor_cmd_channel.c	12	C:7B7E	-	-	ep0_send_status	vendor_cmd_channel.c:ep0_send_status	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+usb_ep0_control.c	0	C:000A	-	-	cmd_ignore	cmd_ignore.c:cmd_ignore	WEAK	startup	-	GUESS	link/00-place.tsv (WEAK)
+usb_ep0_control.c	1	C:46B3	-	-	req_set_address	usb_ep0_control.c:req_set_address	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+usb_ep0_control.c	2	C:47A4	-	-	vendor_cmd_receive	vendor_cmd_channel.c:vendor_cmd_receive	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+usb_ep0_control.c	3	C:5318	-	-	usb_get_descriptor	usb_ep0_control.c:usb_get_descriptor	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+usb_ep0_control.c	4	C:5600	-	-	class_get_cur_route	hdmi_rx_status_regs.c:class_get_cur_route	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+usb_ep0_control.c	5	C:563B	-	-	audio_fu_get_res	usb_ep0_control.c:audio_fu_get_res	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+usb_ep0_control.c	6	C:5666	-	-	ac_get_max	uvc_uac_requests.c:ac_get_max	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+usb_ep0_control.c	7	C:56A6	-	-	class_get_max_route	frame_rate_mode.c:class_get_max_route	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+usb_ep0_control.c	8	C:56C3	-	-	usb_setup	usb_ep0_control.c:usb_setup	EXACT	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+usb_ep0_control.c	9	C:5794	-	-	audio_fu_request	usb_ep0_control.c:audio_fu_request	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+usb_ep0_control.c	10	C:57B3	-	-	audio_fu_get_min	usb_ep0_control.c:audio_fu_get_min	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+usb_ep0_control.c	11	C:5832	-	-	vc_get_max	uvc_uac_requests.c:vc_get_max	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+usb_ep0_control.c	12	C:58C3	-	-	class_get_res_route	pin_mux_select.c:class_get_res_route	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+usb_ep0_control.c	13	C:5930	-	-	class_get_info_route	edid_load_vc_info.c:class_get_info_route	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+usb_ep0_control.c	14	C:5E20	-	-	usb_set_configuration	usb_ep0_control.c:usb_set_configuration	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+usb_ep0_control.c	15	C:6051	-	-	class_get_def_route	uvc_interface_route.c:class_get_def_route	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+usb_ep0_control.c	16	C:6197	-	-	ep0_setup	usb_ep0_control.c:ep0_setup	EXACT	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+usb_ep0_control.c	17	C:6222	-	-	ep0_finish	usb_ep0_control.c:ep0_finish	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+usb_ep0_control.c	18	C:6411	-	-	usb_clear_feature	usb_ep0_control.c:usb_clear_feature	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+usb_ep0_control.c	19	C:67EE	-	-	usb_get_status	usb_ep0_control.c:usb_get_status	-	modified	-	GUESS	link/00-place.tsv (EXACT)
+usb_ep0_control.c	20	C:6A72	-	-	usb_set_feature	usb_ep0_control.c:usb_set_feature	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+usb_ep0_control.c	21	C:75AC	-	-	video_path_stop	hdmi_input.c:video_path_stop	EXACT	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+usb_ep0_control.c	22	C:7B50	-	-	wvalue_high_store	hid_set_idle.c:wvalue_high_store	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+usb_ep0_control.c	23	C:7B57	-	-	hid_class_request	hid_class_request.c:hid_class_request	EXACT	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+usb_ep0_control.c	24	C:7B95	-	-	hid_class_req	hid_set_report.c:hid_class_req	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+usb_ep0_control.c	25	C:7BAC	-	-	class_get_cur	usb_ep0_control.c:class_get_cur	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+usb_ep0_control.c	26	C:7BE6	-	-	usb_get_configuration	usb_get_configuration.c:usb_get_configuration	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+usb_ep0_control.c	27	C:7C11	-	-	usb_get_interface	usb_get_interface.c:usb_get_interface	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+usb_ep0_control.c	28	C:7C5C	-	-	usb_set_interface	usb_ep0_control.c:usb_set_interface	EXACT	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+usb_ep0_control.c	29	C:7D91	-	-	class_get_min_route	get_min_route.c:class_get_min_route	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+usb_ep0_control.c	30	C:7DB0	-	-	class_get_len_route	regbank_base.c:class_get_len_route	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+uvc_vs_probe.c	0	C:000E	-	C:60F8	set_sel_data_thunk	new	WEAK	startup	-	GUESS	link/00-place.tsv (WEAK)
+uvc_vs_probe.c	1	C:5172	-	-	uvc_vs_probe_reply	uvc_vs_probe.c:uvc_vs_probe_reply	EXACT	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+uvc_vs_probe.c	2	C:6064	-	-	uvc_vs_get	uvc_vs_probe.c:uvc_vs_get	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+uvc_vs_probe.c	3	C:60F8	-	-	set_sel_data_drop	payload_size_rx_eq.c:set_sel_data_drop	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+uvc_vs_probe.c	4	C:6100	-	-	class_set_cur_route	set_cur_route.c:class_set_cur_route	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+uvc_vs_probe.c	5	C:611D	-	-	uvc_vs_probe_set	uvc_vs_probe.c:uvc_vs_probe_set	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+uvc_vs_probe.c	6	C:7840	-	-	fps_apply	fps_select.c:fps_apply	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+uvc_vs_probe.c	7	C:78BA	-	-	usb_stream_packet_size_update	payload_size_rx_eq.c:usb_stream_packet_size_update	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+uvc_vs_probe.c	8	C:7B88	-	-	hid_get_idle	spi_xfer_hid_idle.c:hid_get_idle	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+usb_uvc_stream.c	0	C:3568	-	-	codec_load_init_table	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+usb_uvc_stream.c	1	C:35B1	-	-	usb_config_desc_load	usb_uvc_stream.c:usb_config_desc_load	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+usb_uvc_stream.c	2	C:59AA	-	-	_uvc_stream_start	usb_uvc_stream.c:_uvc_stream_start	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+usb_uvc_stream.c	3	C:5B78	-	-	_uvc_ep_program	usb_uvc_stream.c:_uvc_ep_program	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+usb_uvc_stream.c	4	C:5CCA	-	-	usb_stream_arm	usb_uvc_stream.c:usb_stream_arm	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+usb_uvc_stream.c	5	C:6643	-	-	usb_ep_event	usb_uvc_stream.c:usb_ep_event	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+usb_uvc_stream.c	6	C:7398	-	-	usb_f2_init	usb_uvc_stream.c:usb_f2_init	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+usb_uvc_stream.c	7	C:73FD	-	-	_usb_ram_init	usb_uvc_stream.c:_usb_ram_init	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+usb_uvc_stream.c	8	C:74F9	-	-	ep_xfer_not_ready	usb_uvc_stream.c:ep_xfer_not_ready	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+usb_uvc_stream.c	9	C:7536	-	-	int_ep_arm	usb_uvc_stream.c:int_ep_arm	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+dwc3_core.c	0	C:374F	-	-	dwc3_core_soft_reset	dwc3_core.c:dwc3_core_soft_reset	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+dwc3_core.c	1	C:4DC3	-	-	dwc3_event_buffers_setup	dwc3_core.c:dwc3_event_buffers_setup	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+dwc3_core.c	2	C:4E34	-	-	dwc3_core_init	dwc3_core.c:dwc3_core_init	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+dwc3_core.c	3	C:4ECD	-	-	dwc3_set_prtcap_device	dwc3_core.c:dwc3_set_prtcap_device	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+dwc3_core.c	4	C:4EFC	-	-	dwc3_gusb3pipectl_suspend	dwc3_core.c:dwc3_gusb3pipectl_suspend	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+dwc3_core.c	5	C:4F1B	-	-	usb_core_init	dwc3_core.c:usb_core_init	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+dwc3_core.c	6	C:6B46	-	-	usb_ctx_init	dwc3_core.c:usb_ctx_init	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+dwc3_core.c	7	C:6FAC	-	-	dwc3_cache_hwparams	dwc3_core.c:dwc3_cache_hwparams	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+dwc3_core.c	8	C:6FCC	-	-	_init_pair	dwc3_event_buffer.c:_init_pair	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+usb_isr.c	0	C:0003	-	C:7DBB	-	-	-	startup	-	MEASURED	interrupt vector of C:7DBB
+usb_isr.c	1	C:7DBB	-	-	usb_isr	usb_isr.c:usb_isr	-	same	-	GUESS	link/00-place.tsv (EXACT)
+housekeeping_and_timer0.c	0	C:000B	-	C:7DF6	-	-	-	startup	-	MEASURED	interrupt vector of C:7DF6
+housekeeping_and_timer0.c	1	C:0013	-	C:7E5E	-	-	-	startup	-	MEASURED	interrupt vector of C:7E5E
+housekeeping_and_timer0.c	2	C:0016	-	-	irq_enable	irq_enable.c:irq_enable	EXACT	startup	-	GUESS	link/00-place.tsv (EXACT)
+housekeeping_and_timer0.c	3	C:001B	-	C:7ECA	-	-	-	startup	-	MEASURED	interrupt vector of C:7ECA
+housekeeping_and_timer0.c	4	C:3548	-	-	usb_reenumerate	rx_f5ed_usb_reenum.c:usb_reenumerate	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+housekeeping_and_timer0.c	5	C:37B1	-	-	soft_disconnect	gadget_stop_src_detect.c:soft_disconnect	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+housekeeping_and_timer0.c	6	C:66F4	-	-	usb_event_dispatch	usb_event_dispatch.c:usb_event_dispatch	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+housekeeping_and_timer0.c	7	C:7339	-	-	usb_event	usb_event_ring.c:usb_event	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+housekeeping_and_timer0.c	8	C:73B3	-	-	usb_start	housekeeping_and_timer0.c:usb_start	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+housekeeping_and_timer0.c	9	C:73E2	-	-	usb_state_reload	usb_state_reload.c:usb_state_reload	EXACT	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+housekeeping_and_timer0.c	10	C:748E	-	-	usb_state_reset	housekeeping_and_timer0.c:usb_state_reset	-	modified	-	GUESS	link/00-place.tsv (EXACT)
+housekeeping_and_timer0.c	11	C:7DF6	-	-	timer0_isr	housekeeping_and_timer0.c:timer0_isr	-	modified	-	GUESS	link/00-place.tsv (EXACT)
+housekeeping_and_timer0.c	12	C:7E5E	-	-	int1_isr	int1_picture_ctrl.c:int1_isr	-	same	-	GUESS	link/00-place.tsv (EXACT)
+housekeeping_and_timer0.c	13	C:7ECA	-	-	fps_lock_irq	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+housekeeping_and_timer0.c	14	C:7EE4	-	-	timer0_start	cpu_clock.c:timer0_start	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+housekeeping_and_timer0.c	15	C:7F6E	-	-	timer1_start	cpu_clock.c:timer1_start	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+housekeeping_and_timer0.c	16	C:7FD9	-	-	_delay_units_copy	cpu_clock.c:_delay_units_copy	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ram_1c82.c	0	D:DFF3	-	-	led_gap	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+ram_1c82.c	1	D:E005	-	-	led_bit	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+ram_1c82.c	2	D:E018	-	-	_led_byte	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+ram_1c82.c	3	D:E03B	-	-	_led_pixel	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+ram_1c82.c	4	D:E047	-	-	led_cycle	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+ram_1c82.c	5	D:E07B	-	-	led_blink	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+ram_1c82.c	6	D:E0BF	-	-	led_task	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+ram_1c82.c	7	D:E106	-	-	led_off	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+ram_1c82.c	8	D:E11B	-	-	led_rotate_show	i2c_bitbang.c:codec_load_init_table	EXACT	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+ram_1c82.c	9	D:E16E	-	-	led_rotate	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+osd_logo.c	0	C:399E	-	-	osd_logo_enter	new	-	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+osd_logo.c	1	C:39BD	-	-	osd_logo_task	new	-	s-only	-	GUESS	link/00-place.tsv (EXACT)
+osd_logo.c	2	C:3AB1	-	-	_osd_draw_nv12	new	-	s-only	-	GUESS	link/00-place.tsv (EXACT)
+osd_logo.c	3	C:411E	-	-	_osd_logo_draw_step	new	-	s-only	-	GUESS	link/00-place.tsv (EXACT)
+osd_logo.c	4	C:7F16	-	-	_osd_win_write32	new	-	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+osd_logo.c	5	C:7F4C	-	-	_osd_win_page_set	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+osd_logo.c	6	D:E233	-	-	_osd_draw_yuy2	new	-	s-only	-	GUESS	link/00-place.tsv (EXACT)
+osd_logo.c	7	D:E3A0	-	-	osd_logo_exit	new	-	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+sfr_reg_window.c	0	C:2F9D	-	-	_reg_write32_b	sfr_reg_window.c:_reg_write32_b	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+sfr_reg_window.c	1	C:3EEC	-	-	_portb_read32	sfr_reg_window.c:_portb_read32	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+sfr_reg_window.c	2	C:3F53	-	-	_reg_read32	sfr_reg_window.c:_reg_read32	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+sfr_reg_window.c	3	C:4CB5	-	-	_pb_write_desc	sfr_reg_window.c:_pb_write_desc	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+sfr_reg_window.c	4	C:4D99	-	-	_reg_write32	sfr_reg_window.c:_reg_write32	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+sfr_reg_window.c	5	C:52E6	-	-	_portb_write_block	sfr_reg_window.c:_portb_write_block	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+sfr_reg_window.c	6	C:60C4	-	-	_portb_read_block_fb	sfr_reg_window.c:_portb_read_block_fb	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+sfr_reg_window.c	7	C:7297	-	-	_reg_read32_b	sfr_reg_window.c:_reg_read32_b	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+cpu_clock.c	0	C:32E9	-	-	_spin2	cpu_clock.c:_spin2	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+cpu_clock.c	1	C:32FB	-	-	_delay_units	cpu_clock.c:_delay_units	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+cpu_clock.c	2	C:3339	-	-	_codec_volume_ramp	new	EXACT	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+cpu_clock.c	3	C:338A	-	-	_codec_write	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+cpu_clock.c	4	C:37D8	-	-	_codec_read	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+vendor_cmd_unknown.c	0	C:0006	-	C:13D6	_cmd_unknown	new	WEAK	startup	-	GUESS	link/00-place.tsv (WEAK)
+lut_pad_spi_init.c	0	D:E678	-	-	spi_flash_master_init	lut_pad_spi_init.c:spi_flash_master_init	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+removed_callers.c	0	-	-	-	dead_hpd_config	new	-	-	-	GUESS	REMOVED BY THE LINKER: caller of hdmirx_hpd_config, null slot 25
+removed_callers.c	1	-	-	-	dead_null34	new	-	-	-	GUESS	REMOVED BY THE LINKER: caller of null slot 34
+removed_callers.c	2	-	-	-	dead_null36	new	-	-	-	GUESS	REMOVED BY THE LINKER: caller of null slot 36
+removed_callers.c	3	-	-	-	dead_errdet_wrong_status	new	-	-	-	GUESS	REMOVED BY THE LINKER: outside caller of slot 4
+STARTUP.obj	0	C:0000	-	C:001E	STARTUP	-	-	startup	-	MEASURED	target.py runtime extent
+STARTUP.obj	1	C:001E	-	-	STARTUP	-	-	startup	-	MEASURED	target.py runtime extent
+ms7200_drv_hdmi_rx.c	0	B0:829A	0	-	hdmi_rx_controller_hdcp_data_enable	hdcp_data_enable.c:hdmi_rx_controller_hdcp_data_enable	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	1	B0:8320	1	-	_hdmi_rx_edid_config	hdmi_rx_phy.c:_hdmi_rx_edid_config	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	2	B0:8B06	2	-	_phy_read	hdmi_rx_phy.c:_phy_read	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	3	B0:8F79	3	-	_phy_reg_write	hdmi_rx_phy.c:_phy_reg_write	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	4	B0:9513	4	-	_errdet_wrong_status	lane_error_probe.c:_errdet_wrong_status	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	5	B0:95A6	5	-	hdmi_rx_controller_hpd_set	hdmi_rx_hpd.c:hdmi_rx_controller_hpd_set	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	6	B0:9EF7	6	-	hdmi_rx_controller_hdcp_get_status	hdmi_rx_phy.c:hdmi_rx_controller_hdcp_get_status	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	7	B0:9E90	7	-	pdec_asp_err_get	rx_status_sample.c:pdec_asp_err_get	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	8	B0:9CCC	8	-	_hdmi_rx_get_mdt_interrupt_status	hdmi_rx_phy.c:_hdmi_rx_get_mdt_interrupt_status	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	9	B0:88AD	9	-	_hdmi_rx_controller_reset	hdmi_rx_phy.c:_hdmi_rx_controller_reset	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	10	B0:A183	10	-	hdmi_rx_controller_get_gcp_avmute	gcp_avmute_sharpness.c:hdmi_rx_controller_get_gcp_avmute	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	11	B0:88C3	11	-	_hdmi_rx_hdmi_interrupt_get_status	hdmi_rx_phy.c:_hdmi_rx_hdmi_interrupt_get_status	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	12	B0:84AC	12	-	_hdmi_rx_hdmi_interrupt_get_status_ext	hdmi_rx_phy.c:_hdmi_rx_hdmi_interrupt_get_status_ext	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	13	B0:A359	13	-	_rx_bringup	hdmi_rx_phy.c:_rx_bringup	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	14	B0:A504	14	-	rx_phy_default	rx_phy_default.c:rx_phy_default	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	15	B0:A4AC	15	-	_phy_mode_step	hdmi_rx_phy.c:_phy_mode_step	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	16	B0:8AF6	16	-	ceavid_bit1_apply	hdmi_rx_phy.c:ceavid_bit1_apply	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	17	B0:8000	-	-	hdmi_rx_config	hdmi_rx_config.c:hdmi_rx_config	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	18	B0:8111	-	-	_hdmi_reg_write	hdmi_rx_phy.c:_hdmi_reg_write	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	19	B0:8189	-	-	hdmi_phy_preset_write	hdmi_phy_preset.c:hdmi_phy_preset_write	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	20	B0:81CF	-	-	hdmi_rx_audio_output_enable	rx_reg32_bits.c:hdmi_rx_audio_output_enable	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	21	B0:81E5	-	-	errdet_read_enable	hdmi_rx_phy.c:errdet_read_enable	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	22	B0:85D1	-	-	_audio_clk_div_config	new	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	23	B0:8839	-	-	_hdmi_reg_read	hdmi_rx_phy.c:_hdmi_reg_read	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	24	B0:890C	-	-	hdmi_rx_get_tmds_clk	hdmi_rx_phy.c:hdmi_rx_get_tmds_clk	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	25	B0:894F	-	-	_hdmi_rx_controller_get_input_config	hdmi_rx_phy.c:_hdmi_rx_controller_get_input_config	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	26	B0:8CC6	-	-	-	new	-	rewritten	-	GUESS	LX51 lifted block or tail
+ms7200_drv_hdmi_rx.c	27	B0:8CEC	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+ms7200_drv_hdmi_rx.c	28	B0:8CF8	-	-	_hdmi_reg_update	hdmi_rx_phy.c:_hdmi_reg_update	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	29	B0:8D3A	-	-	_hdmi_rx_set_avmute_black_color	hdmi_rx_phy.c:_hdmi_rx_set_avmute_black_color	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	30	B0:8D98	-	-	errdet_clr	rx_reg32_bits.c:errdet_clr	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	31	B0:8DE0	-	-	_hdmi_rx_get_input_timing	hdmi_rx_phy.c:_hdmi_rx_get_input_timing	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	32	B0:9089	-	-	_clock_rate_apply	hdmi_rx_phy.c:_clock_rate_apply	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	33	B0:914D	-	-	_hdmi_rx_controller_pixel_clk_config	hdmi_rx_phy.c:_hdmi_rx_controller_pixel_clk_config	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	34	B0:91AD	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+ms7200_drv_hdmi_rx.c	35	B0:91B4	-	-	errdet_clr_swsel	hdmi_rx_phy.c:errdet_clr_swsel	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	36	B0:91C4	-	-	phy_eq_default	hdmi_rx_phy.c:phy_eq_default	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	37	B0:91C6	-	-	_ireg_write_triple	hdmi_rx_phy.c:_ireg_write_triple	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	38	B0:91F3	-	-	_phy_eq_preset_apply	hdmi_rx_phy.c:_phy_eq_preset_apply	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	39	B0:9278	-	-	_phy_eq_train	hdmi_rx_phy.c:_phy_eq_train	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	40	B0:9384	-	-	_clock_settle_wait	hdmi_rx_phy.c:_clock_settle_wait	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	41	B0:9452	-	-	_errdet_counter	hdmi_rx_phy.c:_errdet_counter	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	42	B0:9504	-	-	-	new	-	modified	-	GUESS	LX51 lifted block or tail
+ms7200_drv_hdmi_rx.c	43	B0:950F	-	-	-	new	-	modified	-	GUESS	LX51 lifted block or tail
+ms7200_drv_hdmi_rx.c	44	B0:9610	-	-	-	new	-	same	-	GUESS	LX51 lifted block or tail
+ms7200_drv_hdmi_rx.c	45	B0:9A79	-	-	_hdmi_rx_audio_config	hdmi_rx_phy.c:_hdmi_rx_audio_config	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	46	B0:9B8D	-	-	-	new	-	same	-	GUESS	LX51 lifted block or tail
+ms7200_drv_hdmi_rx.c	47	B0:9CB2	-	-	avi_it_content	hdmi_rx_phy.c:avi_it_content	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	48	B0:9D00	-	-	_audio_fifo_interrupt_get_status	hdmi_rx_phy.c:_audio_fifo_interrupt_get_status	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	49	B0:9D32	-	-	_hdmi_rx_pdec_interrupt_get_status	hdmi_rx_phy.c:_hdmi_rx_pdec_interrupt_get_status	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	50	B0:9D6E	-	-	_hdmi_rx_controller_hdcp_init	hdmi_rx_phy.c:_hdmi_rx_controller_hdcp_init	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	51	B0:9E4E	-	-	_audio_fifo_interrupt_get_status_ext	hdmi_rx_phy.c:_audio_fifo_interrupt_get_status_ext	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	52	B0:9E74	-	-	_hdmi_rx_pdec_interrupt_get_status_ext	hdmi_rx_phy.c:_hdmi_rx_pdec_interrupt_get_status_ext	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	53	B0:9F02	-	-	hdmi_rx_controller_mdt_syncvalid	hdmi_rx_phy.c:hdmi_rx_controller_mdt_syncvalid	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	54	B0:9F1B	-	-	mdt_get_sync_polarity	hdmi_rx_phy.c:mdt_get_sync_polarity	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	55	B0:9F73	-	-	_hdmi_rx_get_mdt_interrupt_status_ext	hdmi_rx_phy.c:_hdmi_rx_get_mdt_interrupt_status_ext	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	56	B0:9FAD	-	-	mdt_get_hfreq	mdt_get_hfreq.c:mdt_get_hfreq	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	57	B0:9FD1	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+ms7200_drv_hdmi_rx.c	58	B0:9FE7	-	-	_measure_into	hdmi_rx_phy.c:_measure_into	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	59	B0:A074	-	-	hdmi_rx_controller_dvidet	hdmi_rx_phy.c:hdmi_rx_controller_dvidet	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	60	B0:A081	-	-	hdmi_rx_audio_fifo_reset	hdmi_rx_audio_fifo_reset.c:hdmi_rx_audio_fifo_reset	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	61	B0:A0AC	-	-	hdmi_rx_video_fifo_reset	hdmi_rx_phy.c:hdmi_rx_video_fifo_reset	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	62	B0:A0BB	-	-	pdec_get_vic	hdmi_rx_status_regs.c:pdec_get_vic	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	63	B0:A0F9	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+ms7200_drv_hdmi_rx.c	64	B0:A130	-	-	pdec_get_clk_rpt	hdmi_rx_phy.c:pdec_get_clk_rpt	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	65	B0:A147	-	-	pdec_get_scan_info	video_status.c:pdec_get_scan_info	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	66	B0:A155	-	-	pdec_get_aspect_ratio	hdmi_rx_phy.c:pdec_get_aspect_ratio	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	67	B0:A177	-	-	pdec_get_color_space	hdmi_rx_phy.c:pdec_get_color_space	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	68	B0:A194	-	-	hdmi_status_get_color_depth	hdmi_status_get_color_depth.c:hdmi_status_get_color_depth	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	69	B0:A1AB	-	-	pdec_get_colorimetry	hdmi_rx_phy.c:pdec_get_colorimetry	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	70	B0:A1F0	-	-	pdec_get_video_format	hdmi_rx_phy.c:pdec_get_video_format	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	71	B0:A211	-	-	pdec_get_3D_structure	hdmi_rx_phy.c:pdec_get_3D_structure	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	72	B0:A260	-	-	pdec_get_4Kx2K_vic	pdec_get_4Kx2K_vic.c:pdec_get_4Kx2K_vic	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	73	B0:A288	-	-	pdec_get_audio_bits	hdmi_rx_phy.c:pdec_get_audio_bits	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	74	B0:A2A9	-	-	pdec_get_audio_channels	hdcp_data_enable.c:pdec_get_audio_channels	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	75	B0:A2B0	-	-	pdec_get_audio_speaker_locations	rx_mode_search.c:pdec_get_audio_speaker_locations	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	76	B0:A2B7	-	-	-	new	-	rewritten	-	GUESS	LX51 lifted block or tail
+ms7200_drv_hdmi_rx.c	77	B0:A2BE	-	-	_pdec_get_audio_sample_packet	pdec_get_4Kx2K_vic.c:_pdec_get_audio_sample_packet	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	78	B0:A334	-	-	phy_eqctrl1_write	hdmi_lane_reg2.c:phy_eqctrl1_write	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	79	B0:A3F8	-	-	-	new	-	modified	-	GUESS	LX51 lifted block or tail
+ms7200_drv_hdmi_rx.c	80	B0:A404	-	-	_mode_search	rx_mode_search.c:_mode_search	-	s-only	-	GUESS	link/00-place.tsv (EXACT)
+ms7200_drv_hdmi_rx.c	81	B0:A57B	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+ms7200_drv_hdmi_rx.c	82	B0:A9FA	-	-	-	new	-	modified	-	GUESS	LX51 lifted block or tail
+ms7200_drv_hdmi_rx.c	83	B0:ABE2	-	-	-	new	-	rewritten	-	GUESS	LX51 lifted block or tail
+ms7200_drv_hdmi_rx.c	84	B0:AD68	-	-	-	new	-	same	-	GUESS	LX51 lifted block or tail
+ms7200_drv_hdmi_rx.c	85	B0:AEE3	-	-	-	new	-	same	-	GUESS	LX51 lifted block or tail
+ms7200_drv_hdmi_rx.c	86	B0:AF04	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+ms7200_drv_hdmi_rx.c	87	B0:AF54	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+ms7200_drv_hdmi_rx.c	88	B0:AF89	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+ms7200_drv_hdmi_rx.c	89	B0:AFB4	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+ms7200_drv_hdmi_rx.c	90	B0:AFBF	-	-	-	new	-	same	-	GUESS	LX51 lifted block or tail
+ms7200_drv_hdmi_rx.c	91	B0:AFE5	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+ms7200_drv_hdmi_rx.c	92	B0:B07B	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+ms7200.c	0	B0:A55B	17	-	_hdmirx_init	new	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+ms7200.c	1	B0:A585	18	-	_hdmirx_hdcp_init	rx_reg32_bits.c:_hdmirx_hdcp_init	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200.c	2	B0:9A02	19	-	_hdmirx_interrupt_get_and_clear	audio_clock.c:_hdmirx_interrupt_get_and_clear	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200.c	3	B0:9E47	20	-	src_detected	gadget_stop_src_detect.c:src_detected	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200.c	4	B0:890C	21	B0:890C	hdmirx_input_clk_get	rx_status_sample.c:hdmirx_input_clk_get	EXACT	same	-	MEASURED	slot 21 folded wrapper at B0:890C
+ms7200.c	5	B0:9E87	22	B0:8DE0	_hdmirx_input_timing_get	new	-	s-only	-	GUESS	link/00-place.tsv (WEAK)
+ms7200.c	6	B0:8DCD	23	B0:894F	_hdmirx_input_infoframe_get	new	-	s-only	-	GUESS	link/00-place.tsv (WEAK)
+ms7200.c	7	B0:9EA6	24	-	hdmi_rx_get_audio_fifo_status	usb_state_reload.c:hdmi_rx_get_audio_fifo_status	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200.c	8	-	25	-	hdmirx_hpd_config	new	-	-	-	MEASURED	REMOVED BY THE LINKER, null slot 25
+ms7200.c	9	B0:A0D7	26	-	_hdmirx_video_config	audio_clock.c:_hdmirx_video_config	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200.c	10	B0:A0C2	27	-	_link_reapply	usb_isr.c:_link_reapply	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200.c	11	B0:992B	28	-	hdmirx_audio_config	audio_clock.c:hdmirx_audio_config	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+ms7200.c	12	B0:8318	-	-	src_detect_bit	rx_reg32_bits.c:src_detect_bit	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ms7200.c	13	B0:95C5	-	-	hdmi_rx_hdcp_encryption_enable	spi_xfer_hid_idle.c:hdmi_rx_hdcp_encryption_enable	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_tx_ddc.c	0	B0:93C3	29	-	_serial_master_timing_apply	new	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_tx_ddc.c	1	B0:A5DE	30	-	_serm_read16	hdmi_tx_ddc.c:_serm_read16	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_tx_ddc.c	2	B0:A647	31	-	_serm_write16_muxed	hdmi_tx_ddc.c:_serm_write16_muxed	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_tx_ddc.c	3	B0:A6DC	32	-	fd04_bit2_apply	hdmi_rx_status_regs.c:fd04_bit2_apply	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_tx_ddc.c	4	B0:95E7	33	-	hd_tx_shell_video_mute_enable	hdmi_tx_ddc.c:hd_tx_shell_video_mute_enable	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_tx_ddc.c	5	-	34	-	hd_tx_shell_null34	new	-	-	-	GUESS	REMOVED BY THE LINKER, null slot 34
+hdmi_tx_ddc.c	6	B0:95F1	35	-	hd_tx_shell_audio_mute_enable	hdmi_tx_ddc.c:hd_tx_shell_audio_mute_enable	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_tx_ddc.c	7	-	36	-	hd_tx_shell_null36	new	-	-	-	GUESS	REMOVED BY THE LINKER, null slot 36
+hdmi_tx_ddc.c	8	B0:9B96	37	-	hd_tx_stop	hdmi_input_regs.c:hd_tx_stop	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_tx_ddc.c	9	B0:9EFF	38	B0:82C0	_iec_fs_apply	new	-	same	-	GUESS	link/00-place.tsv (WEAK)
+hdmi_tx_ddc.c	10	B0:836C	39	-	_hdmi_mode_apply	hdmi_tx_ddc.c:_hdmi_mode_apply	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_tx_ddc.c	11	B0:A88F	40	-	fd02_fields_apply	serial_master_fields.c:fd02_fields_apply	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_tx_ddc.c	12	B0:9EB2	41	-	_csc_config	video_mode_apply.c:_csc_config	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_tx_ddc.c	13	B0:9E97	42	-	hd_tx_shell_hpd	hdmi_tx_ddc.c:hd_tx_shell_hpd	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_tx_ddc.c	14	B0:9619	43	-	_edid_read	hdmi_tx_ddc.c:_edid_read	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_tx_ddc.c	15	B0:8218	-	-	_hd_tx_shell_set_audio_mode	hdmi_tx_ddc.c:_hd_tx_shell_set_audio_mode	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_tx_ddc.c	16	B0:8276	-	-	hd_tx_shell_init	hdmi_tx_ddc.c:hd_tx_shell_init	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_tx_ddc.c	17	B0:82C0	-	-	_hd_tx_shell_set_audio_rate	hdmi_tx_ddc.c:_hd_tx_shell_set_audio_rate	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_tx_ddc.c	18	B0:8433	-	-	_hdmi_send_vendor_infoframe	hdmi_tx_ddc.c:_hdmi_send_vendor_infoframe	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_tx_ddc.c	19	B0:84CF	-	-	_hd_tx_shell_set_color_depth	hdmi_tx_ddc.c:_hd_tx_shell_set_color_depth	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_tx_ddc.c	20	B0:84F8	-	-	serial_master_mode_apply	hdmi_tx_ddc.c:serial_master_mode_apply	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_tx_ddc.c	21	B0:8519	-	-	hd_tx_shell_reset_enable	serial_master_fd01.c:hd_tx_shell_reset_enable	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_tx_ddc.c	22	B0:8530	-	-	_hdmi_send_audio_infoframe	new	EXACT	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_tx_ddc.c	23	B0:86EA	-	-	_hdmi_send_avi_infoframe	hdmi_tx_ddc.c:_hdmi_send_avi_infoframe	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_tx_ddc.c	24	B0:97C1	-	-	_cea_ext_parse	hdmi_tx_ddc.c:_cea_ext_parse	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_tx_ddc.c	25	B0:9BAD	-	-	_hdmi_vsdb_parse	hdmi_tx_ddc.c:_hdmi_vsdb_parse	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_tx_ddc.c	26	B0:9F98	-	-	_csc_code	swap_mode.c:_csc_code	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_tx_ddc.c	27	B0:A0FF	-	-	_edid_header_check	hdmi_tx_ddc.c:_edid_header_check	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_tx_ddc.c	28	B0:A2FB	-	-	stream_start	hdmi_input_regs.c:stream_start	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_tx_ddc.c	29	B0:A5A2	-	-	_reg_read	reg8_port.c:_reg_read	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_tx_ddc.c	30	B0:A5CB	-	-	serm_mode_select	hdmi_tx_ddc.c:serm_mode_select	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_tx_ddc.c	31	B0:A68E	-	-	_serm_write16	hdmi_tx_ddc.c:_serm_write16	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_tx_ddc.c	32	B0:A6E5	-	-	_hd_tx_phy_init	hdmi_tx_pll.c:_hd_tx_phy_init	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_tx_ddc.c	33	B0:A73B	-	-	_serm_pll_program	hdmi_tx_ddc.c:_serm_pll_program	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_tx_ddc.c	34	B0:A81C	-	-	hd_tx_shell_set_hd_out	hdmi_tx_ddc.c:hd_tx_shell_set_hd_out	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_tx_ddc.c	35	B0:A83A	-	-	_hd_tx_shell_set_color_space	hdmi_tx_ddc.c:_hd_tx_shell_set_color_space	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_tx_ddc.c	36	B0:A85F	-	-	_hd_tx_shell_set_audio_bits	hdmi_tx_ddc.c:_hd_tx_shell_set_audio_bits	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_tx_ddc.c	37	B0:A872	-	-	_hd_tx_shell_set_audio_channels	new	EXACT	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_tx_ddc.c	38	B0:A8B6	-	-	always_false	usb_event_ring.c:always_false	WEAK	s-only	-	GUESS	link/00-place.tsv (WEAK)
+hdmi_tx_ddc.c	39	B0:A8C0	-	-	_ddc_read	hdmi_tx_ddc.c:_ddc_read	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_tx_ddc.c	40	B0:A9FE	-	-	_ddc_read_seg	hdmi_tx_ddc.c:_ddc_read_seg	-	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_tx_ddc.c	41	B0:AB04	-	-	_edid_read_extensions	hdmi_tx_ddc.c:_edid_read_extensions	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_tx_ddc.c	42	B0:AC06	-	-	_edid_block_checksum_ok	hdmi_tx_ddc.c:_edid_block_checksum_ok	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_tx_ddc.c	43	B0:AC30	-	-	_edid_parse_descriptor	hdmi_tx_ddc.c:_edid_parse_descriptor	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_tx_ddc.c	44	B0:AD93	-	-	_edid_parse_descriptors	hdmi_tx_ddc.c:_edid_parse_descriptors	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_tx_ddc.c	45	B0:ADD4	-	-	_edid_max_mode	hdmi_tx_ddc.c:_edid_max_mode	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_tx_ddc.c	46	B0:AE9D	-	-	_hdmi_vic_scan	hdmi_tx_ddc.c:_hdmi_vic_scan	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input_regs.c	0	B0:A5A9	-	-	_xwrite	reg8_port.c:xwrite	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input_regs.c	1	B0:A5B0	-	-	_regModifyDirect	new	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+ram_1e8c.c	0	B1:A7F5	-	-	_out_timing_apply	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+video_out_timing.c	0	B1:AFD2	-	-	_brightness_apply	video_out_timing.c:_uvc_set_brightness	EXACT	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+video_out_timing.c	1	B1:B035	-	-	_hue_apply	video_out_timing.c:_set_hue	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+video_out_timing.c	2	B1:B799	-	-	_saturation_apply	video_out_timing.c:_set_saturation	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+video_out_timing.c	3	B1:D227	-	-	_contrast_apply	video_out_timing.c:_uvc_set_contrast	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_rx_eq.c	0	B1:97FB	-	-	_hdmi_rx_setup	hdmi_rx_setup.c:_hdmi_rx_setup	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_rx_eq.c	1	B1:9874	-	-	source_scan	hdmi_rx_eq.c:source_scan	EXACT	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_rx_eq.c	2	B1:98E2	-	-	f5ed_f5cf_enable	rx_f5ed_usb_reenum.c:f5ed_f5cf_enable	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_rx_eq.c	3	B1:AF1D	-	-	reg_f5c0_bit0	rx_f5c0_ready.c:reg_f5c0_bit0	-	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_rx_eq.c	4	B1:D04E	-	-	rx_eq_train	hdmi_rx_eq_train.c:rx_eq_train	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_rx_eq.c	5	B1:D104	-	-	rx_reset_pulse	hdmi_rx_eq.c:rx_reset_pulse	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_rx_eq.c	6	B1:D116	-	-	_rx_eq_set	payload_size_rx_eq.c:_rx_eq_set	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_rx_eq.c	7	B1:D12B	-	-	rx_eq_defaults	hdmi_rx_eq.c:rx_eq_defaults	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_rx_eq.c	8	B1:D16E	-	-	f5e0_probe	rx_f5e0_probe.c:f5e0_probe	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+mjpeg_encoder.c	0	B1:91EF	-	-	mjpeg_encoder_setup	new	-	s-only	-	GUESS	link/00-place.tsv (EXACT)
+mjpeg_encoder.c	1	B1:91F4	-	-	_mjpeg_encoder_init	mjpeg_encoder.c:mjpeg_encoder_setup	-	s-only	-	GUESS	link/00-place.tsv (EXACT)
+mjpeg_encoder.c	2	B1:D9B7	-	-	mjpeg_head_clear	mjpeg_encoder.c:mjpeg_head_clear	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+mjpeg_encoder.c	3	B1:D9EB	-	-	_mjpeg_slice_config	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+new_b1ab12.c	0	B1:BF68	44	-	_audio_in_rate_set	hdmi_rx_front.c:hdmi_rx_front_init	EXACT	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+new_b1ab12.c	1	B1:9F15	45	-	audio_mute_set	get_min_route.c:audio_mute_set	-	s-only	-	GUESS	link/00-place.tsv (EXACT)
+new_b1ab12.c	2	B1:D3A5	46	-	audio_mute_clear	frame_rate_mode.c:audio_mute_clear	-	s-only	-	GUESS	link/00-place.tsv (EXACT)
+new_b1ab12.c	3	B1:D3AD	47	-	audio_mute_get	spi_flash_probe.c:audio_mute_get	-	s-only	-	GUESS	link/00-place.tsv (EXACT)
+new_b1ab12.c	4	B1:C119	48	-	_audio_in_enable	hdmi_input.c:L?0431	EXACT	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+new_b1ab12.c	5	B1:C131	49	-	_audio_in_format_set	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+new_b1ab12.c	6	B1:D742	50	-	audio_out_apply	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+new_b1ab12.c	7	B1:D734	-	-	f00c_bit5_update	frame_rate_mode.c:f00c_bit5_update	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+new_b1ab12.c	8	B1:D817	-	-	_reg_modify	new	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+new_b1ab12.c	9	B1:D885	-	-	sharpness_set	get_min_route.c:f065_bit3_apply	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+paged_word_window.c	0	B1:C185	51	-	_winWordRead	paged_word_window.c:_winWordRead	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+paged_word_window.c	1	B1:BDC2	52	-	_winWordWrite	paged_word_window.c:_winWordWrite	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+paged_word_window.c	2	B1:97EC	-	C:7F4C	_win_page_set	paged_word_window.c:_win_page_set	-	s-only	-	GUESS	link/00-place.tsv (STUB)
+i2c_bitbang.c	0	B1:DB1F	53	-	_i2c_read_reg	new	EXACT	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+i2c_bitbang.c	1	B1:DAEB	54	-	_i2c_write_reg	i2c_bitbang.c:_i2c_write_reg	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+i2c_bitbang.c	2	B1:DA4F	-	-	i2c_bus_clear	new	EXACT	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+i2c_bitbang.c	3	B1:DA90	-	-	_i2c_send_byte	i2c_bitbang.c:_i2c_send_byte	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+i2c_bitbang.c	4	B1:DB46	-	-	i2c_bb_start	i2c_bitbang.c:i2c_bb_start	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+i2c_bitbang.c	5	B1:DB52	-	-	_i2c_recv_byte	new	EXACT	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+i2c_bitbang.c	6	B1:DB96	-	-	i2c_bb_stop	i2c_bitbang.c:i2c_bb_stop	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+lut_pad_spi_init_b1.c	0	B1:B743	55	B1:E678	spi_flash_init_api	new	WEAK	s-only	-	GUESS	link/00-place.tsv (WEAK)
+lut_pad_spi_init_b1.c	1	B1:B746	56	-	_flash_read_api	new	EXACT	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+lut_pad_spi_init_b1.c	2	B1:B75C	57	-	_flash_write_api	new	EXACT	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+lut_pad_spi_init_b1.c	3	B1:C585	58	B1:C509	_flash_erase_api	new	-	s-only	-	GUESS	link/00-place.tsv (WEAK)
+lut_pad_spi_init_b1.c	4	B1:DBBE	59	-	_spi_flash_cfg_init	new	-	s-only	-	GUESS	link/00-place.tsv (EXACT)
+lut_pad_spi_init_b1.c	5	B1:DBBC	60	B1:DA4F	i2c_bus_clear_api	new	-	s-only	-	GUESS	link/00-place.tsv (WEAK)
+lut_pad_spi_init_b1.c	6	B1:DBE4	61	-	timers_start	new	WEAK	rewritten	-	GUESS	link/00-place.tsv (WEAK)
+lut_pad_spi_init_b1.c	7	B1:DBEA	62	-	spi_flash_size_bytes	usb_event_ring.c:spi_flash_size_bytes	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+lut_pad_spi_init_b1.c	8	B1:D9C0	-	-	_lut128_load	lut_pad_spi_init.c:_lut128_load	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+spi_master.c	0	B1:A418	-	-	_spi_flash_exchange	spi_master.c:_spi_flash_exchange	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+spi_master.c	1	B1:C5EF	-	-	_spi_flash_read	spi_master.c:_spi_flash_read	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+spi_master.c	2	B1:C6C2	-	-	spi_read_byte	regbank_base.c:spi_read_byte	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+spi_master.c	3	B1:C719	-	-	_spi_flash_stream	spi_master.c:_spi_flash_stream	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+spi_master.c	4	B1:CFDD	-	-	_spi_xfer_byte	spi_xfer_hid_idle.c:_spi_xfer_byte	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+spi_nor_flash.c	0	B1:C509	63	-	_flash_erase_sector_checked	spi_nor_flash.c:_flash_erase_sector_checked	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+spi_nor_flash.c	1	B1:A5E5	64	-	_flash_erase_block_checked	spi_nor_flash.c:_flash_erase_block_checked	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+spi_nor_flash.c	2	B1:A562	65	-	flash_erase_chip_checked	spi_nor_flash.c:flash_erase_chip_checked	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+spi_nor_flash.c	3	B1:B654	66	-	_spi_read	spi_nor_flash.c:_spi_read	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+spi_nor_flash.c	4	B1:B685	67	-	_flash_write	spi_nor_flash.c:_flash_write	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+spi_nor_flash.c	5	B1:DC5E	68	-	_flash_read_if_any	spi_nor_flash.c:_flash_read_if_any	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+spi_nor_flash.c	6	B1:A4E6	-	-	flash_write_enable	spi_nor_flash.c:flash_write_enable	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+spi_nor_flash.c	7	B1:A50A	-	-	flash_cs_release	spi_nor_flash.c:flash_cs_release	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+spi_nor_flash.c	8	B1:A50D	-	-	_flash_read	spi_nor_flash.c:_flash_read	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+spi_nor_flash.c	9	B1:A5B6	-	-	_flash_erase_chip	spi_nor_flash.c:_flash_erase_chip	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+spi_nor_flash.c	10	B1:A686	-	-	_flash_page_program	spi_nor_flash.c:_flash_page_program	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+spi_nor_flash.c	11	B1:A6E5	-	-	_flash_erase_block	spi_nor_flash.c:_flash_erase_block	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+spi_nor_flash.c	12	B1:A746	-	-	spi_cs_low	spi_nor_flash.c:spi_cs_low	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+spi_nor_flash.c	13	B1:A749	-	-	_flash_read_status	spi_nor_flash.c:_flash_read_status	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+spi_nor_flash.c	14	B1:C4B8	-	-	_flash_erase_sector	spi_nor_flash.c:_flash_erase_sector	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+spi_nor_flash.c	15	B1:C591	-	-	spi_flash_read_id	spi_nor_flash.c:spi_flash_read_id	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+spi_nor_flash.c	16	B1:C773	-	-	_flash_read_to_usbram	spi_nor_flash.c:_flash_read_to_usbram	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+pixel_clock_pll.c	0	B1:DC7C	69	-	_cpu_clock_set	cpu_clock.c:_cpu_clock_set	EXACT	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+pixel_clock_pll.c	1	B1:9039	-	-	_pixel_pll_program	pixel_clock_pll.c:_pixel_pll_program	EXACT	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+pixel_clock_pll.c	2	B1:9663	-	-	_fracpll_enable	fracpll_enable.c:fracpll_enable	EXACT	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+pixel_clock_pll.c	3	B1:BFE5	-	-	_pll_fixed_program	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+pixel_clock_pll.c	4	B1:D8EF	-	-	_fracpll_band_set	pixel_clock_pll.c:_fracpll_band_set	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+pixel_clock_pll.c	5	B1:D981	-	-	pixclk_wait_ready	link_status_wait.c:pixclk_wait_ready	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	0	B1:9907	70	-	_hdmi_input_start	hdmi_input.c:_hdmi_input_start	-	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	1	B1:D5F5	71	-	_audio_in_route	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	2	B1:BED7	72	-	_audio_path_apply	audio_serial_port.c:_audio_serial_port_apply	EXACT	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	3	B1:B26F	73	-	_usb_desc_stage	hdmi_input.c:usb_desc_stage	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	4	B1:DCD9	74	C:0016	intr_resume	new	WEAK	s-only	-	GUESS	link/00-place.tsv (WEAK)
+hdmi_input.c	5	B1:AEF3	75	-	video_output_halt	new	-	s-only	-	GUESS	link/00-place.tsv (WEAK)
+hdmi_input.c	6	B1:C15E	76	-	video_output_resume	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	7	B1:DCDC	77	B1:9F15	hook_state_off	new	-	s-only	-	GUESS	link/00-place.tsv (WEAK)
+hdmi_input.c	8	B1:D3AB	78	B1:D3A5	hook_flag_on	new	-	rewritten	-	GUESS	link/00-place.tsv (WEAK)
+hdmi_input.c	9	B1:AAE1	79	-	frame_rate_apply	hdmi_input.c:frame_rate_apply	-	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	10	B1:CFE7	80	-	_hdcp_keys_set	hdmi_input.c:_hdcp_keys_set	EXACT	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	11	B1:DD0E	81	-	_edid_install	hdmi_input.c:_edid_install	EXACT	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	12	B1:B067	82	-	pixclk_monitor	hdmi_input.c:pixclk_monitor	-	modified	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	13	B1:99A3	83	-	input_state_task	hdmi_input.c:input_state_task	-	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	14	B1:80FD	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	15	B1:8104	-	-	win_path_nv12_init	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	16	B1:81F5	-	-	hdmi_rx_front_init	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	17	B1:82A2	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	18	B1:832F	-	-	win_path_direct_mjpeg_init	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	19	B1:853B	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	20	B1:8587	-	-	win_path_slow_init	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	21	B1:860C	-	-	win_path_scaler_init	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	22	B1:86A8	-	-	_frame_rate_mode	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	23	B1:8753	-	-	win_path_bypass_init	new	-	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	24	B1:876D	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	25	B1:877D	-	-	-	new	-	modified	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	26	B1:87C5	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	27	B1:87C9	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	28	B1:884B	-	-	scaler_window_apply	hdmi_input.c:scaler_window_apply	-	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	29	B1:8B3D	-	-	otg_update_wait	new	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	30	B1:8B6D	-	-	_video_path_select	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	31	B1:8DEF	-	-	_timing_differs	hdmi_input.c:_timing_differs	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	32	B1:8F40	-	-	_win_in_stride_set	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	33	B1:8FFB	-	-	win_en_set	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	34	B1:9007	-	-	win_pll2_rearm	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	35	B1:9029	-	-	win_b7_set	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	36	B1:91DB	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	37	B1:91EC	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	38	B1:95DB	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	39	B1:95E3	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	40	B1:95E7	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	41	B1:95EB	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	42	B1:95EF	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	43	B1:95F3	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	44	B1:95F7	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	45	B1:9600	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	46	B1:960C	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	47	B1:9610	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	48	B1:9614	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	49	B1:9618	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	50	B1:961C	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	51	B1:9631	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	52	B1:963A	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	53	B1:9640	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	54	B1:9641	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	55	B1:9651	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	56	B1:96DD	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	57	B1:96E1	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	58	B1:96F2	-	-	capture_release	ep_num_fracpll.c:fracpll_pulse_on	-	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	59	B1:97BA	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	60	B1:97CC	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	61	B1:97D5	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	62	B1:9999	-	-	video_mute_set	scaler_f6e9_flag.c:video_mute_set	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	63	B1:9F4F	-	-	_edid_patch_image	hdmi_input.c:_edid_patch_image	-	modified	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	64	B1:A368	-	-	-	new	-	same	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	65	B1:A36F	-	-	-	new	-	same	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	66	B1:A381	-	-	-	new	-	rewritten	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	67	B1:A3FB	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	68	B1:A414	-	-	-	new	-	modified	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	69	B1:A504	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	70	B1:A599	-	-	-	new	-	rewritten	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	71	B1:A7DB	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	72	B1:A7DF	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	73	B1:A99C	-	-	direct_mjpeg_vtotal_adjust	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	74	B1:AAB6	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	75	B1:AABE	-	-	_f664_set	new	-	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	76	B1:AE8A	-	-	rx_interlace_set	hdmi_rx_front.c:rx_interlace_set	EXACT	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	77	B1:AE93	-	-	fc85_bit1_apply	new	-	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	78	B1:AEA4	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	79	B1:AEC8	-	-	output_recycle	output_recycle.c:L?0002	EXACT	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	80	B1:AF00	-	-	f660_bit0_apply	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	81	B1:AF0A	-	-	video_output_mute	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	82	B1:AF16	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	83	B1:AF33	-	-	video_status_get	video_status.c:video_status_get	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	84	B1:AF45	-	-	video_out_reapply	hdmi_input.c:L?0417	EXACT	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	85	B1:AF52	-	-	video_path_reapply	new	EXACT	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	86	B1:AF97	-	-	_video_mute_byte	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	87	B1:AF9F	-	-	-	new	-	modified	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	88	B1:B02E	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	89	B1:B168	-	-	_ram_block_digits	hdmi_input.c:_ram_block_digits	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	90	B1:B237	-	-	-	new	-	same	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	91	B1:B240	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	92	B1:B244	-	-	-	new	-	rewritten	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	93	B1:B55A	-	-	_win_out_stride_set	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	94	B1:B5FB	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	95	B1:B77A	-	-	-	new	-	rewritten	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	96	B1:B7DB	-	B1:B799	_video_saturation_set	new	-	s-only	-	GUESS	link/00-place.tsv (WEAK)
+hdmi_input.c	97	B1:B7DD	-	B1:B035	_video_hue_set	new	-	s-only	-	GUESS	link/00-place.tsv (WEAK)
+hdmi_input.c	98	B1:B7EA	-	-	_scaler_ratio_set	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	99	B1:B93A	-	-	s2_h_scale_enable	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	100	B1:B95B	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	101	B1:B974	-	-	_scaler_decim_set	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	102	B1:BA53	-	-	_scaler_set_size	scaler_size.c:_scaler_set_size	EXACT	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	103	B1:BB16	-	-	_s2_in_size_set	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	104	B1:BB3B	-	-	_s2_out_size_set	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	105	B1:BB60	-	-	_s2_scale_ratio_set	hdmi_input.c:L?0539	EXACT	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	106	B1:BBA7	-	-	s2_defaults	new	EXACT	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	107	B1:BBB9	-	-	s2_v_scale_enable	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	108	B1:BBC9	-	-	scaler_picture_defaults	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	109	B1:BBCE	-	-	_scaler_picture_init	new	-	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	110	B1:BBDC	-	-	_fcba_low_set	new	-	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	111	B1:BBF5	-	-	picture_proc_defaults	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	112	B1:BC09	-	-	chroma_stage4_enable	new	-	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	113	B1:BC19	-	-	_s2_sizes_mode_set	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	114	B1:BCA6	-	-	bandwidth_high_check	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	115	B1:BD74	-	-	out_fmt_bit2_set	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	116	B1:BD82	-	-	out_fmt_bit1_clear	new	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	117	B1:BD92	-	-	luma_stage0_enable	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	118	B1:BDA2	-	-	luma_stage4_enable	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	119	B1:BDB2	-	-	chroma_stage0_enable	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	120	B1:BE48	-	-	_out_format_apply	new	EXACT	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	121	B1:BE63	-	-	_out_f637_low_set	new	-	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	122	B1:BE6E	-	-	_out_format_set	pixel_clock_pll.c:_pll_gate	EXACT	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	123	B1:BF4F	-	-	audio_f025_init	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	124	B1:BFC9	-	-	_ddc_f065_bit4_set	hdmi_input.c:_ddc_f065_bit4_set	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	125	B1:BFD9	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	126	B1:C089	-	-	-	new	-	same	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	127	B1:C0A4	-	-	audio_clk_block_init	streamer_window.c:audio_clk_block_init	-	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	128	B1:C179	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	129	B1:C1FD	-	-	edid_task	hdmi_input.c:edid_task	-	modified	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	130	B1:C349	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	131	B1:C356	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	132	B1:C3A6	-	-	-	new	-	same	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	133	B1:C3C4	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	134	B1:C3E0	-	-	-	new	-	rewritten	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	135	B1:C447	-	-	_win_buf_end_set	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	136	B1:C824	-	-	_cta_block_filter	hdmi_input.c:_cta_block_filter	-	modified	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	137	B1:CE99	-	-	-	new	-	same	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	138	B1:CEE3	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	139	B1:CF01	-	-	-	new	-	same	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	140	B1:CF9E	-	-	-	new	-	s-only	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	141	B1:D194	-	-	_input_colour_format_apply	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	142	B1:D211	-	-	in_format_enable	in_format_enable.c:in_format_enable	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	143	B1:D2AB	-	-	_otg_htotal_set	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	144	B1:D2B4	-	-	_otg_vtotal_set	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	145	B1:D2BD	-	-	_otg_hsync_set	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	146	B1:D2C6	-	-	scaler_differ_check	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	147	B1:D39C	-	-	_otg_vsync_set	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	148	B1:D3B3	-	-	_mix3_mode_apply	f0a0_mode.c:_mix3_mode_apply	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	149	B1:D423	-	-	_audio_mix_apply	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	150	B1:D429	-	-	_mix3_route_apply	new	-	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	151	B1:D45A	-	-	_audio_out_route	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	152	B1:D47A	-	-	_audio_pad_route	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	153	B1:D5AF	-	-	_audio_i2s_route	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	154	B1:D6A8	-	-	audio_serial_port_init	new	EXACT	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	155	B1:D813	-	-	-	new	-	modified	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	156	B1:D83D	-	-	_otg_win2_hstart_set	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	157	B1:D846	-	-	_otg_win2_hend_set	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	158	B1:D84F	-	-	_otg_win2_vstart_set	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	159	B1:D858	-	-	_otg_win2_vend_set	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	160	B1:D861	-	-	_otg_win1_hstart_set	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	161	B1:D86A	-	-	_otg_win1_hend_set	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	162	B1:D873	-	-	_otg_win1_vstart_set	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	163	B1:D87C	-	-	_otg_win1_vend_set	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	164	B1:D893	-	-	win_interlace_set	new	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	165	B1:D8B6	-	-	_video_path_hw_init	new	EXACT	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	166	B1:DA46	-	-	f600_bit0_set	block_enable_bit0.c:f600_bit0_set	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	167	B1:DC9A	-	-	audio_pads_init	hdmi_input.c:capture_restart	EXACT	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	168	B1:DCDF	-	-	sys_default_hdmi_video_config	hdmi_input.c:sys_default_hdmi_video_config	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	169	B1:DCF5	-	-	sys_default_hdmi_vendor_specific_config	hdmi_input.c:sys_default_hdmi_vendor_specific_config	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	170	B1:DD01	-	-	sys_default_hdmi_audio_config	hdmi_input.c:sys_default_hdmi_audio_config	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+hdmi_input.c	171	B1:DEC5	-	-	-	new	-	rewritten	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	172	B1:DF6F	-	-	-	new	-	modified	-	GUESS	LX51 lifted block or tail
+hdmi_input.c	173	-	-	-	_video_brightness_set	new	-	s-only	-	GUESS	unslotted folded wrapper into B1:AFD2
+hdmi_input.c	174	-	-	-	_video_contrast_set	new	-	s-only	-	GUESS	unslotted folded wrapper into B1:D227
+housekeeping_and_timer0_b1.c	0	B1:C7D9	84	-	housekeeping_pass	housekeeping_and_timer0.c:housekeeping_pass	EXACT	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+osd_fill_b1.c	0	B1:DD3B	85	-	_osd_sdram_fill	new	-	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+video_out_timing_api.c	0	B1:D289	86	B1:AFD2	_uvc_set_brightness	new	-	same	-	GUESS	link/00-place.tsv (WEAK)
+video_out_timing_api.c	1	B1:D268	87	B1:D227	_uvc_set_contrast	new	-	s-only	-	GUESS	link/00-place.tsv (WEAK)
+video_out_timing_api.c	2	B1:B7DF	88	B1:B7DB	_set_saturation	new	-	s-only	-	GUESS	link/00-place.tsv (WEAK)
+video_out_timing_api.c	3	B1:B7E1	89	B1:B7DD	_set_hue	new	-	s-only	-	GUESS	link/00-place.tsv (WEAK)
+video_out_timing_api.c	4	B1:DE0D	90	C:7339	usb_event_api	new	-	same	-	GUESS	link/00-place.tsv (WEAK)
+video_out_timing_api.c	5	B1:DE10	91	C:0216	hd_tx_hpd_api	new	WEAK	same	-	GUESS	link/00-place.tsv (WEAK)
+video_out_timing_api.c	6	B1:B529	92	-	_pin_mux_select	pin_mux_select.c:_pin_mux_select	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+reg_modify.c	0	B1:87A9	93	-	_regModify	reg_modify.c:_regModify	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+reg_modify.c	1	B1:80F4	94	-	_regSetBits	frame_rate_mode.c:_regSetBits	EXACT	s-only	-	GUESS	link/00-place.tsv (EXACT)
+reg_modify.c	2	B1:86A4	95	-	_regClearBits	vector_gap_routines.c:_regClearBits	WEAK	s-only	-	GUESS	link/00-place.tsv (WEAK)
+reg_modify.c	3	B1:8781	96	-	_regModifyBool	reg_modify_bool.c:_regModifyBool	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+reg_modify.c	4	B1:AEF7	-	-	rx_f5c0_bit0_set	block_enable_bit0.c:rx_f5c0_bit0_set	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+reg_modify.c	5	B1:D8E6	-	-	rx_f500_bit0_set	block_enable_bit0.c:rx_f500_bit0_set	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+video_mode_table.c	0	B1:8F77	-	-	_mode_lookup	video_mode_table.c:_mode_lookup	EXACT	modified	-	GUESS	link/00-place.tsv (EXACT)
+video_mode_table.c	1	B1:BC56	-	-	_mode_not_in_table	new	EXACT	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+reg32_port.c	0	B1:804B	97	-	_win_write	reg32_port.c:_win_write	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+reg32_port.c	1	B1:8092	98	-	_reg_modify32	reg32_port.c:_reg_modify32	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+reg32_port.c	2	B1:DE67	99	-	_reg_set_bits32	reg32_port.c:_reg_set_bits32	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+reg32_port.c	3	B1:8816	100	-	_reg_clear_bits32	reg32_port.c:_reg_clear_bits32	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+reg32_port.c	4	B1:87FF	101	-	_reg_modify_bool32	reg32_port.c:_reg_modify_bool32	EXACT	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+reg32_port.c	5	B1:9EBA	102	-	_read32	reg32_port.c:_read32	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+reg32_port.c	6	B1:8000	103	-	_write32	reg32_port.c:_write32	EXACT	rewritten	-	GUESS	link/00-place.tsv (EXACT)
+reg32_port.c	7	B1:DE13	-	-	_win_read	reg32_port.c:_win_read	EXACT	same	-	GUESS	link/00-place.tsv (EXACT)
+INIT.obj	0	C:002D	-	-	INIT	-	-	startup	-	MEASURED	target.py runtime extent
+C51L.LIB	0	C:00AD	-	-	?C?SLDIV	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	1	C:00E3	-	-	-	-	-	runtime	-	MEASURED	00-library.tsv inside ?C?SLDIV
+C51L.LIB	2	C:137C	-	-	-	-	-	runtime	-	MEASURED	00-library.tsv inside ?C?COPY_LOOPS
+C51L.LIB	3	C:13B0	-	-	?C?COPY	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	4	C:13D6	-	-	?C?CLDPTR	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	5	C:13EF	-	-	?C?CLDOPTR	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	6	C:141C	-	-	?C?CILDOPTR	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	7	C:144F	-	-	?C?CSTPTR	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	8	C:1461	-	-	?C?CSTOPTR	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	9	C:1483	-	-	?C?IMUL	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	10	C:1495	-	-	?C?UIDIV	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	11	C:14EA	-	-	?C?IILDX	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	12	C:1500	-	-	?C?ILDIX	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	13	C:1516	-	-	?C?ILDPTR	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	14	C:1541	-	-	?C?ILDOPTR	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	15	C:1579	-	-	?C?IILDOPTR	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	16	C:15C6	-	-	?C?ISTPTR	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	17	C:15E5	-	-	?C?ISTOPTR	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	18	C:1612	-	-	?C?LMUL	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	19	C:1661	-	-	-	-	-	runtime	-	MEASURED	00-library.tsv inside ?C?LMUL
+C51L.LIB	20	C:169D	-	-	?C?ULDIV	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	21	C:172F	-	-	?C?LNOT	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	22	C:173C	-	-	?C?SLCMP	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	23	C:1752	-	-	?C?ULCMP	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	24	C:1763	-	-	?C?ULSHR	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	25	C:1776	-	-	?C?LSHL	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	26	C:1789	-	-	?C?LLDPTR	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	27	C:17A9	-	-	?C?LLDOPTR	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	28	C:17D9	-	-	?C?LSTPTR	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	29	C:17F3	-	-	?C?LSTOPTR	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	30	C:1817	-	-	?C?LLDIDATA	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	31	C:1823	-	-	?C?LLDCODE	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	32	C:1833	-	-	?C?LLDOPTR0	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	33	C:1898	-	-	?C?LSTIDATA	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	34	C:18A4	-	-	?C?LSTXDATA	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	35	C:18B0	-	-	?C?LSTKXDATA	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	36	C:18C7	-	-	?C?LSTKMOVX	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	37	C:18E1	-	-	?C?LSTKPTR	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	38	C:18FB	-	-	?C?LSTKOPTR	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	39	C:191F	-	-	?C?OFFXADD	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	40	C:192B	-	-	?C?PLDPTR	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	41	C:194B	-	-	?C?PSTPTR	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	42	C:199A	-	-	?C?PLDOPTR	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	43	C:19CA	-	-	?C?PSTOPTR	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	44	C:1A23	-	-	?C?CCASE	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	45	C:1A49	-	-	?C?ICASE	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	46	C:1A76	-	-	?C?LCASE	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	47	C:1AB0	-	-	?C?ICALL	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	48	C:1AB6	-	-	?C?LIMUL	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	49	C:1AE3	-	-	?C?MEMSET	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	50	C:1B0F	-	-	?C?LLDXDATA	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	51	C:1B1B	-	-	?C?LLDPDATA	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	52	C:1B27	-	-	?C?LLDIDATA0	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	53	C:1B34	-	-	?C?LLDXDATA0	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	54	C:1B40	-	-	?C?LLDPDATA0	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	55	C:1B4D	-	-	?C?LLDCODE0	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	56	C:1B5D	-	-	?C?LSTPDATA	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	57	C:1B69	-	-	?C?LSTKIDATA	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	58	C:1B82	-	-	?C?LSTKPDATA	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	59	C:1B9B	-	-	?C?PLDIDATA	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	60	C:1BA4	-	-	?C?PSTIDATA	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	61	C:1BAD	-	-	?C?PLDXDATA	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	62	C:1BB6	-	-	?C?PSTXDATA	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	63	C:1BBF	-	-	?C?PLDPDATA	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	64	C:1BC8	-	-	?C?PSTPDATA	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	65	C:1BD1	-	-	?C?PLDCODE	-	-	runtime	-	MEASURED	00-library.tsv
+C51L.LIB	66	C:2265	-	-	_abs	c51lib_abs.c:_abs	-	same	-	MEASURED	00-library.tsv

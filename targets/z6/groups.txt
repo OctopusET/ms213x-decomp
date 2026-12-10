@@ -1,0 +1,56 @@
+# z6 (MS2131S_ZNXC006) LX51 input objects in command file order.
+# Checked by tools/s8modcheck --target z6.
+area	object	tag	init	dirs	test	note
+COMMON	L51_BANK.obj	MEASURED	-	A51 install L51_BANK.A51 V2.22, ?B_MODE 4, SWITCHn MOV 0FFH,#n	-	-
+COMMON	ram_118d.c	GUESS	-	LARGE C51VER(952)	M3: s8initcmp DATA/XDATA bases without it	data only, 1 B XDATA and 1 B DATA ahead of main.c (SP=0x58)
+COMMON	main.c	GUESS	-	-	F1 rotation: _dev_cfg_defaults first in main.c puts it at C:2814	first code COMMON object; owns Block A ?CO?MAIN C:034D-12DF (3987 B)
+COMMON	usb_app.c	GUESS	0-22	-	M3/M8: s8initcmp records 0-22 at exact addresses	Guermok 38 B strings relocate ?XD?USB_APP to X:1DA0-1E9F; rec 22 X:1DA5=0x14
+COMMON	uvc_uac_requests.c	GUESS	23	-	M3/M8: s8initcmp record 23 at X:1124	-
+COMMON	dwc3_gadget.c	GUESS	-	-	M8: link alone vs merged	-
+COMMON	usb_device_ctrl.c	GUESS	24	-	M3/M8: s8initcmp record 24 at X:1ECE	-
+COMMON	usb_globals.c	GUESS	25-47	LARGE C51VER(952)	M3: s8initcmp records 25-47 as one run	data only
+COMMON	vendor_cmd_channel.c	GUESS	48-51	-	M3/M8: s8initcmp records 48-51	-
+COMMON	usb_ep0_control.c	GUESS	52-53	-	M3/M8: s8initcmp records 52-53	-
+COMMON	uvc_vs_probe.c	GUESS	-	-	M8: link alone vs merged	-
+COMMON	usb_uvc_stream.c	GUESS	-	-	M8: link alone vs merged	-
+COMMON	dwc3_core.c	GUESS	-	-	M8: link alone vs merged	-
+COMMON	usb_isr.c	GUESS	-	-	M8: link alone vs merged	-
+COMMON	housekeeping_and_timer0.c	GUESS	54-61	-	M3/M8: s8initcmp records 54-61 (rec 56 D:0051 logo_tmr0, rec 61 X:1027)	-
+COMMON	ram_1c82.c	GUESS	62-69	-	M3/M8: s8initcmp records 62-69	-
+COMMON	osd_logo.c	GUESS	70-73	-	M3/M8: s8initcmp records 70-73 (BIT 0x1D, X:28E8, X:28E3, X:28E4)	V3b no-signal Logo / OSD renderer (COMMON + D: overflow)
+COMMON	sfr_reg_window.c	GUESS	-	-	M8: link alone vs merged	-
+COMMON	ram_1e85.c	GUESS	74-75	LARGE C51VER(952)	M3/M8: s8initcmp records 74-75	data only
+COMMON	cpu_clock.c	GUESS	-	-	M8: link alone vs merged	-
+COMMON	vendor_cmd_unknown.c	GUESS	-	-	M8: link alone vs merged	-
+COMMON	lut_pad_spi_init.c	GUESS	-	-	M8: link alone vs merged	-
+COMMON	removed_callers.c	GUESS	-	CODE LARGE OPTIMIZE(9,SPEED) OBJECTADVANCED C51VER(952)	M8: null slots 25, 34, 36	null-slot callers for Bank 0 slots 25, 34, 36
+COMMON	STARTUP.obj	MEASURED	-	A51 install STARTUP.A51, #if 0 -> #if 1	-	-
+BANK0	ms7200_drv_hdmi_rx.c	MEASURED	-	-	-	slots 0-16 MEASURED, V9.52
+BANK0	ms7200.c	MEASURED	76	-	-	slots 17-28 MEASURED; rec 76 X:1ECF
+BANK0	hdmi_tx_ddc.c	GUESS	77-78	-	M8: slots 29-43 one run, recs 77-78	V9.60.7.0
+BANK0	hdmi_input_regs.c	GUESS	-	-	F7: _regModifyDirect	-
+BANK1	ram_1e8c.c	GUESS	79-80	-	M3/M8: s8initcmp records 79-80	X:1189-118C vo_hactive/vo_htotal; ?CO?RAM_1E8C at C:27E3
+BANK1	video_out_timing.c	GUESS	81-100	-	M3/M8: s8initcmp records 81-100	X:10C3-10D6 gains
+BANK1	ram_1e90.c	GUESS	101-103	LARGE C51VER(952)	M3/M8: s8initcmp records 101-103	data only
+BANK1	hdmi_rx_eq.c	GUESS	104-107	-	M3/M8: s8initcmp records 104-107	-
+BANK1	ram_1ea4.c	GUESS	108	LARGE C51VER(952)	M3/M8: s8initcmp record 108	data only
+BANK1	mjpeg_encoder.c	GUESS	109-110	-	M3/M8: s8initcmp records 109-110	-
+BANK1	ram_1e9b.c	GUESS	111-113	LARGE C51VER(952)	M3/M8: s8initcmp records 111-113	data only
+BANK1	uvc_controls.c	GUESS	-	LARGE C51VER(952)	M3: ?DT?UVC_CONTROLS at vendor-anchored D:0x30	data only
+BANK1	i2c_dly.c	GUESS	114	LARGE C51VER(952)	M3: s8initcmp record 114 at DATA 0x2D (1 B)	data only; split from uvc_controls.c for D:0x2D placement
+BANK1	new_b1ab12.c	GUESS	-	-	M8: slots 44-50	aud_mute_req shadow at X:1ED0
+BANK1	paged_word_window.c	GUESS	-	-	M8: slots 51-52	-
+BANK1	i2c_bitbang.c	GUESS	-	-	M8: slots 53-54	-
+BANK1	lut_pad_spi_init_b1.c	GUESS	-	-	M8: slots 55-62 (new slot 59 spi_flash_cfg_init)	-
+BANK1	spi_master.c	GUESS	-	-	M8: link alone vs merged	-
+BANK1	spi_nor_flash.c	GUESS	-	-	M8: slots 63-68	-
+BANK1	pixel_clock_pll.c	GUESS	-	-	M8: slot 69	-
+BANK1	hdmi_input.c	GUESS	115-177	-	M3/M8: slots 70-83, s8initcmp records 115-177	?XD?HDMI_INPUT X:2000-28E0 (2273 B)
+BANK1	housekeeping_and_timer0_b1.c	GUESS	-	-	M8: slot 84	-
+BANK1	osd_fill_b1.c	GUESS	-	-	M8: slot 85 osd_sdram_fill	SDRAM solid-fill DMA engine 0xF120..0xF12A
+BANK1	video_out_timing_api.c	GUESS	-	-	M8: slots 86-92	-
+BANK1	reg_modify.c	GUESS	-	-	M8: slots 93-96	-
+BANK1	video_mode_table.c	GUESS	-	-	M8: 1 B CONST diff at C:25EC	-
+BANK1	reg32_port.c	GUESS	-	-	M8: slots 97-103	-
+COMMON	INIT.obj	MEASURED	-	A51 install INIT.A51 unchanged; last, its 00 ends ?C_INITSEG	-	-
+COMMON	C51L.LIB	MEASURED	-	library C51L.LIB of the install (00-library.tsv)	-	-

@@ -1,0 +1,785 @@
+# Members of the objects of groups.txt in definition order. Written by
+# work/scratch/s8/step6/build.py. Tab separated:
+#   object  groups.txt object
+#   n       definition order in the object, from 0: the row order
+#   addr    C:, B0:, B1: or D: (window) address; '-' for a function REMOVED BY THE LINKER
+#   slot    interbank table slot, '-' none
+#   jump    target of a one jump member (2 or 3 byte LJMP, AJMP, SJMP); its own address for
+#           a wrapper LX51 folded into its callee; '-' none
+#   name    the oracle's name (work/decomp/b31s/00-place.tsv, or a call it binds: the
+#           bound address, a jump stub included, not the body behind it; or where the
+#           inventory has another name or none), else a src/ms2131s row's
+#           (work/link/b31s/00-place.tsv), else the inventory's, else '-';
+#           the inventory's label 'C51 runtime' gives way to 00-library.tsv's row name
+#           at that address, else '-' (a piece inside a row, or in L51_BANK)
+#   origin  MS2131 file:function, 'new' (S only), 'new?' (its inventory name is placed
+#           elsewhere), '-' (install code)
+#   oracle  work/decomp/b31s/00-place.tsv verdict, '-' not placed
+#   inv     s3/s-inventory class (same, modified, rewritten, s-only, runtime, startup;
+#           slot-block: a slot target the inventory counted as a block, s4 ftab)
+#   cc      compiler a discriminator needs: 952 (V9.52) or 961 (V9.60.7.0), '-' either
+#   tag     MEASURED, READ or GUESS: the evidence for this member's object
+#   why     the rule that put it here
+object	n	addr	slot	jump	name	origin	oracle	inv	cc	tag	why
+L51_BANK.obj	0	C:010A	-	-	-	-	-	runtime	-	READ	target.py L51_BANK extent
+L51_BANK.obj	1	C:00F1	-	-	L51_BANK	-	-	startup	-	MEASURED	target.py runtime extents
+L51_BANK.obj	2	C:0100	-	-	L51_BANK	-	-	startup	-	MEASURED	target.py runtime extents
+main.c	0	C:2851	-	-	_dev_cfg_defaults	main.c:_dev_cfg_defaults	-	modified	-	GUESS	s4 C_main R4: whole MS2131 file main.c one object; first definition by the F1 rule
+main.c	1	C:2FFD	-	-	_dev_cfg_alt_set	new	-	s-only	-	GUESS	Page 1 seed alignment after _dev_cfg_defaults (step 10 round 7 part M9-2); name: src/ms2131s main.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+main.c	2	C:30D6	-	-	board_init	new	-	s-only	-	GUESS	s4 C_main R5: all 1 same area callers in main.c; name: src/ms2131s main.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+main.c	3	C:30F2	-	-	main	main.c:main	-	modified	-	GUESS	s4 C_main R4: whole MS2131 file main.c one object
+main.c	4	C:3425	-	-	codec_init	new	-	s-only	-	GUESS	s4 C_main R5: all 1 same area callers in main.c; name: src/ms2131s main.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+main.c	5	C:3437	-	-	-	new	-	s-only	-	GUESS	s4 C_main R5: all 1 same area callers in main.c
+main.c	6	C:6296	-	-	-	new	-	s-only	-	GUESS	s4 C_main R5: all 1 same area callers in main.c
+main.c	7	C:7373	-	-	-	new	-	s-only	-	GUESS	s4 C_main R5: all 1 same area callers in main.c
+main.c	8	D:E003	-	-	-	new	-	s-only	-	GUESS	s4 C_main R5: all 1 same area callers in main.c
+usb_app.c	0	C:3806	-	-	plug_detect_poll	usb_app.c:plug_detect_poll	-	modified	-	GUESS	s4 C_usb_app R4: whole MS2131 file usb_app.c one object
+usb_app.c	1	C:3845	-	-	status_led_poll	new	-	s-only	-	GUESS	here by its data: usb_app.c's records 13, 14 and 15 (0x1028, 0x21.5, 0x21.6); EXACT there (step 10 round 4 part D4); name: src/ms2131s usb_app.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+usb_app.c	2	C:38B0	-	-	stream_state_sync	usb_app.c:stream_state_sync	-	rewritten	-	GUESS	here by its data: the one reader of usb_app.c's records 19-21, 0x1029..0x102B (s4/modules initmod_b31s.tsv); MS2131 usb_app.c's
+usb_app.c	3	C:398B	-	-	mode_key_poll	new	-	s-only	-	GUESS	here by its data: usb_app.c's records 16 to 18 (0x21.7, 0x22.0, 0x22.1); EXACT there (step 10 round 4 part D4); name: src/ms2131s usb_app.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+usb_app.c	4	C:39B2	-	-	mode_save	new	-	s-only	-	GUESS	R5: its one caller mode_key_poll C:398B (ACALL at C:39AF), in the run C:3806..C:3B30; name: src/ms2131s usb_app.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+usb_app.c	5	C:3A6E	-	-	-	new	-	s-only	-	GUESS	an LX51 block of the mode log functions C:39B2..C:3B21 (the sector address 0x19000)
+usb_app.c	6	C:3A85	-	-	mode_log_valid	new	-	s-only	-	GUESS	the mode log's check, with C:39B2 and C:3ACA in the run C:3806..C:3B30 (GUESS; main calls it); name: src/ms2131s usb_app.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+usb_app.c	7	C:3ACA	-	-	mode_load	new	-	s-only	-	GUESS	the mode log's reader, with C:39B2 in the run C:3806..C:3B30 (GUESS; main calls it); name: src/ms2131s usb_app.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+usb_app.c	8	C:3B19	-	-	-	new	-	s-only	-	GUESS	C:3ACA's tail (its pin mux restore)
+uvc_uac_requests.c	0	C:3FF7	-	-	hdcp_default_keys	new	-	s-only	-	GUESS	Page 3 seed alignment before uvc_pu_set_cur (step 10 round 7 part M9-2); name: src/ms2131s uvc_uac_requests.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+uvc_uac_requests.c	1	C:400A	-	-	uvc_pu_set_cur	uvc_uac_requests.c:uvc_pu_set_cur	EXACT	same	-	GUESS	s4 C_uvc_uac_requests R4: whole MS2131 file uvc_uac_requests.c one object
+uvc_uac_requests.c	2	C:40B2	-	-	uvc_vc_get_cur	uvc_uac_requests.c:uvc_vc_get_cur	EXACT	same	-	GUESS	s4 C_uvc_uac_requests R4: whole MS2131 file uvc_uac_requests.c one object
+uvc_uac_requests.c	3	C:45BF	-	-	uac_get_cur	uvc_uac_requests.c:uac_get_cur	EXACT	same	-	GUESS	s4 C_uvc_uac_requests R4: whole MS2131 file uvc_uac_requests.c one object
+uvc_uac_requests.c	4	C:5001	-	-	vc_get_min	uvc_uac_requests.c:vc_get_min	EXACT	same	-	GUESS	s4 C_uvc_uac_requests R4: whole MS2131 file uvc_uac_requests.c one object
+uvc_uac_requests.c	5	C:51A2	-	-	uac_get_res	uvc_uac_requests.c:uac_get_res	EXACT	same	-	GUESS	s4 C_uvc_uac_requests R4: whole MS2131 file uvc_uac_requests.c one object
+uvc_uac_requests.c	6	C:5231	-	-	uac_get_max	usb_ep0_control.c:uac_get_max	EXACT	same	-	GUESS	s4 C_uvc_uac_requests R4 on its attribution uvc_uac_requests.c:ac_get_max (oracle:EXACT:36); origin now usb_ep0_control.c:uac_get_max: s4's object kept
+uvc_uac_requests.c	7	C:56A6	-	-	uac_set_cur	uvc_uac_requests.c:uac_set_cur	EXACT	same	-	GUESS	s4 C_uvc_uac_requests R4: whole MS2131 file uvc_uac_requests.c one object
+uvc_uac_requests.c	8	C:580B	-	-	vc_get_res	uvc_uac_requests.c:vc_get_res	EXACT	same	-	GUESS	s4 C_uvc_uac_requests R4: whole MS2131 file uvc_uac_requests.c one object
+uvc_uac_requests.c	9	C:584E	-	-	uvc_vc_get_info	uvc_uac_requests.c:uvc_vc_get_info	EXACT	same	-	GUESS	s4 C_uvc_uac_requests R4: whole MS2131 file uvc_uac_requests.c one object
+uvc_uac_requests.c	10	C:58A7	-	-	vc_get_len	uvc_uac_requests.c:vc_get_len	EXACT	same	-	GUESS	s4 C_uvc_uac_requests R4: whole MS2131 file uvc_uac_requests.c one object
+uvc_uac_requests.c	11	C:58F2	-	-	uvc_pu_get_def	uvc_uac_requests.c:uvc_pu_get_def	EXACT	same	-	GUESS	s4 C_uvc_uac_requests R4: whole MS2131 file uvc_uac_requests.c one object
+uvc_uac_requests.c	12	C:5940	-	-	ac_get_min	uvc_uac_requests.c:ac_get_min	EXACT	same	-	GUESS	s4 C_uvc_uac_requests R4: whole MS2131 file uvc_uac_requests.c one object
+uvc_uac_requests.c	13	C:7DD4	-	-	-	uvc_uac_requests.c:L?0179	-	modified	-	GUESS	s4 C_uvc_uac_requests R4: whole MS2131 file uvc_uac_requests.c one object
+dwc3_gadget.c	0	C:47E9	-	-	_ep_stop_active_transfer	get_min_route.c:_ep_stop_active_transfer	EXACT	same	-	GUESS	s4 C_dwc3_gadget R5: all 1 same area callees in dwc3_gadget.c
+dwc3_gadget.c	1	C:686A	-	-	_dwc3_gadget_ep_get_transfer_index	dwc3_gadget.c:_dwc3_gadget_ep_get_transfer_index	EXACT	same	-	GUESS	s4 C_dwc3_gadget R4: whole MS2131 file dwc3_gadget.c one object
+dwc3_gadget.c	2	C:6B25	-	-	_dwc3_gadget_dctl_write_safe	dwc3_gadget.c:_dwc3_gadget_dctl_write_safe	EXACT	same	-	GUESS	s4 C_dwc3_gadget R4: whole MS2131 file dwc3_gadget.c one object
+dwc3_gadget.c	3	C:2CDB	-	-	_dwc3_send_gadget_ep_cmd	dwc3_gadget.c:_dwc3_send_gadget_ep_cmd	EXACT	same	-	GUESS	s4 C_dwc3_gadget R4: whole MS2131 file dwc3_gadget.c one object
+dwc3_gadget.c	4	C:4F49	-	-	___dwc3_gadget_ep_set_halt	dwc3_gadget.c:___dwc3_gadget_ep_set_halt	EXACT	same	-	GUESS	s4 C_dwc3_gadget R4: whole MS2131 file dwc3_gadget.c one object
+dwc3_gadget.c	5	C:692E	-	-	_dwc3_send_clear_stall_ep_cmd	dwc3_gadget.c:_dwc3_send_clear_stall_ep_cmd	EXACT	same	-	GUESS	s4 C_dwc3_gadget R4: whole MS2131 file dwc3_gadget.c one object
+dwc3_gadget.c	6	C:68A7	-	-	_dwc3_gadget_set_xfer_resource	dwc3_gadget.c:_dwc3_gadget_set_xfer_resource	EXACT	same	-	GUESS	s4 C_dwc3_gadget R4: whole MS2131 file dwc3_gadget.c one object
+dwc3_gadget.c	7	C:68D8	-	-	_dwc3_gadget_start_config	dwc3_gadget.c:_dwc3_gadget_start_config	EXACT	same	-	GUESS	s4 C_dwc3_gadget R4: whole MS2131 file dwc3_gadget.c one object
+dwc3_gadget.c	8	C:2B03	-	-	_dwc3_gadget_set_ep_config	dwc3_gadget.c:_dwc3_gadget_set_ep_config	EXACT	same	952	GUESS	s4 C_dwc3_gadget R4: whole MS2131 file dwc3_gadget.c one object
+dwc3_gadget.c	9	C:4695	-	-	-	new?	-	modified	-	GUESS	s4 C_dwc3_gadget kept, no rule decides: same area callers in dwc3_gadget.c, usb_ep0_control.c (GUESS); inventory name _dwc3_stop_active_transfer is placed at C:469B
+dwc3_gadget.c	10	C:469B	-	-	_dwc3_stop_active_transfer	dwc3_gadget.c:_dwc3_stop_active_transfer	EXACT	same	-	GUESS	s4 C_dwc3_gadget R4: whole MS2131 file dwc3_gadget.c one object
+dwc3_gadget.c	11	C:480B	-	-	___dwc3_gadget_ep_disable	dwc3_gadget.c:___dwc3_gadget_ep_disable	EXACT	same	-	GUESS	s4 C_dwc3_gadget R4: whole MS2131 file dwc3_gadget.c one object
+dwc3_gadget.c	12	C:2958	-	-	___dwc3_gadget_ep_enable	dwc3_gadget.c:___dwc3_gadget_ep_enable	EXACT	same	-	GUESS	s4 C_dwc3_gadget R4: whole MS2131 file dwc3_gadget.c one object
+dwc3_gadget.c	13	C:62B0	-	-	_dwc3_gadget_ep_set_desc	dwc3_gadget.c:_dwc3_gadget_ep_set_desc	EXACT	same	-	GUESS	s4 C_dwc3_gadget R4: whole MS2131 file dwc3_gadget.c one object
+dwc3_gadget.c	14	C:621D	-	-	_dwc3_gadget_init_control_endpoint	dwc3_gadget.c:_dwc3_gadget_init_control_endpoint	EXACT	same	-	GUESS	s4 C_dwc3_gadget R4: whole MS2131 file dwc3_gadget.c one object
+dwc3_gadget.c	15	C:6053	-	-	_dwc3_gadget_init_in_out_endpoint	dwc3_gadget.c:_dwc3_gadget_init_in_out_endpoint	-	modified	-	GUESS	s4 C_dwc3_gadget R4: whole MS2131 file dwc3_gadget.c one object
+dwc3_gadget.c	16	C:619F	-	-	_dwc3_gadget_init_endpoint	dwc3_gadget.c:_dwc3_gadget_init_endpoint	EXACT	same	-	GUESS	s4 C_dwc3_gadget R4: whole MS2131 file dwc3_gadget.c one object
+dwc3_gadget.c	17	C:3C3C	-	-	___dwc3_prepare_one_trb	dwc3_gadget.c:___dwc3_prepare_one_trb	EXACT	same	-	GUESS	s4 C_dwc3_gadget R4: whole MS2131 file dwc3_gadget.c one object
+dwc3_gadget.c	18	C:676B	-	-	___dwc3_gadget_kick_transfer	dwc3_gadget.c:___dwc3_gadget_kick_transfer	EXACT	same	-	GUESS	s4 C_dwc3_gadget R4: whole MS2131 file dwc3_gadget.c one object
+dwc3_gadget.c	19	C:5B9A	-	-	_dwc3_gadget_run_stop	dwc3_gadget.c:_dwc3_gadget_run_stop	EXACT	modified	-	GUESS	s4 C_dwc3_gadget R4: whole MS2131 file dwc3_gadget.c one object; entry C:5BA0, 6 bytes entry code
+dwc3_gadget.c	20	C:6A9C	-	-	dwc3_gadget_reset_interrupt	dwc3_gadget.c:dwc3_gadget_reset_interrupt	-	modified	-	GUESS	s4 C_dwc3_gadget R4: whole MS2131 file dwc3_gadget.c one object
+dwc3_gadget.c	21	C:5CE8	-	-	__dwc3_gadget_start	dwc3_gadget.c:__dwc3_gadget_start	EXACT	modified	-	GUESS	s4 C_dwc3_gadget R4: whole MS2131 file dwc3_gadget.c one object
+dwc3_gadget.c	22	C:3F61	-	-	dwc3_gadget_set_speed	dwc3_gadget.c:dwc3_gadget_set_speed	EXACT	same	-	GUESS	s4 C_dwc3_gadget R4: whole MS2131 file dwc3_gadget.c one object
+dwc3_gadget.c	23	C:6988	-	-	dwc3_clear_stall_all_ep	dwc3_gadget.c:dwc3_clear_stall_all_ep	EXACT	same	-	GUESS	s4 C_dwc3_gadget R4: whole MS2131 file dwc3_gadget.c one object
+dwc3_gadget.c	24	C:5E50	-	-	_dwc3_gadget_init_endpoints	dwc3_gadget.c:_dwc3_gadget_init_endpoints	EXACT	same	-	GUESS	s4 C_dwc3_gadget R4: whole MS2131 file dwc3_gadget.c one object
+dwc3_gadget.c	25	C:5E23	-	-	dwc3_gadget_init	dwc3_gadget.c:dwc3_gadget_init	EXACT	same	-	GUESS	s4 C_dwc3_gadget R4: whole MS2131 file dwc3_gadget.c one object
+dwc3_gadget.c	26	C:5D58	-	-	dwc3_gadget_enable_irq	dwc3_gadget.c:dwc3_gadget_enable_irq	EXACT	same	-	GUESS	s4 C_dwc3_gadget R5: all 1 same area callers in dwc3_gadget.c
+dwc3_gadget.c	27	C:2941	-	-	-	new	-	s-only	-	GUESS	s4 C_dwc3_gadget R5: all 1 same area callers in dwc3_gadget.c
+dwc3_gadget.c	28	C:37A7	-	-	-	new	-	s-only	-	GUESS	s4 C_dwc3_gadget R5: all 1 same area callers in dwc3_gadget.c
+dwc3_gadget.c	29	C:4F35	-	-	-	new	-	s-only	-	GUESS	s4 C_dwc3_gadget R5: all 1 same area callers in dwc3_gadget.c
+dwc3_gadget.c	30	C:5522	-	-	-	dwc3_gadget.c:L?0397	-	rewritten	-	GUESS	s4 C_dwc3_gadget R5: weak name dwc3_gadget.c
+dwc3_gadget.c	31	C:5A0D	-	-	-	new	-	s-only	-	GUESS	s4 C_dwc3_gadget R5: all 1 same area callers in dwc3_gadget.c
+dwc3_gadget.c	32	C:5D79	-	-	-	dwc3_gadget.c:L?0394	-	same	-	GUESS	s4 C_dwc3_gadget R5: all 1 same area callers in dwc3_gadget.c
+dwc3_gadget.c	33	C:5E82	-	-	-	new	-	s-only	-	GUESS	s4 C_dwc3_gadget R5: all 1 same area callers in dwc3_gadget.c
+dwc3_gadget.c	34	C:6291	-	-	-	dwc3_gadget.c:L?0462	-	modified	-	GUESS	s4 C_dwc3_gadget R5: all 1 same area callers in dwc3_gadget.c
+dwc3_gadget.c	35	C:62E4	-	-	-	new	-	s-only	-	GUESS	s4 C_dwc3_gadget R5: all 1 same area callers in dwc3_gadget.c
+dwc3_gadget.c	36	C:62E7	-	-	-	dwc3_gadget.c:L?0524	-	modified	-	GUESS	s4 C_dwc3_gadget R5: all 1 same area callers in dwc3_gadget.c
+dwc3_gadget.c	37	C:688F	-	-	-	dwc3_gadget.c:L?0497	-	modified	-	GUESS	s4 C_dwc3_gadget R5: all 1 same area callers in dwc3_gadget.c
+dwc3_gadget.c	38	C:69DB	-	-	-	dwc3_gadget.c:L?0419	-	modified	-	GUESS	s4 C_dwc3_gadget R5: all 1 same area callers in dwc3_gadget.c
+dwc3_gadget.c	39	C:6C66	-	-	-	new	-	s-only	-	GUESS	s4 C_dwc3_gadget R5: all 1 same area callers in dwc3_gadget.c
+dwc3_gadget.c	40	C:7DC8	-	-	-	new	-	s-only	-	GUESS	s4 C_dwc3_gadget R5: all 1 same area callers in dwc3_gadget.c
+dwc3_gadget.c	41	C:7E4D	-	-	-	new	-	s-only	-	GUESS	s4 C_dwc3_gadget R5: all 1 same area callers in dwc3_gadget.c
+dwc3_gadget.c	42	C:7E53	-	-	-	new	-	s-only	-	GUESS	s4 C_dwc3_gadget R5: all 1 same area callers in dwc3_gadget.c
+dwc3_gadget.c	43	C:7E67	-	-	-	new	-	s-only	-	GUESS	s4 C_dwc3_gadget R5: all 1 same area callers in dwc3_gadget.c
+dwc3_gadget.c	44	C:7E76	-	-	-	dwc3_gadget.c:L?0453	-	modified	-	GUESS	s4 C_dwc3_gadget R5: all 1 same area callers in dwc3_gadget.c
+dwc3_gadget.c	45	C:7EBB	-	-	-	dwc3_gadget.c:L?0394	-	same	-	GUESS	s4 C_dwc3_gadget R5: all 1 same area callers in dwc3_gadget.c
+dwc3_gadget.c	46	C:7F00	-	-	-	new	-	s-only	-	GUESS	s4 C_dwc3_gadget R5: all 1 same area callers in dwc3_gadget.c
+dwc3_gadget.c	47	C:7FBB	-	-	-	dwc3_gadget.c:L?0494	-	modified	-	GUESS	s4 C_dwc3_gadget R5: all 1 same area callers in dwc3_gadget.c
+dwc3_gadget.c	48	D:DE06	-	-	-	new	-	s-only	-	GUESS	s4 C_dwc3_gadget R5: all 1 same area callers in dwc3_gadget.c
+dwc3_gadget.c	49	D:DEAD	-	-	-	new	-	s-only	-	GUESS	s4 C_dwc3_gadget R5: all 1 same area callers in dwc3_gadget.c
+dwc3_gadget.c	50	D:DF59	-	-	-	new	-	s-only	-	GUESS	s4 C_dwc3_gadget R5: all 1 same area callers in dwc3_gadget.c
+dwc3_gadget.c	51	D:DF7D	-	-	-	new	-	s-only	-	GUESS	s4 C_dwc3_gadget R5: all 1 same area callers in dwc3_gadget.c
+dwc3_gadget.c	52	D:DF86	-	-	-	new	-	s-only	-	GUESS	s4 C_dwc3_gadget R5: all 1 same area callers in dwc3_gadget.c
+dwc3_gadget.c	53	D:DFA1	-	-	-	new	-	s-only	-	GUESS	s4 C_dwc3_gadget R5: all 1 same area callers in dwc3_gadget.c
+dwc3_gadget.c	54	D:DFAA	-	-	-	dwc3_gadget.c:L?0359	-	modified	-	GUESS	s4 C_dwc3_gadget R5: all 1 same area callers in dwc3_gadget.c
+dwc3_gadget.c	55	C:7D8F	-	-	-	new	-	s-only	-	GUESS	LX51 block; drops empty placeholder-only object new_c7d8f.c (step 10 round 6 part M8-1)
+dwc3_gadget.c	56	D:DF03	-	-	-	new	-	s-only	-	GUESS	LX51 block in overflow window; drops empty placeholder-only object new_cbdf03.c (step 10 round 6 part M8-1)
+dwc3_gadget.c	57	C:5E8A	-	-	dwc3_gadget_conndone_interrupt	dwc3_gadget.c:dwc3_gadget_conndone_interrupt	-	modified	-	GUESS	s4 C_dwc3_gadget R4: whole MS2131 file dwc3_gadget.c one object
+dwc3_gadget.c	58	C:6B57	-	-	dwc3_gadget_interrupt	dwc3_devt_dispatch.c:dwc3_gadget_interrupt	EXACT	same	-	GUESS	F12 merge from dwc3_devt_dispatch.c (step 10 round 6 part M8-3)
+dwc3_gadget.c	59	C:6BA7	-	-	_ep_usb_number	ep_num_fracpll.c:_ep_usb_number	EXACT	same	-	GUESS	F12 merge from ep_num_fracpll.c (step 10 round 6 part M8-3)
+dwc3_gadget.c	60	C:000E	-	-	nop_handler	nop_handler.c:nop_handler	WEAK	startup	-	GUESS	F12 merge from nop_handler.c (step 10 round 6 part M8-3)
+dwc3_gadget.c	61	C:73A3	-	-	_streamer_sfr_mode	streamer_window.c:_streamer_sfr_mode	CONST	modified	-	GUESS	F12 merge from streamer_window.c (step 10 round 6 part M8-3)
+dwc3_gadget.c	62	C:6006	-	-	_trb_pool_base	regbank_base.c:_trb_pool_base	EXACT	same	-	GUESS	F12 merge _trb_pool_base from regbank_base.c (step 10 round 6 part M8-3)
+usb_device_ctrl.c	0	C:6DF1	-	-	_usb_ep_slot	usb_ep_slot.c:_usb_ep_slot	EXACT	same	-	GUESS	F12 merge from usb_ep_slot.c ahead of _dwc3_wIndex_to_dep, dropping usb_device_ctrl.reg (step 10 round 6 part M8-3)
+usb_device_ctrl.c	1	C:4799	-	-	_dwc3_wIndex_to_dep	usb_device_ctrl.c:_dwc3_wIndex_to_dep	EXACT	same	-	GUESS	s4 C_usb_device_ctrl R4: whole MS2131 file usb_device_ctrl.c one object
+usb_device_ctrl.c	2	C:646F	-	-	-	new?	-	modified	-	GUESS	s4 C_usb_device_ctrl R5: all 1 same area callers in usb_device_ctrl.c; inventory name _dwc3_ep0_start_trans is placed at C:6476
+usb_device_ctrl.c	3	C:6476	-	-	_dwc3_ep0_start_trans	usb_device_ctrl.c:_dwc3_ep0_start_trans	EXACT	same	-	GUESS	s4 C_usb_device_ctrl R4: whole MS2131 file usb_device_ctrl.c one object
+usb_device_ctrl.c	4	C:64E9	-	-	_dwc3_ep0_prepare_one_trb	usb_device_ctrl.c:_dwc3_ep0_prepare_one_trb	EXACT	same	-	GUESS	s4 C_usb_device_ctrl R4: whole MS2131 file usb_device_ctrl.c one object
+usb_device_ctrl.c	5	C:6582	-	-	_dwc3_ep0_start_control_status	usb_device_ctrl.c:_dwc3_ep0_start_control_status	EXACT	same	-	GUESS	s4 C_usb_device_ctrl R4: whole MS2131 file usb_device_ctrl.c one object
+usb_device_ctrl.c	6	C:5DAB	-	-	dwc3_ep0_out_start	usb_device_ctrl.c:dwc3_ep0_out_start	EXACT	same	-	GUESS	s4 C_usb_device_ctrl R4: whole MS2131 file usb_device_ctrl.c one object
+usb_device_ctrl.c	7	C:639D	-	-	ep0_vendor_mode_request	usb_device_ctrl.c:ep0_vendor_mode_request	-	rewritten	-	GUESS	s4 C_usb_device_ctrl R5: all 1 same area callers in usb_device_ctrl.c
+usb_device_ctrl.c	8	C:3EE9	-	-	_dwc3_gadget_set_test_mode	usb_device_ctrl.c:_dwc3_gadget_set_test_mode	EXACT	same	-	GUESS	s4 C_usb_device_ctrl R4: whole MS2131 file usb_device_ctrl.c one object
+usb_device_ctrl.c	9	C:6EFE	-	-	_dwc3_ep0_handle_test	usb_device_ctrl.c:_dwc3_ep0_handle_test	EXACT	same	-	GUESS	s4 C_usb_device_ctrl R4: whole MS2131 file usb_device_ctrl.c one object
+usb_device_ctrl.c	10	C:6E5D	-	-	_dwc3_ep0_handle_u1	usb_device_ctrl.c:_dwc3_ep0_handle_u1	EXACT	same	-	GUESS	s4 C_usb_device_ctrl R5: all 1 same area callers in usb_device_ctrl.c
+usb_device_ctrl.c	11	C:6FA2	-	-	_dwc3_ep0_handle_u2	usb_device_ctrl.c:_dwc3_ep0_handle_u2	EXACT	same	-	GUESS	s4 C_usb_device_ctrl R4: whole MS2131 file usb_device_ctrl.c one object
+usb_device_ctrl.c	12	C:45EF	-	-	_dwc3_ep0_handle_status	usb_device_ctrl.c:_dwc3_ep0_handle_status	EXACT	same	-	GUESS	s4 C_usb_device_ctrl R4: whole MS2131 file usb_device_ctrl.c one object
+usb_device_ctrl.c	13	C:6344	-	-	_dwc3_ep0_handle_endpoint	usb_device_ctrl.c:_dwc3_ep0_handle_endpoint	EXACT	same	-	GUESS	s4 C_usb_device_ctrl R4: whole MS2131 file usb_device_ctrl.c one object
+usb_device_ctrl.c	14	C:6E8C	-	-	_dwc3_ep0_handle_device	usb_device_ctrl.c:_dwc3_ep0_handle_device	EXACT	same	952	GUESS	s4 C_usb_device_ctrl R4: whole MS2131 file usb_device_ctrl.c one object
+usb_device_ctrl.c	15	C:62A0	-	-	_dwc3_ep0_handle_intf	usb_device_ctrl.c:_dwc3_ep0_handle_intf	EXACT	same	-	GUESS	s4 C_usb_device_ctrl R4: whole MS2131 file usb_device_ctrl.c one object
+usb_device_ctrl.c	16	C:62ED	-	-	_dwc3_ep0_handle_feature	usb_device_ctrl.c:_dwc3_ep0_handle_feature	EXACT	same	-	GUESS	s4 C_usb_device_ctrl R4: whole MS2131 file usb_device_ctrl.c one object
+usb_device_ctrl.c	17	C:6743	-	-	dwc3_ep0_xfernotready	usb_device_ctrl.c:dwc3_ep0_xfernotready	EXACT	same	-	GUESS	s4 C_usb_device_ctrl R5: all 1 same area callers in usb_device_ctrl.c
+usb_device_ctrl.c	18	C:65C8	-	-	dwc3_ep0_inspect_setup	usb_device_ctrl.c:dwc3_ep0_inspect_setup	EXACT	same	-	GUESS	s4 C_usb_device_ctrl R4: whole MS2131 file usb_device_ctrl.c one object
+usb_device_ctrl.c	19	C:6632	-	-	dwc3_ep0_complete_data	usb_device_ctrl.c:dwc3_ep0_complete_data	-	modified	-	GUESS	s4 C_usb_device_ctrl R4: whole MS2131 file usb_device_ctrl.c one object
+usb_device_ctrl.c	20	C:5DF1	-	-	dwc3_ep0_complete_status	usb_device_ctrl.c:dwc3_ep0_complete_status	-	modified	-	GUESS	s4 C_usb_device_ctrl R4: whole MS2131 file usb_device_ctrl.c one object
+usb_device_ctrl.c	21	C:664C	-	-	dwc3_ep0_xfer_complete	usb_device_ctrl.c:dwc3_ep0_xfer_complete	-	modified	-	GUESS	s4 C_usb_device_ctrl R4: whole MS2131 file usb_device_ctrl.c one object
+usb_device_ctrl.c	22	C:667E	-	-	dwc3_ep0_interrupt	usb_device_ctrl.c:dwc3_ep0_interrupt	EXACT	same	-	GUESS	s4 C_usb_device_ctrl R4: whole MS2131 file usb_device_ctrl.c one object
+usb_device_ctrl.c	23	C:30A5	-	-	-	usb_device_ctrl.c:L?0157	-	same	-	GUESS	s4 C_usb_device_ctrl R5: weak name usb_device_ctrl.c
+usb_device_ctrl.c	24	C:64E0	-	-	-	usb_device_ctrl.c:L?0147	-	same	-	GUESS	s4 C_usb_device_ctrl R5: all 1 same area callers in usb_device_ctrl.c
+usb_device_ctrl.c	25	C:7DCB	-	-	-	dwc3_gadget.c:L?0425	-	modified	-	GUESS	s4 C_usb_device_ctrl R5: all 1 same area callers in usb_device_ctrl.c
+usb_device_ctrl.c	26	C:7EA2	-	-	-	new	-	s-only	-	GUESS	s4 C_usb_device_ctrl R5: all 1 same area callers in usb_device_ctrl.c
+usb_device_ctrl.c	27	D:DE8A	-	-	-	new	-	s-only	-	GUESS	s4 C_usb_device_ctrl R5: all 1 same area callers in usb_device_ctrl.c
+usb_device_ctrl.c	28	C:5DD3	-	-	dwc3_ep0_stall_and_restart	usb_device_ctrl.c:dwc3_ep0_stall_and_restart	EXACT	-	-	GUESS	R4: usb_device_ctrl.c, s4's R1-R4 object of usb_device_ctrl.c in COMMON
+usb_device_ctrl.c	29	C:6446	-	-	_ep0_data_stage_submit	usb_device_ctrl.c:_ep0_data_stage_submit	EXACT	-	-	GUESS	R4: usb_device_ctrl.c, s4's R1-R4 object of usb_device_ctrl.c in COMMON
+usb_device_ctrl.c	30	C:7434	-	-	usb_setup_fetch	usb_setup_fetch.c:usb_setup_fetch	EXACT	same	-	GUESS	F12 merge from usb_setup_fetch.c (step 10 round 6 part M8-3)
+vendor_cmd_channel.c	0	C:2EBE	-	-	-	vendor_cmd_channel.c:L?0174	-	modified	-	GUESS	s4 C_vendor_cmd_channel R4: whole MS2131 file vendor_cmd_channel.c one object
+vendor_cmd_channel.c	1	C:3B31	-	-	flash_read_stream	vendor_cmd_channel.c:flash_read_stream	EXACT	same	-	GUESS	s4 C_vendor_cmd_channel R4: whole MS2131 file vendor_cmd_channel.c one object
+vendor_cmd_channel.c	2	C:3BD8	-	-	-	vendor_cmd_channel.c:L?0174	-	rewritten	-	GUESS	s4 C_vendor_cmd_channel R4: whole MS2131 file vendor_cmd_channel.c one object
+vendor_cmd_channel.c	3	C:47CF	-	-	ep0_send_status	vendor_cmd_channel.c:ep0_send_status	EXACT	-	-	GUESS	R4: vendor_cmd_channel.c, s4's R1-R4 object of vendor_cmd_channel.c in COMMON
+vendor_cmd_channel.c	4	C:493F	-	-	vendor_cmd_exec	vendor_cmd_channel.c:vendor_cmd_exec	-	modified	-	GUESS	s4 C_vendor_cmd_channel R4: whole MS2131 file vendor_cmd_channel.c one object
+vendor_cmd_channel.c	5	C:4E3E	-	-	-	vendor_cmd_channel.c:L?0201	-	modified	-	GUESS	s4 C_vendor_cmd_channel R5: all 1 same area callers in vendor_cmd_channel.c
+vendor_cmd_channel.c	6	C:4E58	-	-	_sdram_write	new	-	s-only	-	GUESS	s4 C_vendor_cmd_channel R5: all 1 same area callers in vendor_cmd_channel.c; name: src/ms2131s vendor_cmd_channel.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+vendor_cmd_channel.c	7	C:4E9F	-	-	_sdram_read	new	-	s-only	-	GUESS	R5: its one caller hid_feature_in C:5286 (LCALL at C:52AB and the blocks C:5555, C:5560), next to its twin sdram_write C:4E58; s4's R5 took the caller for hid_class_request; name: src/ms2131s vendor_cmd_channel.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+vendor_cmd_channel.c	8	C:5286	-	-	hid_feature_in	vendor_cmd_channel.c:hid_feature_in	-	-	-	GUESS	src/ms2131s row vendor_cmd_channel.c (work/link/b31s/00-place.tsv, EXACT) at no function of the inventory or place table; R4: own MS2131 file
+vendor_cmd_channel.c	9	C:5399	-	-	hid_feature_out	vendor_cmd_channel.c:hid_feature_out	-	rewritten	-	GUESS	s4 C_vendor_cmd_channel R4: whole MS2131 file vendor_cmd_channel.c one object
+vendor_cmd_channel.c	10	C:54B1	-	-	_portb_write_block_4000	new?	-	modified	-	GUESS	R5: its one caller hid_feature_in C:5286 (ACALL at C:52F4, C:5337 and the block C:5506); s4's R5 took the caller for hid_class_request; inventory name _portb_write_block is placed at C:455F; name: src/ms2131s vendor_cmd_channel.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+vendor_cmd_channel.c	11	C:54D5	-	-	-	new?	-	modified	-	GUESS	s4 C_vendor_cmd_channel R5: all 1 same area callers in vendor_cmd_channel.c; inventory name _portb_read_block_0 is placed at C:54D9
+vendor_cmd_channel.c	12	C:54D9	-	-	_portb_read_block_0	sfr_reg_window.c:_portb_read_block_0	EXACT	modified	-	GUESS	s4 C_vendor_cmd_channel R5: all 1 same area callers in vendor_cmd_channel.c
+vendor_cmd_channel.c	13	C:5506	-	-	-	new	-	s-only	-	GUESS	a block of hid_feature_in C:5286 (ACALL at C:5309, C:5352); s4's R5 took the caller for hid_class_request
+vendor_cmd_channel.c	14	C:6FD1	-	-	_hw_store_b	sfr_reg_window.c:_hw_store_b	EXACT	modified	-	GUESS	s4 C_vendor_cmd_channel R5: all 1 same area callers in vendor_cmd_channel.c
+vendor_cmd_channel.c	15	C:7258	-	-	flash_write_stream	vendor_cmd_channel.c:flash_write_stream	EXACT	same	-	GUESS	s4 C_vendor_cmd_channel R4: whole MS2131 file vendor_cmd_channel.c one object
+vendor_cmd_channel.c	16	C:75C1	-	-	host_sfr_write	vendor_cmd_channel.c:host_sfr_write	-	modified	-	GUESS	s4 C_vendor_cmd_channel R4: whole MS2131 file vendor_cmd_channel.c one object
+vendor_cmd_channel.c	17	C:76D0	-	-	host_sfr_read	vendor_cmd_channel.c:host_sfr_read	-	modified	-	GUESS	s4 C_vendor_cmd_channel R4: whole MS2131 file vendor_cmd_channel.c one object
+usb_ep0_control.c	0	C:000A	-	-	cmd_ignore	cmd_ignore.c:cmd_ignore	WEAK	startup	-	GUESS	F12 merge from cmd_ignore.c (step 10 round 6 part M8-3)
+usb_ep0_control.c	1	C:30BA	-	-	-	new	-	s-only	-	GUESS	s4 C_usb_ep0_control R5: all 1 same area callers in usb_ep0_control.c
+usb_ep0_control.c	2	C:3C27	-	-	-	hdmi_rx_phy.c:L?0307	-	same	-	GUESS	s4 C_usb_ep0_control R5: all 1 same area callers in usb_ep0_control.c
+usb_ep0_control.c	3	C:42E4	-	-	usb_get_descriptor	usb_ep0_control.c:usb_get_descriptor	-	modified	-	GUESS	s4 C_usb_ep0_control R4: whole MS2131 file usb_ep0_control.c one object
+usb_ep0_control.c	4	C:47B3	-	-	class_get_cur_route	hdmi_rx_status_regs.c:class_get_cur_route	EXACT	same	-	GUESS	F12 merge from hdmi_rx_status_regs.c (step 10 round 6 part M8-3)
+usb_ep0_control.c	5	C:47E4	-	-	usb_get_status	usb_ep0_control.c:usb_get_status	EXACT	-	-	GUESS	R4: usb_ep0_control.c, s4's R1-R4 object of usb_ep0_control.c in COMMON
+usb_ep0_control.c	6	C:484D	-	-	usb_set_configuration	usb_ep0_control.c:usb_set_configuration	-	modified	-	GUESS	s4 C_usb_ep0_control R4: whole MS2131 file usb_ep0_control.c one object
+usb_ep0_control.c	7	C:4FCF	-	-	vendor_cmd_receive	vendor_cmd_channel.c:vendor_cmd_receive	EXACT	s-only	-	GUESS	s4 C_usb_ep0_control R5: all 1 same area callers in usb_ep0_control.c
+usb_ep0_control.c	8	C:504F	-	-	class_get_min_route	get_min_route.c:class_get_min_route	EXACT	same	-	GUESS	F12 merge from set_cur_route.c (step 10 round 6 part M8-3)
+usb_ep0_control.c	9	C:506D	-	-	usb_setup	usb_ep0_control.c:usb_setup	EXACT	modified	-	GUESS	s4 C_usb_ep0_control R4: whole MS2131 file usb_ep0_control.c one object
+usb_ep0_control.c	10	C:5138	-	-	class_get_info_route	edid_load_vc_info.c:class_get_info_route	EXACT	-	-	GUESS	inside the span of C:506D (the inventory folded it)
+usb_ep0_control.c	11	C:5143	-	-	class_get_len_route	regbank_base.c:class_get_len_route	EXACT	-	-	GUESS	F12 merge class_get_len_route from regbank_base.c (step 10 round 6 part M8-3)
+usb_ep0_control.c	12	C:514E	-	-	usb_set_feature	usb_ep0_control.c:usb_set_feature	EXACT	-	-	GUESS	R4: usb_ep0_control.c, s4's R1-R4 object of usb_ep0_control.c in COMMON
+usb_ep0_control.c	13	C:515C	-	-	class_get_res_route	pin_mux_select.c:class_get_res_route	EXACT	-	-	GUESS	inside the span of C:506D (the inventory folded it)
+usb_ep0_control.c	14	C:5170	-	-	class_get_def_route	uvc_interface_route.c:class_get_def_route	EXACT	-	-	GUESS	inside the span of C:506D (the inventory folded it)
+usb_ep0_control.c	15	C:5185	-	-	class_get_max_route	frame_rate_mode.c:class_get_max_route	EXACT	-	-	GUESS	inside the span of C:506D (the inventory folded it)
+usb_ep0_control.c	16	C:51C3	-	-	audio_fu_request	usb_ep0_control.c:audio_fu_request	EXACT	rewritten	-	GUESS	s4 C_usb_ep0_control R4: whole MS2131 file usb_ep0_control.c one object
+usb_ep0_control.c	17	C:51E2	-	-	audio_fu_get_res	usb_ep0_control.c:audio_fu_get_res	EXACT	-	-	GUESS	R4: usb_ep0_control.c, s4's R1-R4 object of usb_ep0_control.c in COMMON
+usb_ep0_control.c	18	C:520F	-	-	ac_get_max	uvc_uac_requests.c:ac_get_max	EXACT	modified	-	GUESS	s4 C_usb_ep0_control R5: all 1 same area callers in usb_ep0_control.c
+usb_ep0_control.c	19	C:525D	-	-	hid_class_request	hid_class_request.c:hid_class_request	-	rewritten	-	GUESS	s4 C_usb_ep0_control R5: all 1 same area callers in usb_ep0_control.c; name: usb_setup binds hid_class_request to C:525D (00-place.tsv, EXACT); inventory name hid_feature_in dropped
+usb_ep0_control.c	20	C:5647	-	-	usb_get_configuration	usb_get_configuration.c:usb_get_configuration	EXACT	same	-	GUESS	F12 merge from usb_get_configuration.c (step 10 round 6 part M8-3)
+usb_ep0_control.c	21	C:5784	-	-	class_get_cur	usb_ep0_control.c:class_get_cur	EXACT	same	-	GUESS	s4 C_usb_ep0_control R4: whole MS2131 file usb_ep0_control.c one object
+usb_ep0_control.c	22	C:57BD	-	-	vc_get_max	uvc_uac_requests.c:vc_get_max	EXACT	modified	-	GUESS	s4 C_usb_ep0_control R5: all 1 same area callers in usb_ep0_control.c
+usb_ep0_control.c	23	C:69EA	-	-	usb_clear_feature	usb_ep0_control.c:usb_clear_feature	-	modified	-	GUESS	s4 C_usb_ep0_control R4: whole MS2131 file usb_ep0_control.c one object
+usb_ep0_control.c	24	C:6A64	-	-	video_path_stop	hdmi_input.c:video_path_stop	-	rewritten	-	GUESS	s4 C_usb_ep0_control R5: all 1 same area callers in usb_ep0_control.c
+usb_ep0_control.c	25	C:6C02	-	-	req_set_address	usb_ep0_control.c:req_set_address	EXACT	same	-	GUESS	s4 C_usb_ep0_control R4: whole MS2131 file usb_ep0_control.c one object
+usb_ep0_control.c	26	C:6C99	-	-	usb_set_interface	usb_ep0_control.c:usb_set_interface	-	rewritten	-	GUESS	s4 C_usb_ep0_control R5: all 1 same area callers in usb_ep0_control.c
+usb_ep0_control.c	27	C:7890	-	-	wvalue_high_store	hid_set_idle.c:wvalue_high_store	EXACT	-	-	GUESS	F12 merge from hid_set_idle.c (step 10 round 6 part M8-3)
+usb_ep0_control.c	28	C:78A4	-	-	hid_class_req	hid_set_report.c:hid_class_req	-	-	-	GUESS	src/ms2131s row usb_ep0_control.c (work/link/b31s/00-place.tsv, EXACT) at no function of the inventory or place table
+usb_ep0_control.c	29	C:78BB	-	-	ep0_setup	usb_ep0_control.c:ep0_setup	-	rewritten	-	GUESS	s4 C_usb_ep0_control R4: whole MS2131 file usb_ep0_control.c one object
+usb_ep0_control.c	30	C:7902	-	-	ep0_finish	usb_ep0_control.c:ep0_finish	EXACT	same	-	GUESS	s4 C_usb_ep0_control R4: whole MS2131 file usb_ep0_control.c one object
+usb_ep0_control.c	31	C:792A	-	-	audio_fu_get_min	usb_ep0_control.c:audio_fu_get_min	EXACT	same	-	GUESS	s4 C_usb_ep0_control R4: whole MS2131 file usb_ep0_control.c one object
+usb_ep0_control.c	32	C:7954	-	-	usb_get_interface	usb_get_interface.c:usb_get_interface	-	modified	-	GUESS	F12 merge from usb_get_interface.c (step 10 round 6 part M8-3)
+uvc_vs_probe.c	0	C:000F	-	C:560A	set_sel_data_thunk	-	-	startup	-	GUESS	F12 merge from payload_size_rx_eq.c (step 10 round 6 part M8-3); name: src/ms2131s uvc_vs_probe.c (work/link/b31s/00-place.tsv, WEAK), GUESS
+uvc_vs_probe.c	1	C:4169	-	-	uvc_vs_probe_reply	uvc_vs_probe.c:uvc_vs_probe_reply	-	rewritten	-	GUESS	s4 C_uvc_vs_probe R4: whole MS2131 file uvc_vs_probe.c one object
+uvc_vs_probe.c	2	C:560A	-	-	set_sel_data_drop	payload_size_rx_eq.c:set_sel_data_drop	EXACT	-	-	GUESS	F12 merge from payload_size_rx_eq.c (step 10 round 6 part M8-3)
+uvc_vs_probe.c	3	C:56D5	-	-	class_set_cur_route	set_cur_route.c:class_set_cur_route	EXACT	modified	-	GUESS	s4 C_uvc_vs_probe R4 on its attribution uvc_vs_probe.c:uvc_vs_probe_set (inv:modified:0.922); origin now set_cur_route.c:class_set_cur_route: s4's object kept
+uvc_vs_probe.c	4	C:56F2	-	-	uvc_vs_probe_set	uvc_vs_probe.c:uvc_vs_probe_set	EXACT	-	-	GUESS	R4: uvc_vs_probe.c, s4's R1-R4 object of uvc_vs_probe.c in COMMON
+uvc_vs_probe.c	5	C:576B	-	-	usb_stream_packet_size_update	payload_size_rx_eq.c:usb_stream_packet_size_update	-	modified	-	GUESS	F12 merge from payload_size_rx_eq.c into LARGE uvc_vs_probe.c (step 10 round 6 part M8-3)
+uvc_vs_probe.c	6	C:77E9	-	-	fps_apply	fps_select.c:fps_apply	-	s-only	-	GUESS	s4 C_uvc_vs_probe R5: all 1 same area callers in uvc_vs_probe.c; name: uvc_vs_probe_set binds fps_apply to C:77E9 (00-place.tsv, EXACT)
+uvc_vs_probe.c	7	C:7863	-	-	uvc_vs_get	uvc_vs_probe.c:uvc_vs_get	EXACT	same	-	GUESS	s4 C_uvc_vs_probe R4: whole MS2131 file uvc_vs_probe.c one object
+uvc_vs_probe.c	8	C:7897	-	-	hid_get_idle	spi_xfer_hid_idle.c:hid_get_idle	EXACT	modified	-	GUESS	F12 merge from payload_size_rx_eq.c (step 10 round 6 part M8-3)
+usb_uvc_stream.c	0	C:3440	-	-	-	usb_uvc_stream.c:L?0096	-	same	-	GUESS	s4 C_usb_uvc_stream R5: all 1 same area callers in usb_uvc_stream.c
+usb_uvc_stream.c	1	C:3466	-	-	_uvc_stream_start	usb_uvc_stream.c:_uvc_stream_start	CONST	modified	-	GUESS	s4 C_usb_uvc_stream R4: whole MS2131 file usb_uvc_stream.c one object
+usb_uvc_stream.c	2	C:3639	-	-	_uvc_ep_program	usb_uvc_stream.c:_uvc_ep_program	-	modified	-	GUESS	s4 C_usb_uvc_stream R4: whole MS2131 file usb_uvc_stream.c one object
+usb_uvc_stream.c	3	C:3791	-	-	-	usb_uvc_stream.c:L?0125	-	modified	-	GUESS	s4 C_usb_uvc_stream R5: all 1 same area callers in usb_uvc_stream.c
+usb_uvc_stream.c	4	C:66B2	-	-	usb_ep_event	usb_uvc_stream.c:usb_ep_event	EXACT	same	-	GUESS	s4 C_usb_uvc_stream R4: whole MS2131 file usb_uvc_stream.c one object
+usb_uvc_stream.c	5	C:6751	-	-	int_ep_arm	usb_uvc_stream.c:int_ep_arm	CONST	modified	-	GUESS	s4 C_usb_uvc_stream R5: all 1 same area callers in usb_uvc_stream.c
+usb_uvc_stream.c	6	C:700A	-	-	usb_f2_init	usb_uvc_stream.c:usb_f2_init	-	same	-	GUESS	s4 C_usb_uvc_stream R4: whole MS2131 file usb_uvc_stream.c one object
+usb_uvc_stream.c	7	C:7045	-	-	usb_config_desc_load	usb_uvc_stream.c:usb_config_desc_load	-	modified	-	GUESS	s4 C_usb_uvc_stream R4: whole MS2131 file usb_uvc_stream.c one object
+usb_uvc_stream.c	8	C:71D9	-	-	-	usb_uvc_stream.c:L?0119	-	same	-	GUESS	s4 C_usb_uvc_stream R5: all 1 same area callers in usb_uvc_stream.c
+usb_uvc_stream.c	9	C:71E0	-	-	-	usb_uvc_stream.c:L?0111	-	same	-	GUESS	s4 C_usb_uvc_stream R5: all 1 same area callers in usb_uvc_stream.c
+usb_uvc_stream.c	10	C:7219	-	-	codec_load_init_table	new	-	s-only	-	GUESS	Page 2/3 seed alignment after usb_config_desc_load (step 10 round 7 part M9-2); name: src/ms2131s usb_uvc_stream.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+usb_uvc_stream.c	11	C:737D	-	-	-	usb_uvc_stream.c:L?0119	-	same	-	GUESS	s4 C_usb_uvc_stream R5: weak name usb_uvc_stream.c
+usb_uvc_stream.c	12	C:73FA	-	-	_usb_ram_init	usb_uvc_stream.c:_usb_ram_init	CONST	modified	-	GUESS	s4 C_usb_uvc_stream R4: whole MS2131 file usb_uvc_stream.c one object
+usb_uvc_stream.c	13	C:747F	-	-	ep_xfer_not_ready	usb_uvc_stream.c:ep_xfer_not_ready	EXACT	same	-	GUESS	s4 C_usb_uvc_stream R4: whole MS2131 file usb_uvc_stream.c one object
+usb_uvc_stream.c	14	C:74BC	-	-	usb_stream_arm	usb_uvc_stream.c:usb_stream_arm	CONST	modified	-	GUESS	s4 C_usb_uvc_stream R4: whole MS2131 file usb_uvc_stream.c one object
+dwc3_core.c	0	C:596A	-	-	usb_ctx_init	dwc3_core.c:usb_ctx_init	-	same	-	GUESS	s4 C_dwc3_core R4: whole MS2131 file dwc3_core.c one object
+dwc3_core.c	1	C:59B2	-	-	usb_core_init	dwc3_core.c:usb_core_init	EXACT	same	-	GUESS	s4 C_dwc3_core R4: whole MS2131 file dwc3_core.c one object
+dwc3_core.c	2	C:59E3	-	-	dwc3_set_prtcap_device	dwc3_core.c:dwc3_set_prtcap_device	EXACT	same	-	GUESS	s4 C_dwc3_core R4: whole MS2131 file dwc3_core.c one object
+dwc3_core.c	3	C:5A14	-	-	dwc3_core_init	dwc3_core.c:dwc3_core_init	EXACT	modified	-	GUESS	s4 C_dwc3_core R4: whole MS2131 file dwc3_core.c one object
+dwc3_core.c	4	C:5A91	-	-	-	new?	-	modified	-	GUESS	s4 C_dwc3_core R5: all 1 same area callers in dwc3_core.c; inventory name _reg_write32 is placed at C:5A95
+dwc3_core.c	5	C:5B1C	-	-	-	new	-	s-only	-	GUESS	s4 C_dwc3_core R5: all 1 same area callers in dwc3_core.c
+dwc3_core.c	6	C:5B25	-	-	dwc3_event_buffers_setup	dwc3_core.c:dwc3_event_buffers_setup	EXACT	same	-	GUESS	s4 C_dwc3_core R4: whole MS2131 file dwc3_core.c one object
+dwc3_core.c	7	C:5C6F	-	-	dwc3_gusb3pipectl_suspend	dwc3_core.c:dwc3_gusb3pipectl_suspend	-	modified	-	GUESS	s4 C_dwc3_core R4: whole MS2131 file dwc3_core.c one object
+dwc3_core.c	8	C:5C8C	-	-	dwc3_core_soft_reset	dwc3_core.c:dwc3_core_soft_reset	EXACT	same	-	GUESS	s4 C_dwc3_core R4: whole MS2131 file dwc3_core.c one object
+dwc3_core.c	9	C:5CD4	-	-	-	dwc3_core.c:L?0037	-	same	-	GUESS	s4 C_dwc3_core R5: all 1 same area callers in dwc3_core.c
+dwc3_core.c	10	C:5D8C	-	-	dwc3_cache_hwparams	dwc3_core.c:dwc3_cache_hwparams	EXACT	same	-	GUESS	s4 C_dwc3_core R4: whole MS2131 file dwc3_core.c one object
+dwc3_core.c	11	C:5FF4	-	-	_init_pair	dwc3_event_buffer.c:_init_pair	EXACT	same	-	GUESS	F12 merge from dwc3_event_buffer.c (step 10 round 6 part M8-3)
+dwc3_core.c	12	C:7F03	-	-	-	new	-	s-only	-	GUESS	s4 C_dwc3_core R5: all 1 same area callers in dwc3_core.c
+usb_isr.c	0	C:799F	-	-	usb_isr	usb_isr.c:usb_isr	EXACT	same	-	GUESS	s4 C_usb_isr R4: whole MS2131 file usb_isr.c one object
+usb_isr.c	1	C:0003	-	C:799F	-	-	-	startup	-	READ	interrupt vector of C:799F
+housekeeping_and_timer0.c	0	C:000B	-	C:79DA	-	-	-	startup	-	READ	interrupt vector of C:79DA
+housekeeping_and_timer0.c	1	C:0013	-	C:7A3A	-	-	-	startup	-	READ	INT1 vector follows int1_isr from int1_picture_ctrl.c (step 10 round 6 part M8-3)
+housekeeping_and_timer0.c	2	C:0016	-	-	irq_enable	irq_enable.c:irq_enable	EXACT	startup	-	GUESS	F12 merge from irq_enable.c (step 10 round 6 part M8-3)
+housekeeping_and_timer0.c	3	C:001B	-	C:7AA6	-	-	-	startup	-	READ	Timer 1 vector follows fps_lock_irq from new_c7aa6.c (step 10 round 6 part M8-3)
+housekeeping_and_timer0.c	4	C:5F83	-	-	usb_start	housekeeping_and_timer0.c:usb_start	-	modified	-	GUESS	s4 C_housekeeping_and_timer0 R4: whole MS2131 file housekeeping_and_timer0.c one object
+housekeeping_and_timer0.c	5	C:5FB2	-	-	usb_state_reload	usb_state_reload.c:usb_state_reload	-	rewritten	-	GUESS	s4 C_housekeeping_and_timer0 R5: all 1 same area callers in housekeeping_and_timer0.c
+housekeeping_and_timer0.c	6	C:5FDD	-	-	soft_disconnect	gadget_stop_src_detect.c:soft_disconnect	EXACT	s-only	-	GUESS	F12 merge from rx_f5ed_usb_reenum.c (step 10 round 6 part M8-3)
+housekeeping_and_timer0.c	7	C:6739	-	-	usb_event_dispatch	usb_event_dispatch.c:usb_event_dispatch	EXACT	same	-	GUESS	F12 merge from usb_event_ring.c (step 10 round 6 part M8-3)
+housekeeping_and_timer0.c	8	C:7025	-	-	usb_state_reset	housekeeping_and_timer0.c:usb_state_reset	-	modified	-	GUESS	s4 C_housekeeping_and_timer0 R4: whole MS2131 file housekeeping_and_timer0.c one object
+housekeeping_and_timer0.c	9	C:753E	-	-	usb_event	usb_event_ring.c:usb_event	EXACT	same	-	GUESS	F12 merge from usb_event_ring.c (step 10 round 6 part M8-3)
+housekeeping_and_timer0.c	10	C:759E	-	-	usb_reenumerate	rx_f5ed_usb_reenum.c:usb_reenumerate	EXACT	same	-	GUESS	F12 merge from rx_f5ed_usb_reenum.c (step 10 round 6 part M8-3)
+housekeeping_and_timer0.c	11	C:79DA	-	-	timer0_isr	housekeeping_and_timer0.c:timer0_isr	-	modified	-	GUESS	s4 C_housekeeping_and_timer0 R4: whole MS2131 file housekeeping_and_timer0.c one object
+housekeeping_and_timer0.c	12	C:7A3A	-	-	int1_isr	int1_picture_ctrl.c:int1_isr	EXACT	same	-	GUESS	F12 merge from int1_picture_ctrl.c (step 10 round 6 part M8-3)
+housekeeping_and_timer0.c	13	C:7AA6	-	-	fps_lock_irq	new	-	s-only	-	GUESS	F12 merge from new_c7aa6.c (step 10 round 6 part M8-3); name: src/ms2131s housekeeping_and_timer0.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+housekeeping_and_timer0.c	14	C:7AC0	-	-	timer0_start	cpu_clock.c:timer0_start	EXACT	same	-	GUESS	Page 7800 alignment after fps_lock_irq (step 10 round 7 part M9-3)
+housekeeping_and_timer0.c	15	C:7AF2	-	-	timer1_start	cpu_clock.c:timer1_start	EXACT	same	-	GUESS	Page 7800 alignment after timer0_start (step 10 round 7 part M9-3)
+housekeeping_and_timer0.c	16	C:7B54	-	-	_delay_units_copy	cpu_clock.c:_delay_units_copy	EXACT	-	-	GUESS	Page 7800 alignment after timer1_start (step 10 round 7 part M9-3)
+ram_1c82.c	0	C:7B7A	-	-	led_gap	new	-	s-only	-	GUESS	the LED chain C:7B7A..C:7D4B: called by led_bit C:7B83 alone; name: src/ms2131s ram_1c82.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+ram_1c82.c	1	C:7B83	-	-	led_bit	new	-	s-only	-	GUESS	the LED chain C:7B7A..C:7D4B: called by led_byte C:7B9C alone; name: src/ms2131s ram_1c82.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+ram_1c82.c	2	C:7B9C	-	-	_led_byte	-	-	-	-	GUESS	src/ms2131s row ram_1c82.c (work/link/b31s/00-place.tsv, EXACT) at no function of the inventory or place table
+ram_1c82.c	3	C:7BCC	-	-	led_cycle	new	-	s-only	-	GUESS	here by its data: ram_1c82.c's 0x1C81, 0x1C82 and the colour table 0x1C8B; name: src/ms2131s ram_1c82.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+ram_1c82.c	4	C:7BFF	-	-	led_blink	new	-	s-only	-	GUESS	here by its data: ram_1c82.c's 0x1C83..0x1C85 and the colour table; name: src/ms2131s ram_1c82.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+ram_1c82.c	5	C:7C42	-	-	led_task	new	-	s-only	-	GUESS	here by its data: ram_1c82.c's d_41, 0x1C89, 0x1C8A; calls the four patterns; name: src/ms2131s ram_1c82.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+ram_1c82.c	6	C:7C89	-	-	led_off	new	-	s-only	-	GUESS	here by its data: ram_1c82.c's 0x1C88; name: src/ms2131s ram_1c82.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+ram_1c82.c	7	C:7C9E	-	-	led_rotate_show	i2c_bitbang.c:codec_load_init_table	-	rewritten	-	GUESS	here by its data: ram_1c82.c's 0x1C86, 0x1C87 and the colour table; the inventory name codec_load_init_table is by shape (the codec table loader is C:7219); name: src/ms2131s ram_1c82.c (work/link/b31s/00-place.tsv, EXACT) over codec_load_init_table (-)
+ram_1c82.c	8	C:7CF1	-	-	led_rotate	new	-	s-only	-	GUESS	here by its data: the colour table 0x1C8B..0x1C9F; name: src/ms2131s ram_1c82.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+ram_1c82.c	9	C:7BC0	-	-	_led_pixel	-	-	-	-	GUESS	src/ms2131s row ram_1c82.c (work/link/b31s/00-place.tsv, EXACT) at no function of the inventory or place table
+sfr_reg_window.c	0	C:2F50	-	-	_pb_write_desc	sfr_reg_window.c:_pb_write_desc	EXACT	rewritten	-	GUESS	s4 C_sfr_reg_window R5: weak name sfr_reg_window.c
+sfr_reg_window.c	1	C:2FC7	-	-	_reg_write32_b	sfr_reg_window.c:_reg_write32_b	EXACT	same	-	GUESS	s4 C_sfr_reg_window R4: whole MS2131 file sfr_reg_window.c one object
+sfr_reg_window.c	2	C:3E30	-	-	_reg_read32_b	sfr_reg_window.c:_reg_read32_b	EXACT	modified	-	GUESS	s4 C_sfr_reg_window R4: whole MS2131 file sfr_reg_window.c one object
+sfr_reg_window.c	3	C:3E93	-	-	_portb_read32	sfr_reg_window.c:_portb_read32	EXACT	modified	-	GUESS	s4 C_sfr_reg_window R4: whole MS2131 file sfr_reg_window.c one object
+sfr_reg_window.c	4	C:455F	-	-	_portb_write_block	sfr_reg_window.c:_portb_write_block	EXACT	same	-	GUESS	s4 C_sfr_reg_window R4: whole MS2131 file sfr_reg_window.c one object
+sfr_reg_window.c	5	C:55D4	-	-	-	new?	-	modified	-	GUESS	s4 C_sfr_reg_window R5: weak name sfr_reg_window.c; inventory name _portb_read_block_fb is placed at C:55D8
+sfr_reg_window.c	6	C:55D8	-	-	_portb_read_block_fb	sfr_reg_window.c:_portb_read_block_fb	EXACT	same	-	GUESS	s4 C_sfr_reg_window R4: whole MS2131 file sfr_reg_window.c one object
+sfr_reg_window.c	7	C:5A95	-	-	_reg_write32	sfr_reg_window.c:_reg_write32	EXACT	modified	-	GUESS	s4 C_sfr_reg_window R4: whole MS2131 file sfr_reg_window.c one object
+sfr_reg_window.c	8	C:5ABF	-	-	_reg_read32	sfr_reg_window.c:_reg_read32	EXACT	same	-	GUESS	s4 C_sfr_reg_window R4: whole MS2131 file sfr_reg_window.c one object
+sfr_reg_window.c	9	C:7E5F	-	-	-	sfr_reg_window.c:L?0085	-	same	-	GUESS	s4 C_sfr_reg_window R5: all 1 same area callers in sfr_reg_window.c
+cpu_clock.c	0	C:338E	-	-	_codec_volume_ramp	new?	-	rewritten	-	GUESS	s4 C_cpu_clock R5: all 1 same area callees in cpu_clock.c; inventory name usb_reenumerate is placed at C:759E; name: src/ms2131s cpu_clock.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+cpu_clock.c	1	C:33D2	-	-	_codec_write	-	-	-	-	GUESS	src/ms2131s row cpu_clock.c (work/link/b31s/00-place.tsv, EXACT) at no function of the inventory or place table
+cpu_clock.c	2	C:3350	-	-	_delay_units	cpu_clock.c:_delay_units	EXACT	same	-	GUESS	s4 C_cpu_clock R5: weak name cpu_clock.c
+cpu_clock.c	3	C:331C	-	-	-	new?	-	modified	-	GUESS	s4 C_cpu_clock R5: weak name cpu_clock.c; inventory name _spin2 is placed at C:3330
+cpu_clock.c	4	C:37F0	-	-	_codec_read	new	-	s-only	-	GUESS	s4 C_cpu_clock R5: all 1 same area callers in cpu_clock.c; name: src/ms2131s cpu_clock.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+cpu_clock.c	5	C:3330	-	-	_spin2	cpu_clock.c:_spin2	EXACT	-	-	GUESS	R4: cpu_clock.c, s4's R1-R4 object of cpu_clock.c in COMMON
+cpu_clock.c	6	C:32FE	-	-	-	hdmi_input.c:L?0417	-	modified	-	GUESS	LX51 block (spin2 wait helper); drops empty placeholder-only object hdmi_input_c.c (step 10 round 6 part M8-1)
+vendor_cmd_unknown.c	0	C:0006	-	C:1490	_cmd_unknown	-	-	startup	-	GUESS	MS2131 vendor_cmd_unknown.c:_cmd_unknown (3 B LJMP ?C?CLDPTR after LX51 packing; C51_952 emits 4 B LCALL+RET; step 10 round 6 part M8-1/M8-4); name: src/ms2131s vendor_cmd_unknown.c (work/link/b31s/00-place.tsv, WEAK), GUESS
+lut_pad_spi_init.c	0	C:7F95	-	-	spi_flash_master_init	lut_pad_spi_init.c:spi_flash_master_init	EXACT	same	-	GUESS	s4 C_lut_pad_spi_init R4: whole MS2131 file lut_pad_spi_init.c one object
+removed_callers.c	0	-	-	-	dead_hpd_config	new	-	-	-	GUESS	REMOVED BY THE LINKER: caller of hdmirx_hpd_config, null slot 25
+removed_callers.c	1	-	-	-	dead_null34	new	-	-	-	GUESS	REMOVED BY THE LINKER: caller of the slot 34 function
+removed_callers.c	2	-	-	-	dead_null36	new	-	-	-	GUESS	REMOVED BY THE LINKER: caller of the slot 36 function
+removed_callers.c	3	-	-	-	dead_errdet_wrong_status	new	-	-	-	GUESS	REMOVED BY THE LINKER: outside caller of slot 4 (refute-step5/slot4)
+STARTUP.obj	0	C:0000	-	C:001E	STARTUP	-	-	startup	-	MEASURED	target.py runtime extents
+STARTUP.obj	1	C:001E	-	-	STARTUP	-	-	startup	-	MEASURED	target.py runtime extents
+ms7200_drv_hdmi_rx.c	0	B0:8000	-	-	hdmi_rx_config	hdmi_rx_config.c:hdmi_rx_config	-	modified	-	READ	step 5 final, hdmi_rx_config.c, SDK line 73
+ms7200_drv_hdmi_rx.c	1	B0:8113	-	-	_hdmi_reg_write	hdmi_rx_phy.c:_hdmi_reg_write	EXACT	same	-	GUESS	step 5 final, hdmi_rx_phy.c, definition order of step 5
+ms7200_drv_hdmi_rx.c	2	B0:818A	-	-	hdmi_phy_preset_write	hdmi_phy_preset.c:hdmi_phy_preset_write	EXACT	same	-	GUESS	F12 merge from single-caller hdmi_phy_preset.c (step 10 round 6 part M8-2)
+ms7200_drv_hdmi_rx.c	3	B0:81C9	-	-	_clock_rate_apply	hdmi_rx_phy.c:_clock_rate_apply	EXACT	modified	-	GUESS	step 5 final, hdmi_rx_phy.c, definition order of step 5
+ms7200_drv_hdmi_rx.c	4	B0:825E	0	-	hdmi_rx_controller_hdcp_data_enable	hdcp_data_enable.c:hdmi_rx_controller_hdcp_data_enable	EXACT	same	-	READ	step 5 final, hdcp_data_enable.c, SDK line 151; slot order MEASURED (step 5 final, 44 of 44)
+ms7200_drv_hdmi_rx.c	5	B0:8284	-	-	_hdmi_reg_update	hdmi_rx_phy.c:_hdmi_reg_update	EXACT	same	-	GUESS	step 5 final, hdmi_rx_phy.c, definition order of step 5
+ms7200_drv_hdmi_rx.c	6	B0:82DA	-	-	_hdmi_rx_set_avmute_black_color	hdmi_rx_phy.c:_hdmi_rx_set_avmute_black_color	EXACT	same	-	READ	step 5 final, hdmi_rx_phy.c, SDK line 1388
+ms7200_drv_hdmi_rx.c	7	B0:8398	-	-	phy_eq_default	hdmi_rx_phy.c:phy_eq_default	EXACT	-	-	GUESS	step 5 final, hdmi_rx_phy.c, definition order of step 5
+ms7200_drv_hdmi_rx.c	8	B0:839D	-	-	-	new?	-	modified	-	GUESS	s4 B0_ms7200_drv_hdmi_rx (R5: all 2 same area call); not in step 5 union text; inventory name _ireg_write_triple is placed at B0:83A9
+ms7200_drv_hdmi_rx.c	9	B0:83A9	-	-	_ireg_write_triple	hdmi_rx_phy.c:_ireg_write_triple	EXACT	same	-	GUESS	step 5 final, hdmi_rx_phy.c, definition order of step 5
+ms7200_drv_hdmi_rx.c	10	B0:83D6	-	-	_phy_eq_preset_apply	hdmi_rx_phy.c:_phy_eq_preset_apply	EXACT	modified	-	GUESS	step 5 final, hdmi_rx_phy.c, definition order of step 5
+ms7200_drv_hdmi_rx.c	11	B0:846A	-	-	errdet_clr	rx_reg32_bits.c:errdet_clr	EXACT	same	-	READ	step 5 final, rx_reg32_bits.c, SDK line 293
+ms7200_drv_hdmi_rx.c	12	B0:8491	-	-	_phy_eq_train	hdmi_rx_phy.c:_phy_eq_train	EXACT	same	-	GUESS	step 5 final, hdmi_rx_phy.c, definition order of step 5
+ms7200_drv_hdmi_rx.c	13	B0:859B	-	-	_clock_settle_wait	hdmi_rx_phy.c:_clock_settle_wait	EXACT	same	-	GUESS	step 5 final, hdmi_rx_phy.c, definition order of step 5
+ms7200_drv_hdmi_rx.c	14	B0:85DF	-	-	-	new?	-	modified	-	GUESS	s4 B0_ms7200_drv_hdmi_rx (R5: all 1 same area call); not in step 5 union text; inventory name _delay_units_copy is placed at C:7B54
+ms7200_drv_hdmi_rx.c	15	B0:85E7	-	-	phy_eqctrl1_write	hdmi_lane_reg2.c:phy_eqctrl1_write	EXACT	same	-	GUESS	F12 merge from single-caller hdmi_lane_reg2.c (step 10 round 6 part M8-2)
+ms7200_drv_hdmi_rx.c	16	B0:86CD	-	-	_hdmi_rx_controller_get_input_config	hdmi_rx_phy.c:_hdmi_rx_controller_get_input_config	EXACT	same	-	READ	step 5 final, hdmi_rx_phy.c, SDK line 1710
+ms7200_drv_hdmi_rx.c	17	B0:8891	-	-	pdec_get_audio_speaker_locations	rx_mode_search.c:pdec_get_audio_speaker_locations	EXACT	same	-	READ	step 5 final, rx_mode_search.c, SDK line 1602
+ms7200_drv_hdmi_rx.c	18	B0:8899	-	-	pdec_get_audio_channels	hdcp_data_enable.c:pdec_get_audio_channels	EXACT	same	-	READ	step 5 final, hdcp_data_enable.c, SDK line 1597
+ms7200_drv_hdmi_rx.c	19	B0:88A2	-	-	pdec_get_audio_bits	hdmi_rx_phy.c:pdec_get_audio_bits	EXACT	same	952	READ	step 5 final, hdmi_rx_phy.c, SDK line 1577
+ms7200_drv_hdmi_rx.c	20	B0:88BE	-	-	pdec_get_4Kx2K_vic	pdec_get_4Kx2K_vic.c:pdec_get_4Kx2K_vic	EXACT	same	952	READ	step 5 final, pdec_get_4Kx2K_vic.c, SDK line 1465
+ms7200_drv_hdmi_rx.c	21	B0:88E9	-	-	pdec_get_3D_structure	hdmi_rx_phy.c:pdec_get_3D_structure	EXACT	same	952	READ	step 5 final, hdmi_rx_phy.c, SDK line 1488
+ms7200_drv_hdmi_rx.c	22	B0:8A0A	-	-	_hdmi_rx_get_input_timing	hdmi_rx_phy.c:_hdmi_rx_get_input_timing	EXACT	same	-	READ	step 5 final, hdmi_rx_phy.c, SDK line 1249
+ms7200_drv_hdmi_rx.c	23	B0:8BA4	-	-	-	hdmi_rx_phy.c:L?0321	-	same	-	GUESS	s4 B0_ms7200_drv_hdmi_rx (R5: all 1 same area call); not in step 5 union text
+ms7200_drv_hdmi_rx.c	24	B0:9007	-	-	hdmi_rx_audio_output_enable	rx_reg32_bits.c:hdmi_rx_audio_output_enable	EXACT	same	-	READ	step 5 final, rx_reg32_bits.c, SDK line 146
+ms7200_drv_hdmi_rx.c	25	B0:90F3	-	-	_hdmi_rx_audio_config	hdmi_rx_phy.c:_hdmi_rx_audio_config	EXACT	same	-	READ	step 5 final, hdmi_rx_phy.c, SDK line 1944
+ms7200_drv_hdmi_rx.c	26	B0:9205	-	-	-	spi_nor_flash.c:L?0094	-	same	-	GUESS	s4 B0_ms7200_drv_hdmi_rx (R5: all 1 same area call); not in step 5 union text
+ms7200_drv_hdmi_rx.c	27	B0:923E	-	-	hdmi_rx_audio_fifo_reset	hdmi_rx_audio_fifo_reset.c:hdmi_rx_audio_fifo_reset	EXACT	same	-	READ	step 5 final, hdmi_rx_audio_fifo_reset.c, SDK line 1325
+ms7200_drv_hdmi_rx.c	28	B0:9554	-	-	_hdmi_rx_controller_hdcp_init	hdmi_rx_phy.c:_hdmi_rx_controller_hdcp_init	EXACT	same	-	READ	step 5 final, hdmi_rx_phy.c, SDK line 1138
+ms7200_drv_hdmi_rx.c	29	B0:97F6	1	-	_hdmi_rx_edid_config	hdmi_rx_phy.c:_hdmi_rx_edid_config	EXACT	same	-	READ	step 5 final, hdmi_rx_phy.c, SDK line 183; slot order MEASURED (step 5 final, 44 of 44)
+ms7200_drv_hdmi_rx.c	30	B0:9D27	-	-	-	new	-	s-only	-	GUESS	s4 B0_ms7200_drv_hdmi_rx (R5: all 1 same area call); not in step 5 union text
+ms7200_drv_hdmi_rx.c	31	B0:9D2E	-	-	_measure_into	hdmi_rx_phy.c:_measure_into	EXACT	same	-	GUESS	step 5 final, hdmi_rx_phy.c, definition order of step 5
+ms7200_drv_hdmi_rx.c	32	B0:9E07	-	-	_hdmi_reg_read	hdmi_rx_phy.c:_hdmi_reg_read	EXACT	same	-	GUESS	step 5 final, hdmi_rx_phy.c, definition order of step 5
+ms7200_drv_hdmi_rx.c	33	B0:9EF7	-	-	_hdmi_rx_controller_pixel_clk_config	hdmi_rx_phy.c:_hdmi_rx_controller_pixel_clk_config	EXACT	same	-	READ	step 5 final, hdmi_rx_phy.c, SDK line 1774
+ms7200_drv_hdmi_rx.c	34	B0:9F4A	-	-	-	new	-	s-only	-	GUESS	s4 B0_ms7200_drv_hdmi_rx (R5: all 1 same area call); not in step 5 union text
+ms7200_drv_hdmi_rx.c	35	B0:9F6F	-	-	-	new	-	s-only	-	GUESS	s4 B0_ms7200_drv_hdmi_rx (R5: all 1 same area call); not in step 5 union text
+ms7200_drv_hdmi_rx.c	36	B0:9F95	-	-	-	hdmi_rx_phy.c:L?0313	-	same	-	GUESS	s4 B0_ms7200_drv_hdmi_rx (R5: all 1 same area call); not in step 5 union text
+ms7200_drv_hdmi_rx.c	37	B0:9F9D	-	-	-	vendor_cmd_channel.c:L?0184	-	same	-	GUESS	s4 B0_ms7200_drv_hdmi_rx (R5: all 1 same area call); not in step 5 union text
+ms7200_drv_hdmi_rx.c	38	B0:9FA6	-	-	pdec_get_video_format	hdmi_rx_phy.c:pdec_get_video_format	EXACT	same	952	READ	step 5 final, hdmi_rx_phy.c, SDK line 1448
+ms7200_drv_hdmi_rx.c	39	B0:9FE6	-	-	hdmi_rx_video_fifo_reset	hdmi_rx_phy.c:hdmi_rx_video_fifo_reset	EXACT	same	-	READ	step 5 final, hdmi_rx_phy.c, SDK line 1333
+ms7200_drv_hdmi_rx.c	40	B0:9FF6	2	-	_phy_read	hdmi_rx_phy.c:_phy_read	EXACT	same	952	READ	step 5 final, hdmi_rx_phy.c, definition order of step 5; slot order MEASURED (step 5 final, 44 of 44)
+ms7200_drv_hdmi_rx.c	41	B0:A19E	3	-	_phy_reg_write	hdmi_rx_phy.c:_phy_reg_write	EXACT	same	952	READ	step 5 final, hdmi_rx_phy.c, definition order of step 5; slot order MEASURED (step 5 final, 44 of 44)
+ms7200_drv_hdmi_rx.c	42	B0:A2C3	-	-	-	usb_uvc_stream.c:L?0119	-	same	-	GUESS	s4 B0_ms7200_drv_hdmi_rx (R5: all 1 same area call); not in step 5 union text
+ms7200_drv_hdmi_rx.c	43	B0:A519	-	-	errdet_read_enable	hdmi_rx_phy.c:errdet_read_enable	EXACT	same	-	READ	step 5 final, hdmi_rx_phy.c, SDK line 282
+ms7200_drv_hdmi_rx.c	44	B0:A556	-	-	errdet_clr_swsel	hdmi_rx_phy.c:errdet_clr_swsel	EXACT	same	-	READ	step 5 final, hdmi_rx_phy.c, SDK line 288
+ms7200_drv_hdmi_rx.c	45	B0:A56B	-	-	_errdet_counter	hdmi_rx_phy.c:_errdet_counter	EXACT	same	-	READ	step 5 final, hdmi_rx_phy.c, SDK line 336
+ms7200_drv_hdmi_rx.c	46	B0:A60E	-	-	-	hdmi_rx_phy.c:L?0387	-	modified	-	GUESS	s4 B0_ms7200_drv_hdmi_rx (R5: all 1 same area call); not in step 5 union text
+ms7200_drv_hdmi_rx.c	47	B0:A616	-	-	-	new?	-	modified	-	GUESS	s4 B0_ms7200_drv_hdmi_rx (R5: all 2 same area call); not in step 5 union text; inventory name _errdet_wrong_status is placed at B0:A61A
+ms7200_drv_hdmi_rx.c	48	B0:A61A	4	-	_errdet_wrong_status	lane_error_probe.c:_errdet_wrong_status	EXACT	same	-	READ	step 5 final, lane_error_probe.c, SDK line 360; slot order MEASURED (step 5 final, 44 of 44)
+ms7200_drv_hdmi_rx.c	49	B0:A6E5	-	-	_mode_search	rx_mode_search.c:_mode_search	EXACT	modified	-	GUESS	F12 merge from single-caller rx_mode_search.c (step 10 round 6 part M8-2); entry B0:A6F1, 12 bytes entry code
+ms7200_drv_hdmi_rx.c	50	B0:A7B2	-	-	-	new	-	s-only	-	GUESS	s4 B0_ms7200_drv_hdmi_rx (R5: all 1 same area call); not in step 5 union text
+ms7200_drv_hdmi_rx.c	51	B0:A7BC	5	-	hdmi_rx_controller_hpd_set	hdmi_rx_hpd.c:hdmi_rx_controller_hpd_set	EXACT	same	-	READ	step 5 final, hdmi_rx_hpd.c, SDK line 1079; slot order MEASURED (step 5 final, 44 of 44)
+ms7200_drv_hdmi_rx.c	52	B0:A7F6	6	-	hdmi_rx_controller_hdcp_get_status	hdmi_rx_phy.c:hdmi_rx_controller_hdcp_get_status	EXACT	same	-	READ	step 5 final, hdmi_rx_phy.c, SDK line 1144; slot order MEASURED (step 5 final, 44 of 44)
+ms7200_drv_hdmi_rx.c	53	B0:A807	-	-	mdt_get_sync_polarity	hdmi_rx_phy.c:mdt_get_sync_polarity	EXACT	same	-	READ	step 5 final, hdmi_rx_phy.c, SDK line 1160
+ms7200_drv_hdmi_rx.c	54	B0:A830	-	-	hdmi_rx_get_tmds_clk	hdmi_rx_phy.c:hdmi_rx_get_tmds_clk	EXACT	same	-	READ	step 5 final, hdmi_rx_phy.c, SDK line 1195
+ms7200_drv_hdmi_rx.c	55	B0:A872	7	-	pdec_asp_err_get	rx_status_sample.c:pdec_asp_err_get	EXACT	same	-	READ	step 5 final, rx_status_sample.c, definition order of step 5; slot order MEASURED (step 5 final, 44 of 44)
+ms7200_drv_hdmi_rx.c	56	B0:A879	-	-	-	new	-	s-only	-	GUESS	s4 B0_ms7200_drv_hdmi_rx (R5: all 1 same area call); not in step 5 union text
+ms7200_drv_hdmi_rx.c	57	B0:A887	-	-	hdmi_rx_controller_mdt_syncvalid	hdmi_rx_phy.c:hdmi_rx_controller_mdt_syncvalid	EXACT	same	-	READ	step 5 final, hdmi_rx_phy.c, SDK line 1155
+ms7200_drv_hdmi_rx.c	58	B0:A8AD	-	-	pdec_get_colorimetry	hdmi_rx_phy.c:pdec_get_colorimetry	EXACT	same	952	READ	step 5 final, hdmi_rx_phy.c, SDK line 1428
+ms7200_drv_hdmi_rx.c	59	B0:A8E7	-	-	mdt_get_hfreq	mdt_get_hfreq.c:mdt_get_hfreq	EXACT	same	-	READ	step 5 final, mdt_get_hfreq.c, SDK line 1188
+ms7200_drv_hdmi_rx.c	60	B0:A904	-	-	-	new	-	s-only	-	GUESS	s4 B0_ms7200_drv_hdmi_rx (R5: all 1 same area call); not in step 5 union text
+ms7200_drv_hdmi_rx.c	61	B0:A90E	8	-	_hdmi_rx_get_mdt_interrupt_status	hdmi_rx_phy.c:_hdmi_rx_get_mdt_interrupt_status	EXACT	same	-	READ	step 5 final, hdmi_rx_phy.c, SDK line 1233; slot order MEASURED (step 5 final, 44 of 44)
+ms7200_drv_hdmi_rx.c	62	B0:835F	9	-	_hdmi_rx_controller_reset	hdmi_rx_phy.c:_hdmi_rx_controller_reset	EXACT	modified	-	READ	step 5 final, hdmi_rx_phy.c, SDK line 1310; slot order MEASURED (step 5 final, 44 of 44)
+ms7200_drv_hdmi_rx.c	63	B0:A95A	-	-	_hdmi_rx_get_mdt_interrupt_status_ext	hdmi_rx_phy.c:_hdmi_rx_get_mdt_interrupt_status_ext	EXACT	same	-	READ	step 5 final, hdmi_rx_phy.c, SDK line 1244
+ms7200_drv_hdmi_rx.c	64	B0:A96E	-	-	hdmi_rx_controller_dvidet	hdmi_rx_phy.c:hdmi_rx_controller_dvidet	EXACT	same	-	READ	step 5 final, hdmi_rx_phy.c, SDK line 1305
+ms7200_drv_hdmi_rx.c	65	B0:A97C	-	-	-	new	-	s-only	-	GUESS	s4 B0_ms7200_drv_hdmi_rx (R5: all 1 same area call); not in step 5 union text
+ms7200_drv_hdmi_rx.c	66	B0:A984	-	-	hdmi_status_get_color_depth	hdmi_status_get_color_depth.c:hdmi_status_get_color_depth	EXACT	same	-	READ	step 5 final, hdmi_status_get_color_depth.c, SDK line 1419
+ms7200_drv_hdmi_rx.c	67	B0:A999	-	-	avi_it_content	hdmi_rx_phy.c:avi_it_content	EXACT	same	-	GUESS	step 5 final, hdmi_rx_phy.c, definition order of step 5
+ms7200_drv_hdmi_rx.c	68	B0:A9B5	-	-	pdec_get_vic	hdmi_rx_status_regs.c:pdec_get_vic	EXACT	s-only	-	READ	step 5 final, hdmi_rx_status_regs.c, SDK line 1338
+ms7200_drv_hdmi_rx.c	69	B0:A9C4	-	-	pdec_get_clk_rpt	hdmi_rx_phy.c:pdec_get_clk_rpt	EXACT	same	-	READ	step 5 final, hdmi_rx_phy.c, SDK line 1343
+ms7200_drv_hdmi_rx.c	70	B0:A9CB	-	-	pdec_get_scan_info	video_status.c:pdec_get_scan_info	EXACT	same	-	READ	step 5 final, video_status.c, SDK line 1348
+ms7200_drv_hdmi_rx.c	71	B0:A9DA	10	-	hdmi_rx_controller_get_gcp_avmute	gcp_avmute_sharpness.c:hdmi_rx_controller_get_gcp_avmute	EXACT	same	-	READ	step 5 final, gcp_avmute_sharpness.c, SDK line 1383; slot order MEASURED (step 5 final, 44 of 44)
+ms7200_drv_hdmi_rx.c	72	B0:A9E5	-	-	pdec_get_aspect_ratio	hdmi_rx_phy.c:pdec_get_aspect_ratio	EXACT	same	-	READ	step 5 final, hdmi_rx_phy.c, SDK line 1354
+ms7200_drv_hdmi_rx.c	73	B0:A9F6	-	-	pdec_get_color_space	hdmi_rx_phy.c:pdec_get_color_space	EXACT	modified	-	READ	step 5 final, hdmi_rx_phy.c, SDK line 1360
+ms7200_drv_hdmi_rx.c	74	B0:AA07	-	-	_pdec_get_audio_sample_packet	pdec_get_4Kx2K_vic.c:_pdec_get_audio_sample_packet	EXACT	same	-	READ	step 5 final, pdec_get_4Kx2K_vic.c, SDK line 1615
+ms7200_drv_hdmi_rx.c	75	B0:AA44	-	-	_hdmi_rx_pdec_interrupt_get_status	hdmi_rx_phy.c:_hdmi_rx_pdec_interrupt_get_status	EXACT	modified	-	READ	step 5 final, hdmi_rx_phy.c, SDK line 1640
+ms7200_drv_hdmi_rx.c	76	B0:AA82	-	-	_hdmi_rx_pdec_interrupt_get_status_ext	hdmi_rx_phy.c:_hdmi_rx_pdec_interrupt_get_status_ext	EXACT	same	-	READ	step 5 final, hdmi_rx_phy.c, SDK line 1651
+ms7200_drv_hdmi_rx.c	77	B0:AAA8	-	-	_audio_fifo_interrupt_get_status	hdmi_rx_phy.c:_audio_fifo_interrupt_get_status	EXACT	same	-	READ	step 5 final, hdmi_rx_phy.c, SDK line 1676
+ms7200_drv_hdmi_rx.c	78	B0:AADB	11	-	_hdmi_rx_hdmi_interrupt_get_status	hdmi_rx_phy.c:_hdmi_rx_hdmi_interrupt_get_status	EXACT	modified	-	READ	step 5 final, hdmi_rx_phy.c, SDK line 1658; slot order MEASURED (step 5 final, 44 of 44)
+ms7200_drv_hdmi_rx.c	79	B0:869C	12	-	_hdmi_rx_hdmi_interrupt_get_status_ext	hdmi_rx_phy.c:_hdmi_rx_hdmi_interrupt_get_status_ext	EXACT	same	-	READ	step 5 final, hdmi_rx_phy.c, SDK line 1669; slot order MEASURED (step 5 final, 44 of 44)
+ms7200_drv_hdmi_rx.c	80	B0:8608	13	-	_rx_bringup	hdmi_rx_phy.c:_rx_bringup	EXACT	modified	-	READ	step 5 final, hdmi_rx_phy.c, definition order of step 5; slot order MEASURED (step 5 final, 44 of 44)
+ms7200_drv_hdmi_rx.c	81	B0:8334	14	-	rx_phy_default	rx_phy_default.c:rx_phy_default	EXACT	same	-	READ	step 5 final, rx_phy_default.c, definition order of step 5; slot order MEASURED (step 5 final, 44 of 44)
+ms7200_drv_hdmi_rx.c	82	B0:A696	15	-	_phy_mode_step	hdmi_rx_phy.c:_phy_mode_step	EXACT	modified	-	READ	step 5 final, hdmi_rx_phy.c, definition order of step 5; slot order MEASURED (step 5 final, 44 of 44)
+ms7200_drv_hdmi_rx.c	83	B0:AB12	-	-	_audio_fifo_interrupt_get_status_ext	hdmi_rx_phy.c:_audio_fifo_interrupt_get_status_ext	EXACT	modified	-	READ	step 5 final, hdmi_rx_phy.c, SDK line 1687
+ms7200_drv_hdmi_rx.c	84	B0:AB56	-	-	audio_clk_div_config	hdmi_rx_phy.c:audio_clk_div_config	-	modified	-	GUESS	step 5 final, hdmi_rx_phy.c, definition order of step 5
+ms7200_drv_hdmi_rx.c	85	B0:AC7C	16	-	ceavid_bit1_apply	hdmi_rx_phy.c:ceavid_bit1_apply	EXACT	slot-block	-	READ	step 5 final, hdmi_rx_phy.c, definition order of step 5; slot order MEASURED (step 5 final, 44 of 44)
+ms7200_drv_hdmi_rx.c	86	B0:AFCC	-	-	-	new	-	s-only	-	GUESS	s4 B0_ms7200_drv_hdmi_rx (R5: all 1 same area call); not in step 5 union text
+ms7200_drv_hdmi_rx.c	87	B0:AFD4	-	-	-	hdmi_rx_phy.c:L?0337	-	modified	-	GUESS	s4 B0_ms7200_drv_hdmi_rx (R5: all 1 same area call); not in step 5 union text
+ms7200_drv_hdmi_rx.c	88	B0:AFDF	-	-	-	new?	-	rewritten	-	GUESS	s4 B0_ms7200_drv_hdmi_rx (R5: all 1 same area call); not in step 5 union text; inventory name pdec_get_audio_speaker_locations is placed at B0:8891
+ms7200_drv_hdmi_rx.c	89	B0:AFE7	-	-	-	new	-	s-only	-	GUESS	s4 B0_ms7200_drv_hdmi_rx (R5: all 1 same area call); not in step 5 union text
+ms7200_drv_hdmi_rx.c	90	B0:B020	-	-	-	new	-	s-only	-	GUESS	s4 B0_ms7200_drv_hdmi_rx (R5: all 1 same area call); not in step 5 union text
+ms7200_drv_hdmi_rx.c	91	-	-	-	hdmi_rx_controller_hpd_get	new	-	-	-	GUESS	REMOVED BY THE LINKER (step 5 F14, D13), SDK line 1088
+ms7200.c	0	B0:8374	17	-	hdmirx_init	audio_clock.c:hdmirx_init	-	modified	-	READ	step 5 final, audio_clock.c, SDK line 40; slot order MEASURED (step 5 final, 44 of 44)
+ms7200.c	1	B0:8F60	-	-	-	new	-	s-only	-	GUESS	s4 B0_ms7200 (R5: all 1 same area call); not in step 5 union text
+ms7200.c	2	B0:97EE	-	-	src_detect_bit	rx_reg32_bits.c:src_detect_bit	EXACT	same	-	GUESS	F12 merge from single-caller rx_reg32_bits.c (step 10 round 6 part M8-2)
+ms7200.c	3	B0:A7E1	-	-	hdmi_rx_hdcp_encryption_enable	spi_xfer_hid_idle.c:hdmi_rx_hdcp_encryption_enable	EXACT	same	-	GUESS	F12 merge from single-caller spi_xfer_hid_idle.c (step 10 round 6 part M8-2)
+ms7200.c	4	B0:AC94	18	-	_hdmirx_hdcp_init	rx_reg32_bits.c:_hdmirx_hdcp_init	EXACT	same	-	READ	step 5 final, rx_reg32_bits.c, SDK line 47; slot order MEASURED (step 5 final, 44 of 44)
+ms7200.c	5	B0:926F	19	-	_hdmirx_interrupt_get_and_clear	audio_clock.c:_hdmirx_interrupt_get_and_clear	EXACT	same	-	READ	step 5 final, audio_clock.c, SDK line 67; slot order MEASURED (step 5 final, 44 of 44)
+ms7200.c	6	B0:ACBC	20	-	src_detected	gadget_stop_src_detect.c:src_detected	EXACT	same	-	READ	step 5 final, gadget_stop_src_detect.c, SDK line 106; slot order MEASURED (step 5 final, 44 of 44)
+ms7200.c	7	B0:A870	21	B0:A830	hdmirx_input_clk_get	rx_status_sample.c:hdmirx_input_clk_get	-	s-only	-	READ	step 5 final, rx_status_sample.c, SDK line 111; slot order MEASURED (step 5 final, 44 of 44); one SJMP B0:A830; name: src/ms2131s ms7200.c (work/link/b31s/00-place.tsv, WEAK), GUESS
+ms7200.c	8	B0:8FEE	22	B0:8A0A	hdmirx_input_timing_get	get_min_route.c:hdmirx_input_timing_get	-	slot-block	-	READ	step 5 final, get_min_route.c, SDK line 116; slot order MEASURED (step 5 final, 44 of 44); one AJMP B0:8A0A; name: src/ms2131s ms7200.c (work/link/b31s/00-place.tsv, WEAK), GUESS
+ms7200.c	9	B0:901D	23	B0:86CD	hdmirx_input_infoframe_get	hdmirx_input_infoframe_get.c:hdmirx_input_infoframe_get	-	same	-	READ	step 5 final, hdmirx_input_infoframe_get.c, SDK line 121; slot order MEASURED (step 5 final, 44 of 44); one LJMP B0:86CD (inventory name _mix3_route_set by shape only); name: src/ms2131s ms7200.c (work/link/b31s/00-place.tsv, WEAK), GUESS
+ms7200.c	10	B0:9263	24	-	hdmi_rx_get_audio_fifo_status	usb_state_reload.c:hdmi_rx_get_audio_fifo_status	EXACT	same	-	READ	step 5 final, usb_state_reload.c, SDK line 126; slot order MEASURED (step 5 final, 44 of 44)
+ms7200.c	11	-	25	-	hdmirx_hpd_config	new	-	-	-	READ	REMOVED BY THE LINKER (step 5 F14, D13), SDK line 131
+ms7200.c	12	B0:9FC6	26	-	_hdmirx_video_config	audio_clock.c:_hdmirx_video_config	EXACT	same	-	READ	step 5 final, audio_clock.c, SDK line 222; slot order MEASURED (step 5 final, 44 of 44)
+ms7200.c	13	B0:ACB1	27	-	_link_reapply	usb_isr.c:_link_reapply	EXACT	same	-	READ	step 5 final, usb_isr.c, definition order of step 5; slot order MEASURED (step 5 final, 44 of 44)
+ms7200.c	14	B0:9020	28	-	hdmirx_audio_config	audio_clock.c:hdmirx_audio_config	-	modified	-	READ	step 5 final, audio_clock.c, SDK line 237; slot order MEASURED (step 5 final, 44 of 44)
+hdmi_tx_ddc.c	0	B0:8BBC	-	-	serial_master_mode_apply	hdmi_tx_ddc.c:serial_master_mode_apply	EXACT	-	-	GUESS	step 5 final, hdmi_tx_ddc.c, definition order of step 5
+hdmi_tx_ddc.c	1	B0:8BD4	-	-	_hd_tx_shell_set_audio_rate	hdmi_tx_ddc.c:_hd_tx_shell_set_audio_rate	EXACT	same	-	GUESS	step 5 final, hdmi_tx_ddc.c, definition order of step 5
+hdmi_tx_ddc.c	2	B0:8C4D	-	-	hdmi_send_audio_infoframe	hdmi_tx_ddc.c:hdmi_send_audio_infoframe	-	rewritten	-	GUESS	step 5 final, hdmi_tx_ddc.c, definition order of step 5
+hdmi_tx_ddc.c	3	B0:8CDC	-	-	_hdmi_send_avi_infoframe	hdmi_tx_ddc.c:_hdmi_send_avi_infoframe	EXACT	same	-	GUESS	step 5 final, hdmi_tx_ddc.c, definition order of step 5
+hdmi_tx_ddc.c	4	B0:8E2F	-	-	-	new	-	s-only	-	GUESS	s4 B0_hdmi_tx_ddc (R5: all 2 same area call); not in step 5 union text
+hdmi_tx_ddc.c	5	B0:8E73	-	-	_hdmi_send_vendor_infoframe	hdmi_tx_ddc.c:_hdmi_send_vendor_infoframe	EXACT	same	-	GUESS	step 5 final, hdmi_tx_ddc.c, definition order of step 5
+hdmi_tx_ddc.c	6	B0:8EEF	-	-	hd_tx_shell_init	hdmi_tx_ddc.c:hd_tx_shell_init	EXACT	same	-	GUESS	step 5 final, hdmi_tx_ddc.c, definition order of step 5
+hdmi_tx_ddc.c	7	B0:8F12	-	-	_hd_tx_shell_set_audio_mode	hdmi_tx_ddc.c:_hd_tx_shell_set_audio_mode	EXACT	same	-	GUESS	step 5 final, hdmi_tx_ddc.c, definition order of step 5
+hdmi_tx_ddc.c	8	B0:8F88	-	-	serm_mode_select	hdmi_tx_ddc.c:serm_mode_select	EXACT	rewritten	-	GUESS	step 5 final, hdmi_tx_ddc.c, definition order of step 5
+hdmi_tx_ddc.c	9	B0:8FBF	-	-	-	new	-	s-only	-	GUESS	s4 B0_hdmi_tx_ddc (R5: all 1 same area call); not in step 5 union text
+hdmi_tx_ddc.c	10	B0:8FDE	-	-	hd_tx_shell_reset_enable	serial_master_fd01.c:hd_tx_shell_reset_enable	EXACT	same	-	GUESS	F12 merge from single-caller serial_master_fd01.c (step 10 round 6 part M8-2)
+hdmi_tx_ddc.c	11	B0:92E7	-	-	_hdmi_vsdb_parse	hdmi_tx_ddc.c:_hdmi_vsdb_parse	EXACT	same	961	GUESS	step 5 final, hdmi_tx_ddc.c, definition order of step 5
+hdmi_tx_ddc.c	12	B0:93E4	-	-	_cea_ext_parse	hdmi_tx_ddc.c:_cea_ext_parse	EXACT	same	-	GUESS	step 5 final, hdmi_tx_ddc.c, definition order of step 5
+hdmi_tx_ddc.c	13	B0:963F	-	-	_edid_parse_descriptor	hdmi_tx_ddc.c:_edid_parse_descriptor	CONST	same	-	GUESS	step 5 final, hdmi_tx_ddc.c, definition order of step 5
+hdmi_tx_ddc.c	14	B0:977E	-	-	-	hdmi_tx_ddc.c:L?0333	-	same	-	GUESS	s4 B0_hdmi_tx_ddc (R5: all 1 same area call); not in step 5 union text
+hdmi_tx_ddc.c	15	B0:9796	-	-	_hdmi_vic_scan	hdmi_tx_ddc.c:_hdmi_vic_scan	EXACT	same	-	GUESS	step 5 final, hdmi_tx_ddc.c, definition order of step 5
+hdmi_tx_ddc.c	16	B0:99E6	-	-	_ddc_read	hdmi_tx_ddc.c:_ddc_read	EXACT	same	-	GUESS	step 5 final, hdmi_tx_ddc.c, definition order of step 5
+hdmi_tx_ddc.c	17	B0:9AD3	-	-	-	hdmi_tx_ddc.c:L?0418	-	rewritten	-	GUESS	s4 B0_hdmi_tx_ddc (R5: all 1 same area call); not in step 5 union text
+hdmi_tx_ddc.c	18	B0:9AEC	-	-	_ddc_read_seg	hdmi_tx_ddc.c:_ddc_read_seg	EXACT	modified	-	GUESS	step 5 final, hdmi_tx_ddc.c, definition order of step 5; entry B0:9AF0, 4 bytes entry code
+hdmi_tx_ddc.c	19	B0:9BFC	-	-	_edid_read_extensions	hdmi_tx_ddc.c:_edid_read_extensions	EXACT	modified	-	GUESS	step 5 final, hdmi_tx_ddc.c, definition order of step 5
+hdmi_tx_ddc.c	20	B0:9CAD	-	-	_edid_block_checksum_ok	hdmi_tx_ddc.c:_edid_block_checksum_ok	EXACT	same	-	GUESS	step 5 final, hdmi_tx_ddc.c, definition order of step 5
+hdmi_tx_ddc.c	21	B0:9E83	-	-	_edid_header_check	hdmi_tx_ddc.c:_edid_header_check	EXACT	same	-	GUESS	step 5 final, hdmi_tx_ddc.c, definition order of step 5
+hdmi_tx_ddc.c	22	B0:9EB5	-	-	_edid_parse_descriptors	hdmi_tx_ddc.c:_edid_parse_descriptors	EXACT	same	-	GUESS	step 5 final, hdmi_tx_ddc.c, definition order of step 5
+hdmi_tx_ddc.c	23	B0:9F5D	-	-	always_false	usb_event_ring.c:always_false	WEAK	s-only	-	GUESS	step 5 final, usb_event_ring.c, definition order of step 5
+hdmi_tx_ddc.c	24	B0:A328	-	-	_serm_write16	hdmi_tx_ddc.c:_serm_write16	EXACT	same	-	GUESS	step 5 final, hdmi_tx_ddc.c, definition order of step 5
+hdmi_tx_ddc.c	25	B0:A362	-	-	_hd_tx_phy_init	hdmi_tx_pll.c:_hd_tx_phy_init	EXACT	same	-	GUESS	F12 merge from single-caller hdmi_tx_pll.c (step 10 round 6 part M8-2)
+hdmi_tx_ddc.c	26	B0:A3A8	-	-	_serm_pll_program	hdmi_tx_ddc.c:_serm_pll_program	EXACT	same	-	GUESS	step 5 final, hdmi_tx_ddc.c, definition order of step 5
+hdmi_tx_ddc.c	27	B0:AB23	-	-	stream_start	hdmi_input_regs.c:stream_start	EXACT	same	-	GUESS	step 5 final, hdmi_input_regs.c, definition order of step 5
+hdmi_tx_ddc.c	28	B0:ACC3	-	-	_reg_read	reg8_port.c:_reg_read	EXACT	same	-	GUESS	step 5 final, reg8_port.c, definition order of step 5
+hdmi_tx_ddc.c	29	B0:ACCA	29	-	serial_master_timing_apply	hdmi_tx_ddc.c:serial_master_timing_apply	-	modified	-	GUESS	step 5 final, hdmi_tx_ddc.c, definition order of step 5; slot order MEASURED (step 5 final, 44 of 44)
+hdmi_tx_ddc.c	30	B0:A49D	30	-	_serm_read16	hdmi_tx_ddc.c:_serm_read16	EXACT	same	-	GUESS	step 5 final, hdmi_tx_ddc.c, definition order of step 5; slot order MEASURED (step 5 final, 44 of 44)
+hdmi_tx_ddc.c	31	B0:A2CA	31	-	_serm_write16_muxed	hdmi_tx_ddc.c:_serm_write16_muxed	EXACT	same	-	GUESS	step 5 final, hdmi_tx_ddc.c, definition order of step 5; slot order MEASURED (step 5 final, 44 of 44)
+hdmi_tx_ddc.c	32	B0:AD77	32	-	fd04_bit2_apply	hdmi_rx_status_regs.c:fd04_bit2_apply	EXACT	same	-	GUESS	step 5 final, hdmi_rx_status_regs.c, definition order of step 5; slot order MEASURED (step 5 final, 44 of 44)
+hdmi_tx_ddc.c	33	B0:ADAE	33	-	hd_tx_shell_video_mute_enable	hdmi_tx_ddc.c:hd_tx_shell_video_mute_enable	EXACT	slot-block	-	GUESS	step 5 final, hdmi_tx_ddc.c, definition order of step 5; slot order MEASURED (step 5 final, 44 of 44)
+hdmi_tx_ddc.c	34	B0:ADCF	-	-	hd_tx_shell_set_hd_out	hdmi_tx_ddc.c:hd_tx_shell_set_hd_out	EXACT	same	-	GUESS	step 5 final, hdmi_tx_ddc.c, definition order of step 5
+hdmi_tx_ddc.c	35	B0:ADE8	-	-	_hd_tx_shell_set_color_space	hdmi_tx_ddc.c:_hd_tx_shell_set_color_space	EXACT	same	-	GUESS	step 5 final, hdmi_tx_ddc.c, definition order of step 5
+hdmi_tx_ddc.c	36	B0:AE03	-	-	_hd_tx_shell_set_audio_bits	hdmi_tx_ddc.c:_hd_tx_shell_set_audio_bits	EXACT	same	-	GUESS	step 5 final, hdmi_tx_ddc.c, definition order of step 5
+hdmi_tx_ddc.c	37	B0:AE17	-	-	_hd_tx_shell_set_color_depth	hdmi_tx_ddc.c:_hd_tx_shell_set_color_depth	EXACT	same	-	GUESS	step 5 final, hdmi_tx_ddc.c, definition order of step 5
+hdmi_tx_ddc.c	38	B0:AE46	-	-	hd_tx_shell_set_audio_channels	hdmi_tx_ddc.c:hd_tx_shell_set_audio_channels	-	rewritten	-	GUESS	step 5 final, hdmi_tx_ddc.c, definition order of step 5
+hdmi_tx_ddc.c	39	B0:AE7A	-	-	_csc_code	swap_mode.c:_csc_code	EXACT	same	-	GUESS	F12 merge from single-caller swap_mode.c at O9 LARGE ahead of _csc_config (step 10 round 6 part M8-2)
+hdmi_tx_ddc.c	40	B0:AEED	-	-	_edid_max_mode	hdmi_tx_ddc.c:_edid_max_mode	EXACT	same	-	GUESS	step 5 final, hdmi_tx_ddc.c, definition order of step 5
+hdmi_tx_ddc.c	41	-	34	-	hd_tx_shell_null34	new	-	-	-	GUESS	REMOVED BY THE LINKER (step 5 F14, D13)
+hdmi_tx_ddc.c	42	B0:ADB8	35	-	hd_tx_shell_audio_mute_enable	hdmi_tx_ddc.c:hd_tx_shell_audio_mute_enable	EXACT	slot-block	-	GUESS	step 5 final, hdmi_tx_ddc.c, definition order of step 5; slot order MEASURED (step 5 final, 44 of 44)
+hdmi_tx_ddc.c	43	-	36	-	hd_tx_shell_null36	new	-	-	-	GUESS	REMOVED BY THE LINKER (step 5 F14, D13)
+hdmi_tx_ddc.c	44	B0:AE63	37	-	hd_tx_stop	hdmi_input_regs.c:hd_tx_stop	EXACT	same	-	GUESS	step 5 final, hdmi_input_regs.c, definition order of step 5; slot order MEASURED (step 5 final, 44 of 44)
+hdmi_tx_ddc.c	45	B0:8FF0	38	B0:8BD4	iec_fs_apply	iec_fs_apply.c:iec_fs_apply	-	s-only	-	GUESS	step 5 final, iec_fs_apply.c, definition order of step 5; slot order MEASURED (step 5 final, 44 of 44); one AJMP B0:8BD4; name: src/ms2131s hdmi_tx_ddc.c (work/link/b31s/00-place.tsv, WEAK), GUESS
+hdmi_tx_ddc.c	46	B0:893F	39	-	_hdmi_mode_apply	hdmi_tx_ddc.c:_hdmi_mode_apply	EXACT	same	-	GUESS	step 5 final, hdmi_tx_ddc.c, definition order of step 5; slot order MEASURED (step 5 final, 44 of 44)
+hdmi_tx_ddc.c	47	B0:AD88	40	-	fd02_fields_apply	serial_master_fields.c:fd02_fields_apply	EXACT	same	-	GUESS	step 5 final, serial_master_fields.c, definition order of step 5; slot order MEASURED (step 5 final, 44 of 44)
+hdmi_tx_ddc.c	48	B0:AE8F	41	-	_csc_config	video_mode_apply.c:_csc_config	CONST	modified	-	GUESS	step 5 final, video_mode_apply.c, definition order of step 5; slot order MEASURED (step 5 final, 44 of 44)
+hdmi_tx_ddc.c	49	B0:AEDC	42	-	hd_tx_shell_hpd	hdmi_tx_ddc.c:hd_tx_shell_hpd	EXACT	slot-block	-	GUESS	step 5 final, hdmi_tx_ddc.c, definition order of step 5; slot order MEASURED (step 5 final, 44 of 44)
+hdmi_tx_ddc.c	50	B0:9841	43	-	_edid_read	hdmi_tx_ddc.c:_edid_read	EXACT	same	-	GUESS	step 5 final, hdmi_tx_ddc.c, definition order of step 5; slot order MEASURED (step 5 final, 44 of 44)
+hdmi_input_regs.c	0	B0:8F97	-	-	regModifyDirect	hdmi_input_regs.c:regModifyDirect	-	same	-	GUESS	step 5 final, hdmi_input_regs.c, definition order of step 5
+hdmi_input_regs.c	1	B0:8FB1	-	-	_xwrite	reg8_port.c:xwrite	-	-	-	GUESS	src/ms2131s row hdmi_input_regs.c (work/link/b31s/00-place.tsv, EXACT) at no function of the inventory or place table
+ram_1e8c.c	0	B1:A491	-	-	_out_timing_apply	new	-	s-only	-	GUESS	here by its data: sole writer of ram_1e8c.c vo_hactive/vo_htotal (X:1E8C..1E8F) and owner of standalone 21 B ?CO?RAM_1E8C at C:2820 (step 10 round 5 part B5); name: src/ms2131s ram_1e8c.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+video_out_timing.c	0	B1:C85D	-	-	_brightness_apply	video_out_timing.c:_uvc_set_brightness	-	rewritten	-	GUESS	s4 B1_video_out_timing R5: weak name video_out_timing.c; origin: int1_isr binds _uvc_set_brightness to B1:C9A8 (00-place.tsv), SJMP B1:C9A0, AJMP B1:C85D; the name is the wrapper's; name: src/ms2131s video_out_timing.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+video_out_timing.c	1	B1:C8B1	-	-	_hue_apply	video_out_timing.c:_set_hue	-	modified	-	GUESS	s4 B1_video_out_timing R4: whole MS2131 file video_out_timing.c one object; origin: int1_isr binds _set_hue to B1:C9AE (00-place.tsv), SJMP B1:C9A6, AJMP B1:C8B1; the name is the wrapper's; name: src/ms2131s video_out_timing.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+video_out_timing.c	2	B1:C904	-	-	_saturation_apply	video_out_timing.c:_set_saturation	-	modified	-	GUESS	s4 B1_video_out_timing R4: whole MS2131 file video_out_timing.c one object; origin: int1_isr binds _set_saturation to B1:C9AC (00-place.tsv), SJMP B1:C9A4, AJMP B1:C904; the name is the wrapper's; name: src/ms2131s video_out_timing.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+video_out_timing.c	3	B1:C943	-	-	_contrast_apply	video_out_timing.c:_uvc_set_contrast	-	modified	-	GUESS	s4 B1_video_out_timing R4: whole MS2131 file video_out_timing.c one object; origin: int1_isr binds _uvc_set_contrast to B1:C9AA (00-place.tsv), SJMP B1:C9A2, SJMP B1:C943; the name is the wrapper's; name: src/ms2131s video_out_timing.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_rx_eq.c	0	B1:C087	-	-	f5ed_f5cf_enable	rx_f5ed_usb_reenum.c:f5ed_f5cf_enable	EXACT	same	-	GUESS	F12 merge from rx_f5ed_usb_reenum_b1.c (step 10 round 6 part M8-3)
+hdmi_rx_eq.c	1	B1:C719	-	-	source_scan	hdmi_rx_eq.c:source_scan	-	rewritten	-	GUESS	s4 B1_hdmi_rx_eq R4: whole MS2131 file hdmi_rx_eq.c one object
+hdmi_rx_eq.c	2	B1:C786	-	-	reg_f5c0_bit0	rx_f5c0_ready.c:reg_f5c0_bit0	EXACT	-	-	GUESS	F12 merge from rx_f5c0_ready.c (step 10 round 6 part M8-3); entry B1:C78D, 7 bytes entry code
+hdmi_rx_eq.c	3	B1:CC30	-	-	_hdmi_rx_setup	hdmi_rx_setup.c:_hdmi_rx_setup	EXACT	same	-	GUESS	F12 merge from hdmi_rx_setup.c (step 10 round 6 part M8-3)
+hdmi_rx_eq.c	4	B1:CCA9	-	-	_rx_eq_set	payload_size_rx_eq.c:_rx_eq_set	EXACT	same	-	GUESS	F12 merge from payload_size_rx_eq_b1.c (step 10 round 6 part M8-3)
+hdmi_rx_eq.c	5	B1:CCBE	-	-	rx_eq_train	hdmi_rx_eq_train.c:rx_eq_train	EXACT	same	-	GUESS	F12 merge from hdmi_rx_eq_train.c (step 10 round 6 part M8-3)
+hdmi_rx_eq.c	6	B1:CD74	-	-	rx_reset_pulse	hdmi_rx_eq.c:rx_reset_pulse	EXACT	-	-	GUESS	R4: hdmi_rx_eq.c, s4's R1-R4 object of hdmi_rx_eq.c in BANK1
+hdmi_rx_eq.c	7	B1:CD86	-	-	rx_eq_defaults	hdmi_rx_eq.c:rx_eq_defaults	EXACT	same	-	GUESS	s4 B1_hdmi_rx_eq R4: whole MS2131 file hdmi_rx_eq.c one object
+hdmi_rx_eq.c	8	B1:CDC9	-	-	f5e0_probe	rx_f5e0_probe.c:f5e0_probe	EXACT	same	-	GUESS	F12 merge from rx_f5e0_probe.c (step 10 round 6 part M8-3)
+mjpeg_encoder.c	0	B1:C230	-	-	mjpeg_encoder_setup	new	-	s-only	-	GUESS	MS2131 mjpeg_encoder.c:mjpeg_encoder_setup wrapper (entry B1:C233 with 3 B prelude B1:C230..C232) falling into _mjpeg_encoder_init B1:C238; s4's R5 put it in hdmi_input.c (step 10 round 5 part B5); name: src/ms2131s mjpeg_encoder.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+mjpeg_encoder.c	1	B1:C238	-	-	_mjpeg_encoder_init	mjpeg_encoder.c:mjpeg_encoder_setup	-	-	-	GUESS	src/ms2131s row mjpeg_encoder.c (work/link/b31s/00-place.tsv, EXACT) at no function of the inventory or place table; R4: own MS2131 file
+mjpeg_encoder.c	2	B1:CF81	-	-	mjpeg_head_clear	mjpeg_encoder.c:mjpeg_head_clear	RELOC	modified	-	GUESS	s4 B1_mjpeg_encoder R4: whole MS2131 file mjpeg_encoder.c one object
+mjpeg_encoder.c	3	B1:CFB5	-	-	_mjpeg_slice_config	new	-	s-only	-	GUESS	R5: sole caller _mjpeg_encoder_init B1:C238 in mjpeg_encoder.c; s4's R5 put it in hdmi_input.c (step 10 round 5 part B5); name: src/ms2131s mjpeg_encoder.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+new_b1ab12.c	0	B1:AB12	44	-	_audio_in_rate_set	hdmi_rx_front.c:hdmi_rx_front_init	-	rewritten	-	GUESS	s4 B1_S_only_B1AB12 R6: free component of 1; name: src/ms2131s new_b1ab12.c (work/link/b31s/00-place.tsv, EXACT) over hdmi_rx_front_init (-)
+new_b1ab12.c	1	B1:8B62	45	-	audio_mute_set	get_min_route.c:audio_mute_set	EXACT	same	-	GUESS	F12 merge slot 45 from get_min_route.c (step 10 round 6 part M8-3)
+new_b1ab12.c	2	B1:B7FA	46	-	audio_mute_clear	frame_rate_mode.c:audio_mute_clear	EXACT	same	-	GUESS	F12 merge slot 46 from frame_rate_mode.c (step 10 round 6 part M8-3)
+new_b1ab12.c	3	B1:B804	47	-	audio_mute_get	spi_flash_probe.c:audio_mute_get	EXACT	same	-	GUESS	F12 merge slot 47 from spi_flash_probe.c (step 10 round 6 part M8-3)
+new_b1ab12.c	4	B1:B810	48	-	_audio_in_enable	hdmi_input.c:L?0431	-	rewritten	-	GUESS	F12 merge slot 48 from new_b1b810.c (step 10 round 6 part M8-3); name: src/ms2131s new_b1ab12.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+new_b1ab12.c	5	B1:B831	49	-	_audio_in_format_set	new	-	s-only	-	GUESS	F12 merge slot 49 from new_b1b831.c (step 10 round 6 part M8-3); name: src/ms2131s new_b1ab12.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+new_b1ab12.c	6	B1:BBF5	50	-	audio_out_apply	new	-	s-only	-	GUESS	F12 merge slot 50 from new_b1bbf5.c (step 10 round 6 part M8-3); name: src/ms2131s new_b1ab12.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+new_b1ab12.c	7	B1:BCC3	-	-	_reg_modify	new?	-	same	-	GUESS	F12 merge from new_b1bbf5.c (slots 44-50 run, step 10 round 6 part M8-3); inventory name _regModify is placed at B1:82C4; name: src/ms2131s new_b1ab12.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+new_b1ab12.c	8	B1:C84F	-	-	sharpness_set	get_min_route.c:f065_bit3_apply	CONST	modified	-	GUESS	F12 merge from get_min_route.c (step 10 round 6 part M8-3); name: src/ms2131s new_b1ab12.c (work/link/b31s/00-place.tsv, EXACT) over f065_bit3_apply (CONST)
+new_b1ab12.c	9	B1:BBE7	-	-	f00c_bit5_update	frame_rate_mode.c:f00c_bit5_update	EXACT	same	-	GUESS	F12 merge from frame_rate_mode.c (step 10 round 6 part M8-3)
+new_b1ab12.c	10	B1:BCBF	-	-	-	new?	-	modified	-	GUESS	F12 merge from new_b1bbf5.c (step 10 round 6 part M8-3); inventory name _regModify is placed at B1:82C4
+paged_word_window.c	0	B1:BF1F	51	-	_winWordRead	paged_word_window.c:_winWordRead	EXACT	same	-	GUESS	s4 B1_paged_word_window R1: slot 51 file in run
+paged_word_window.c	1	B1:BE95	52	-	_winWordWrite	paged_word_window.c:_winWordWrite	EXACT	same	-	GUESS	s4 B1_paged_word_window R1: slot 52 file in run
+paged_word_window.c	2	B1:BF14	-	-	_win_page_set	paged_word_window.c:_win_page_set	-	s-only	-	GUESS	s4 B1_paged_word_window R5: all 2 same area callers in paged_word_window.c; name: _winWordWrite binds _win_page_set to B1:BF14 (00-place.tsv, EXACT)
+i2c_bitbang.c	0	B1:D1EC	-	-	i2c_bus_clear	new?	-	rewritten	-	GUESS	s4 B1_i2c_bitbang R5: weak name i2c_bitbang.c; inventory name _i2c_send_byte is placed at B1:D223; name: src/ms2131s i2c_bitbang.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+i2c_bitbang.c	1	B1:D20E	-	-	-	new?	-	modified	-	GUESS	s4 B1_i2c_bitbang R5: all 3 same area callers in i2c_bitbang.c; inventory name i2c_bb_start is placed at B1:D2ED
+i2c_bitbang.c	2	B1:D210	-	-	-	new?	-	modified	-	GUESS	s4 B1_i2c_bitbang R5: all 1 same area callers in i2c_bitbang.c; inventory name i2c_bb_start is placed at B1:D2ED
+i2c_bitbang.c	3	B1:D223	-	-	_i2c_send_byte	i2c_bitbang.c:_i2c_send_byte	EXACT	same	-	GUESS	s4 B1_i2c_bitbang R3: i2c_bitbang.c in i2c_bitbang.c
+i2c_bitbang.c	4	B1:D2C6	53	-	_i2c_read_reg	new?	-	rewritten	-	GUESS	s4 B1_i2c_bitbang R1w: slot 53 next to the run, weak name i2c_bitbang.c; inventory name _i2c_write_reg is placed at B1:D292; name: src/ms2131s i2c_bitbang.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+i2c_bitbang.c	5	B1:D292	54	-	_i2c_write_reg	i2c_bitbang.c:_i2c_write_reg	EXACT	same	-	GUESS	s4 B1_i2c_bitbang R1: slot 54 file in run
+i2c_bitbang.c	6	B1:D2ED	-	-	i2c_bb_start	i2c_bitbang.c:i2c_bb_start	EXACT	-	-	GUESS	R4: i2c_bitbang.c, s4's R1-R4 object of i2c_bitbang.c in BANK1
+i2c_bitbang.c	7	B1:D2F1	-	-	_i2c_recv_byte	new?	-	rewritten	-	GUESS	s4 B1_i2c_bitbang R5: all 1 same area callers in i2c_bitbang.c; inventory name _spin2 is placed at C:3330; name: src/ms2131s i2c_bitbang.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+i2c_bitbang.c	8	B1:D338	-	-	i2c_bb_stop	i2c_bitbang.c:i2c_bb_stop	EXACT	-	-	GUESS	R4: i2c_bitbang.c, s4's R1-R4 object of i2c_bitbang.c in BANK1
+i2c_bitbang.c	9	B1:D348	-	-	-	new?	-	modified	-	GUESS	s4 B1_i2c_bitbang R5: all 1 same area callers in i2c_bitbang.c; inventory name _delay_units_copy is placed at C:7B54
+lut_pad_spi_init_b1.c	0	B1:B7EB	55	C:7F95	spi_flash_init_api	new	-	s-only	-	GUESS	wrapper slot 55, LJMP C:7F95: split by jump target; one LJMP C:7F95; name: src/ms2131s lut_pad_spi_init_b1.c (work/link/b31s/00-place.tsv, WEAK), GUESS
+lut_pad_spi_init_b1.c	1	B1:D4F9	56	-	_flash_read_api	new?	-	rewritten	-	GUESS	F12 merge slot 56 from spi_nor_flash_api.c (step 10 round 6 part M8-3); inventory name _spi_read is placed at B1:B2B4; name: src/ms2131s lut_pad_spi_init_b1.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+lut_pad_spi_init_b1.c	2	B1:D510	57	-	_flash_write_api	new?	-	modified	-	GUESS	F12 merge slot 57 from spi_nor_flash_api.c (step 10 round 6 part M8-3); inventory name _flash_write is placed at B1:D52C; name: src/ms2131s lut_pad_spi_init_b1.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+lut_pad_spi_init_b1.c	3	B1:B7EE	58	B1:B407	_flash_erase_api	new	-	slot-block	-	GUESS	F12 merge slot 58 from spi_nor_flash_api.c (step 10 round 6 part M8-3); one AJMP B1:B407; name: src/ms2131s lut_pad_spi_init_b1.c (work/link/b31s/00-place.tsv, WEAK), GUESS
+lut_pad_spi_init_b1.c	4	B1:D36D	59	B1:D1EC	i2c_bus_clear_api	new	-	s-only	-	GUESS	F12 merge slot 59 from i2c_bitbang_api.c (step 10 round 6 part M8-3); one AJMP B1:D1EC; name: src/ms2131s lut_pad_spi_init_b1.c (work/link/b31s/00-place.tsv, WEAK), GUESS
+lut_pad_spi_init_b1.c	5	B1:D5F3	60	-	timers_start	new	-	s-only	-	GUESS	F12 merge slot 60 from cpu_clock_api.c (step 10 round 6 part M8-3); name: src/ms2131s lut_pad_spi_init_b1.c (work/link/b31s/00-place.tsv, WEAK), GUESS
+lut_pad_spi_init_b1.c	6	B1:D5F9	61	-	spi_flash_size_bytes	usb_event_ring.c:spi_flash_size_bytes	EXACT	same	-	GUESS	F12 merge slot 61 from usb_event_ring_b1.c (step 10 round 6 part M8-3)
+lut_pad_spi_init_b1.c	7	B1:CF8A	-	-	_lut128_load	lut_pad_spi_init.c:_lut128_load	RELOC	modified	-	GUESS	s4 B1_lut_pad_spi_init R4: whole MS2131 file lut_pad_spi_init.c one object
+spi_master.c	0	B1:B4F7	-	-	_spi_flash_exchange	spi_master.c:_spi_flash_exchange	EXACT	same	952	GUESS	s4 B1_spi_master R4: whole MS2131 file spi_master.c one object
+spi_master.c	1	B1:D36F	-	-	spi_read_byte	regbank_base.c:spi_read_byte	EXACT	same	-	GUESS	F12 merge from regbank_base_b1.c (step 10 round 6 part M8-3)
+spi_master.c	2	B1:D381	-	-	_spi_flash_read	spi_master.c:_spi_flash_read	EXACT	same	952	GUESS	s4 B1_spi_master R4: whole MS2131 file spi_master.c one object
+spi_master.c	3	B1:D49B	-	-	_spi_flash_stream	spi_master.c:_spi_flash_stream	EXACT	same	-	GUESS	s4 B1_spi_master R4: whole MS2131 file spi_master.c one object
+spi_master.c	4	B1:D4EF	-	-	_spi_xfer_byte	spi_xfer_hid_idle.c:_spi_xfer_byte	EXACT	same	-	GUESS	F12 merge from spi_xfer_hid_idle_b1.c (step 10 round 6 part M8-3)
+spi_nor_flash.c	0	B1:B407	62	-	_flash_erase_sector_checked	spi_nor_flash.c:_flash_erase_sector_checked	EXACT	same	-	GUESS	s4 B1_spi_nor_flash R1: slot 62 file in run
+spi_nor_flash.c	1	B1:B341	63	-	_flash_erase_block_checked	spi_nor_flash.c:_flash_erase_block_checked	EXACT	same	-	GUESS	s4 B1_spi_nor_flash R1: slot 63 file in run
+spi_nor_flash.c	2	B1:B3E9	-	-	flash_write_enable	spi_nor_flash.c:flash_write_enable	EXACT	same	-	GUESS	s4 B1_spi_nor_flash R3: spi_nor_flash.c in spi_nor_flash.c; ahead of slot 64 by the one byte frames X:1EAF, X:1EB0 (part L4)
+spi_nor_flash.c	3	B1:B637	-	-	_flash_read_status	spi_nor_flash.c:_flash_read_status	EXACT	same	-	GUESS	s4 B1_spi_nor_flash R3: spi_nor_flash.c in spi_nor_flash.c; ahead of slot 64 by the one byte frames X:1EAF, X:1EB0 (part L4)
+spi_nor_flash.c	4	B1:822B	64	-	flash_erase_chip_checked	spi_nor_flash.c:flash_erase_chip_checked	EXACT	same	-	GUESS	s4 B1_spi_nor_flash R1: slot 64 file in run
+spi_nor_flash.c	5	B1:B2B4	65	-	_spi_read	spi_nor_flash.c:_spi_read	EXACT	same	-	GUESS	s4 B1_spi_nor_flash R1: slot 65 file in run
+spi_nor_flash.c	6	B1:D52C	66	-	_flash_write	spi_nor_flash.c:_flash_write	EXACT	same	-	GUESS	s4 B1_spi_nor_flash R1: slot 66 file in run
+spi_nor_flash.c	7	B1:D66D	67	-	_flash_read_if_any	spi_nor_flash.c:_flash_read_if_any	EXACT	same	-	GUESS	s4 B1_spi_nor_flash R1: slot 67 file in run
+spi_nor_flash.c	8	B1:B5CC	-	-	_flash_page_program	spi_nor_flash.c:_flash_page_program	EXACT	same	-	GUESS	s4 B1_spi_nor_flash R3: spi_nor_flash.c in spi_nor_flash.c
+spi_nor_flash.c	9	B1:B67D	-	-	_flash_erase_sector	spi_nor_flash.c:_flash_erase_sector	EXACT	same	-	GUESS	s4 B1_spi_nor_flash R3: spi_nor_flash.c in spi_nor_flash.c
+spi_nor_flash.c	10	B1:B491	-	-	_flash_erase_block	spi_nor_flash.c:_flash_erase_block	EXACT	same	-	GUESS	s4 B1_spi_nor_flash R3: spi_nor_flash.c in spi_nor_flash.c
+spi_nor_flash.c	11	B1:B6D6	-	-	_flash_erase_chip	spi_nor_flash.c:_flash_erase_chip	EXACT	same	-	GUESS	s4 B1_spi_nor_flash R3: spi_nor_flash.c in spi_nor_flash.c
+spi_nor_flash.c	12	B1:B2E3	-	-	_flash_read	spi_nor_flash.c:_flash_read	EXACT	same	-	GUESS	s4 B1_spi_nor_flash R3: spi_nor_flash.c in spi_nor_flash.c
+spi_nor_flash.c	13	B1:B789	-	-	spi_flash_read_id	spi_nor_flash.c:spi_flash_read_id	EXACT	same	-	GUESS	s4 B1_spi_nor_flash R3: spi_nor_flash.c in spi_nor_flash.c
+spi_nor_flash.c	14	B1:B70B	-	-	_flash_read_to_usbram	spi_nor_flash.c:_flash_read_to_usbram	EXACT	same	-	GUESS	s4 B1_spi_nor_flash R3: spi_nor_flash.c in spi_nor_flash.c
+spi_nor_flash.c	15	B1:B5C9	-	-	flash_cs_release	spi_nor_flash.c:flash_cs_release	EXACT	same	-	GUESS	s4 B1_spi_nor_flash R5: all 6 same area callers in spi_nor_flash.c
+spi_nor_flash.c	16	B1:B5C3	-	-	-	new	-	s-only	-	GUESS	s4 B1_spi_nor_flash R5: all 1 same area callers in spi_nor_flash.c
+spi_nor_flash.c	17	B1:B7D8	-	-	-	new	-	s-only	-	GUESS	s4 B1_spi_nor_flash R5: all 1 same area callers in spi_nor_flash.c
+spi_nor_flash.c	18	B1:B7DC	-	-	-	new	-	s-only	-	GUESS	s4 B1_spi_nor_flash R5: all 1 same area callers in spi_nor_flash.c
+spi_nor_flash.c	19	B1:B634	-	-	spi_cs_low	spi_nor_flash.c:spi_cs_low	EXACT	-	-	GUESS	R4: spi_nor_flash.c, s4's R1-R4 object of spi_nor_flash.c in BANK1
+pixel_clock_pll.c	0	B1:AB7A	-	-	_pixel_pll_program	pixel_clock_pll.c:_pixel_pll_program	-	rewritten	-	GUESS	s4 B1_pixel_clock_pll R4: whole MS2131 file pixel_clock_pll.c one object
+pixel_clock_pll.c	1	B1:ADAE	-	-	_fracpll_enable	fracpll_enable.c:fracpll_enable	-	rewritten	-	GUESS	s4 B1_pixel_clock_pll R5: all 1 same area callers in pixel_clock_pll.c; name: body as src/ms2131/fracpll_enable.c:50-55: regModifyBool B1:8670 (slot 94) mask 7 of !on, delay_units C:3350 (10) on the enabling edge; B1:BCF0 calls regModifyBool only (s3/s-oracle map hint, MISS at item 0); name: src/ms2131s pixel_clock_pll.c (work/link/b31s/00-place.tsv, EXACT) over fracpll_enable (-)
+pixel_clock_pll.c	2	B1:CDEF	-	-	_fracpll_band_set	pixel_clock_pll.c:_fracpll_band_set	-	modified	-	GUESS	s4 B1_pixel_clock_pll R4: whole MS2131 file pixel_clock_pll.c one object
+pixel_clock_pll.c	3	B1:CE82	-	-	_pll_fixed_program	new	-	s-only	-	GUESS	here by its data: names pll_slot (record 102, 0x1EA4) through the LX51 block B1:A60F and its tail B1:CF3B; name: src/ms2131s pixel_clock_pll.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+pixel_clock_pll.c	4	B1:CF3B	-	-	-	spi_nor_flash.c:L?0094	-	rewritten	-	GUESS	B1:CE82's tail (AJMP at B1:CE8D, its one way in); names pll_slot
+pixel_clock_pll.c	5	B1:CF4B	-	-	pixclk_wait_ready	link_status_wait.c:pixclk_wait_ready	-	modified	-	GUESS	here by its data: names pll_slot at B1:CF50; its one caller _pixel_pll_program (B1:AD05)
+pixel_clock_pll.c	6	B1:D68A	68	-	_cpu_clock_set	cpu_clock.c:_cpu_clock_set	-	rewritten	-	GUESS	s4 B1_pixel_clock_pll R5: all 1 same area callees in pixel_clock_pll.c
+hdmi_input.c	0	B1:9845	69	-	_hdmi_input_start	hdmi_input.c:_hdmi_input_start	-	rewritten	-	GUESS	F12 merge slot 69 from new_b19845.c (step 10 round 6 part M8-3)
+hdmi_input.c	1	B1:BAAB	70	-	_audio_in_route	new	-	s-only	-	GUESS	F12 merge slot 70 from streamer_window_b1.c (step 10 round 6 part M8-3); name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	2	B1:ADFD	71	-	_audio_path_apply	audio_serial_port.c:_audio_serial_port_apply	-	rewritten	-	GUESS	F12 merge slot 71 from streamer_window_b1.c (step 10 round 6 part M8-3); name: s3/s-oracle map B1:ADFD with items 0-8 equal; 00-rows.tsv:5; B1:BB5F is its callee; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT) over _audio_serial_port_apply (-)
+hdmi_input.c	3	B1:AE7C	72	-	_usb_desc_stage	hdmi_input.c:usb_desc_stage	-	modified	-	GUESS	s4 B1_hdmi_input R1: slot 72 file in run; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT) over usb_desc_stage (-)
+hdmi_input.c	4	B1:D6F7	73	C:0016	intr_resume	new	-	s-only	-	GUESS	s4 B1_hdmi_input R1: slot 73 inside the run; one LJMP C:0016; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, WEAK), GUESS
+hdmi_input.c	5	B1:C082	74	-	video_output_halt	new	-	slot-block	-	GUESS	s4 B1_hdmi_input R1: slot 74 inside the run; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, WEAK), GUESS
+hdmi_input.c	6	B1:C6FF	75	-	video_output_resume	new?	-	modified	-	GUESS	s4 B1_hdmi_input R1: slot 75 inside the run; inventory name _spin2 is placed at C:3330; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	7	B1:D6FA	76	B1:8B62	hook_state_off	new	-	s-only	-	GUESS	s4 B1_hdmi_input R1: slot 76 inside the run; one LJMP B1:8B62; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, WEAK), GUESS
+hdmi_input.c	8	B1:B802	77	B1:B7FA	hook_flag_on	new	-	same	-	GUESS	s4 B1_hdmi_input R1: slot 77 inside the run; one SJMP B1:B7FA (inventory name audio_mute_clear by shape only); name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, WEAK), GUESS
+hdmi_input.c	9	B1:A61E	78	-	frame_rate_apply	hdmi_input.c:frame_rate_apply	-	rewritten	-	GUESS	s4 B1_hdmi_input R1: slot 78 file in run
+hdmi_input.c	10	B1:97D4	79	-	_hdcp_keys_set	hdmi_input.c:_hdcp_keys_set	-	rewritten	-	GUESS	s4 B1_hdmi_input R1: slot 79 inside the run
+hdmi_input.c	11	B1:90BE	80	-	_edid_install	hdmi_input.c:_edid_install	-	rewritten	-	GUESS	s4 B1_hdmi_input R1: slot 80 inside the run; name: slot 80, called from main C:30F2 as MS2131 main.c:489 calls edid_install; s3/s-oracle map and 00-rows.tsv:258; B1:BE54 is called from B1:9C8A
+hdmi_input.c	12	B1:8108	81	-	pixclk_monitor	hdmi_input.c:pixclk_monitor	-	modified	-	GUESS	s4 B1_hdmi_input R1: slot 81 file in run
+hdmi_input.c	13	B1:8696	82	-	input_state_task	hdmi_input.c:input_state_task	-	rewritten	-	GUESS	s4 B1_hdmi_input R1: slot 82 file in run
+hdmi_input.c	14	B1:82BE	-	-	-	new?	-	modified	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c; inventory name _regModify is placed at B1:82C4
+hdmi_input.c	15	B1:BD32	-	-	s2_defaults	new?	-	rewritten	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c; inventory name fd02_fields_apply is placed at B0:AD88; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	16	B1:868F	-	-	-	new?	-	rewritten	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c; inventory name _regClearBits is placed at B1:82D4
+hdmi_input.c	17	B1:D1E3	-	-	f600_bit0_set	block_enable_bit0.c:f600_bit0_set	EXACT	same	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c
+hdmi_input.c	18	B1:C182	-	-	capture_release	ep_num_fracpll.c:fracpll_pulse_on	-	rewritten	-	GUESS	s4 B1_hdmi_input R5: all 2 same area callers in hdmi_input.c; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT) over fracpll_pulse_on (-)
+hdmi_input.c	19	B1:CC01	-	-	_video_path_hw_init	new?	-	rewritten	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c; inventory name class_get_max_route is placed at C:5185; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	20	B1:C0B9	-	-	video_path_reapply	new?	-	rewritten	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c; inventory name usb_reenumerate is placed at C:759E; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	21	B1:C0FD	-	-	_video_mute_byte	-	-	-	-	GUESS	src/ms2131s row hdmi_input.c (work/link/b31s/00-place.tsv, EXACT) at no function of the inventory or place table
+hdmi_input.c	22	B1:D027	-	-	_scaler_decim_set	new	-	s-only	-	GUESS	R5: its one caller scaler_set_size B1:D13C (AJMP at B1:D1BB); its text MISSes in reg_modify.c after regModify and is EXACT in hdmi_input.c (step 10 round 4 part H4); s4's R5 went by its callee; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	23	B1:D13C	-	-	_scaler_set_size	scaler_size.c:_scaler_set_size	-	rewritten	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c
+hdmi_input.c	24	B1:AAFB	-	-	rx_interlace_set	hdmi_rx_front.c:rx_interlace_set	-	modified	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c
+hdmi_input.c	25	B1:AB04	-	-	fc85_bit1_apply	-	-	-	-	GUESS	src/ms2131s row hdmi_input.c (work/link/b31s/00-place.tsv, EXACT) at no function of the inventory or place table
+hdmi_input.c	26	B1:99DC	-	-	-	new?	-	rewritten	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c; inventory name hd_tx_shell_audio_mute_enable is placed at B0:ADB8
+hdmi_input.c	27	B1:D8BB	-	-	sys_default_hdmi_vendor_specific_config	hdmi_input.c:sys_default_hdmi_vendor_specific_config	EXACT	same	-	GUESS	s4 B1_hdmi_input R3: hdmi_input.c in hdmi_input.c
+hdmi_input.c	28	B1:B2B0	-	-	-	new?	-	modified	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c; inventory name _spi_read is placed at B1:B2B4
+hdmi_input.c	29	B1:D8C7	-	-	sys_default_hdmi_audio_config	hdmi_input.c:sys_default_hdmi_audio_config	EXACT	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c
+hdmi_input.c	30	B1:D8A5	-	-	sys_default_hdmi_video_config	hdmi_input.c:sys_default_hdmi_video_config	EXACT	same	-	GUESS	s4 B1_hdmi_input R3: hdmi_input.c in hdmi_input.c
+hdmi_input.c	31	B1:9C8A	-	-	scaler_window_apply	hdmi_input.c:scaler_window_apply	-	rewritten	-	GUESS	s4 B1_hdmi_input R3: hdmi_input.c in hdmi_input.c
+hdmi_input.c	32	B1:B152	-	-	_ram_block_digits	hdmi_input.c:_ram_block_digits	EXACT	same	-	GUESS	s4 B1_hdmi_input R3: hdmi_input.c in hdmi_input.c
+hdmi_input.c	33	B1:90F8	-	-	_cta_block_filter	hdmi_input.c:_cta_block_filter	-	modified	-	GUESS	s4 B1_hdmi_input R3: hdmi_input.c in hdmi_input.c
+hdmi_input.c	34	B1:8D17	-	-	_edid_patch_image	hdmi_input.c:_edid_patch_image	EXACT	same	-	GUESS	s4 B1_hdmi_input R3: hdmi_input.c in hdmi_input.c
+hdmi_input.c	35	B1:8BC1	-	-	edid_task	hdmi_input.c:edid_task	-	modified	-	GUESS	s4 B1_hdmi_input R3: hdmi_input.c in hdmi_input.c
+hdmi_input.c	36	B1:A1A0	-	-	_timing_differs	hdmi_input.c:_timing_differs	EXACT	same	-	GUESS	s4 B1_hdmi_input R3: hdmi_input.c in hdmi_input.c
+hdmi_input.c	37	B1:BE54	-	-	_out_format_apply	new?	-	rewritten	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c; inventory name _edid_install is B1:90BE's; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	38	B1:BE74	-	-	_out_f637_low_set	-	-	-	-	GUESS	src/ms2131s row hdmi_input.c (work/link/b31s/00-place.tsv, EXACT) at no function of the inventory or place table
+hdmi_input.c	39	B1:82EB	-	-	_frame_rate_mode	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 2 same area callers in hdmi_input.c; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	40	B1:83F6	-	-	win_path_direct_mjpeg_init	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	41	B1:8B27	-	-	-	hdmi_input.c:L?0526	-	rewritten	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c
+hdmi_input.c	42	B1:8B9A	-	-	-	hdmi_input.c:L?0450	-	modified	-	GUESS	s4 B1_hdmi_input R3: hdmi_input.c in hdmi_input.c
+hdmi_input.c	43	B1:96FE	-	-	-	hdmi_input.c:L?0443	-	same	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c
+hdmi_input.c	44	B1:9773	-	-	-	hdmi_input.c:L?0414	-	rewritten	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c
+hdmi_input.c	45	B1:97A6	-	-	-	hdmi_input.c:L?0453	-	rewritten	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c
+hdmi_input.c	46	B1:99A4	-	-	-	new	-	s-only	-	GUESS	s4 B1_hdmi_input kept, no rule decides: same area callers in hdmi_input.c, new_b19845.c (GUESS)
+hdmi_input.c	47	B1:99FB	-	-	-	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c
+hdmi_input.c	48	B1:9A92	-	-	win_pll2_rearm	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	49	B1:9AEB	-	-	win_path_nv12_init	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	50	B1:9BEE	-	-	win_path_slow_init	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	51	B1:9F0A	-	-	_video_path_select	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	52	B1:A2BC	-	-	_scaler_ratio_set	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	53	B1:A40A	-	-	s2_h_scale_enable	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	54	B1:A43F	-	-	-	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c
+hdmi_input.c	55	B1:A9C2	-	-	direct_mjpeg_vtotal_adjust	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	56	B1:AAE9	-	-	_f664_set	-	-	-	-	GUESS	src/ms2131s row hdmi_input.c (work/link/b31s/00-place.tsv, EXACT) at no function of the inventory or place table
+hdmi_input.c	57	B1:B22D	-	-	-	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c
+hdmi_input.c	58	B1:B231	-	-	-	hdmi_input.c:L?0409	-	rewritten	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c
+hdmi_input.c	59	B1:BD45	-	-	s2_v_scale_enable	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	60	B1:BD55	-	-	scaler_picture_defaults	new	-	s-only	-	GUESS	s4 B1_hdmi_input kept, no rule decides: same area callers in hdmi_input.c, new_b19845.c (GUESS); name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	61	B1:BD68	-	-	_fcba_low_set	-	-	-	-	GUESS	src/ms2131s row hdmi_input.c (work/link/b31s/00-place.tsv, EXACT) at no function of the inventory or place table
+hdmi_input.c	62	B1:BD5A	-	-	_scaler_picture_init	-	-	-	-	GUESS	src/ms2131s row hdmi_input.c (work/link/b31s/00-place.tsv, EXACT) at no function of the inventory or place table
+hdmi_input.c	63	B1:BD81	-	-	picture_proc_defaults	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	64	B1:BD95	-	-	chroma_stage4_enable	-	-	-	-	GUESS	src/ms2131s row hdmi_input.c (work/link/b31s/00-place.tsv, EXACT) at no function of the inventory or place table
+hdmi_input.c	65	B1:BDC3	-	-	luma_stage0_enable	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	66	B1:BDD3	-	-	luma_stage4_enable	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	67	B1:BDE3	-	-	chroma_stage0_enable	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	68	B1:BFB5	-	-	_s2_in_size_set	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	69	B1:BFE1	-	-	_s2_out_size_set	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	70	B1:C006	-	-	_s2_scale_ratio_set	hdmi_input.c:L?0539	-	rewritten	-	GUESS	s4 B1_hdmi_input R3: hdmi_input.c in hdmi_input.c; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	71	B1:C047	-	-	f660_bit0_apply	-	-	-	-	GUESS	src/ms2131s row hdmi_input.c (work/link/b31s/00-place.tsv, EXACT) at no function of the inventory or place table
+hdmi_input.c	72	B1:C051	-	-	output_recycle	output_recycle.c:L?0002	-	rewritten	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	73	B1:C0AC	-	-	video_out_reapply	hdmi_input.c:L?0417	-	rewritten	-	GUESS	s4 B1_hdmi_input R5: all 2 same area callers in hdmi_input.c; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	74	B1:C112	-	-	_input_colour_format_apply	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 2 same area callers in hdmi_input.c; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	75	B1:C654	-	-	-	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c
+hdmi_input.c	76	B1:C658	-	-	-	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c
+hdmi_input.c	77	B1:C65C	-	-	-	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c
+hdmi_input.c	78	B1:C660	-	-	-	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c
+hdmi_input.c	79	B1:C664	-	-	-	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c
+hdmi_input.c	80	B1:C668	-	-	-	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c
+hdmi_input.c	81	B1:C671	-	-	-	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c
+hdmi_input.c	82	B1:C67D	-	-	-	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c
+hdmi_input.c	83	B1:C681	-	-	-	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c
+hdmi_input.c	84	B1:C685	-	-	-	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c
+hdmi_input.c	85	B1:C689	-	-	-	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c
+hdmi_input.c	86	B1:C68D	-	-	-	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c
+hdmi_input.c	87	B1:C696	-	-	-	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c
+hdmi_input.c	88	B1:C69F	-	-	-	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c
+hdmi_input.c	89	B1:C6A5	-	-	-	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c
+hdmi_input.c	90	B1:C6A6	-	-	-	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c
+hdmi_input.c	91	B1:C6B6	-	-	-	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c
+hdmi_input.c	92	B1:C6CD	-	-	-	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c
+hdmi_input.c	93	B1:C6D1	-	-	-	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c
+hdmi_input.c	94	B1:C6E1	-	-	-	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c
+hdmi_input.c	95	B1:C7A5	-	-	-	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c
+hdmi_input.c	96	B1:C7AE	-	-	-	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c
+hdmi_input.c	97	B1:C7B7	-	-	-	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c
+hdmi_input.c	98	B1:C7C3	-	-	-	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c
+hdmi_input.c	99	B1:C7CF	-	-	-	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c
+hdmi_input.c	100	B1:C7E3	-	-	_otg_htotal_set	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	101	B1:C7EC	-	-	_otg_vtotal_set	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	102	B1:C7F5	-	-	_otg_hsync_set	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	103	B1:C7FE	-	-	_otg_vsync_set	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	104	B1:C807	-	-	_otg_win2_hstart_set	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	105	B1:C810	-	-	_otg_win2_hend_set	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	106	B1:C819	-	-	_otg_win2_vstart_set	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	107	B1:C822	-	-	_otg_win2_vend_set	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	108	B1:C82B	-	-	_otg_win1_hstart_set	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	109	B1:C834	-	-	_otg_win1_hend_set	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	110	B1:C83D	-	-	_otg_win1_vstart_set	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	111	B1:C846	-	-	_otg_win1_vend_set	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	112	B1:C8AA	-	-	-	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c
+hdmi_input.c	113	B1:C9A0	-	B1:C85D	_video_brightness_set	new	-	s-only	-	GUESS	s4 B1_hdmi_input kept, no rule decides: same area callers in hdmi_input.c, video_out_timing_api.c (GUESS); one AJMP B1:C85D; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, WEAK), GUESS
+hdmi_input.c	114	B1:C9A2	-	B1:C943	_video_contrast_set	new	-	s-only	-	GUESS	s4 B1_hdmi_input kept, no rule decides: same area callers in hdmi_input.c, video_out_timing_api.c (GUESS); one SJMP B1:C943; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, WEAK), GUESS
+hdmi_input.c	115	B1:C9A4	-	B1:C904	_video_saturation_set	new	-	s-only	-	GUESS	s4 B1_hdmi_input kept, no rule decides: same area callers in hdmi_input.c, video_out_timing_api.c (GUESS); one AJMP B1:C904; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, WEAK), GUESS
+hdmi_input.c	116	B1:C9A6	-	B1:C8B1	_video_hue_set	new	-	s-only	-	GUESS	s4 B1_hdmi_input kept, no rule decides: same area callers in hdmi_input.c, video_out_timing_api.c (GUESS); one AJMP B1:C8B1; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, WEAK), GUESS
+hdmi_input.c	117	B1:C9C2	-	-	_win_buf_end_set	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	118	B1:CA34	-	-	-	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c
+hdmi_input.c	119	B1:CA43	-	-	win_interlace_set	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	120	B1:CA74	-	-	_win_in_stride_set	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	121	B1:CA9D	-	-	_win_out_stride_set	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	122	B1:CB2C	-	-	win_path_scaler_init	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	123	B1:CBDD	-	-	-	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c
+hdmi_input.c	124	B1:D6FD	-	-	bandwidth_high_check	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	125	B1:D7CD	-	-	scaler_differ_check	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	126	B1:DA72	-	-	-	hdmi_input.c:L?0421	-	same	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c
+hdmi_input.c	127	B1:DA79	-	-	-	usb_uvc_stream.c:L?0106	-	same	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c
+hdmi_input.c	128	B1:DAB8	-	-	-	usb_uvc_stream.c:L?0119	-	same	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c
+hdmi_input.c	129	B1:DB96	-	-	-	new	-	s-only	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c
+hdmi_input.c	130	B1:DCD0	-	-	-	hdmi_rx_phy.c:L?0400	-	modified	-	GUESS	s4 B1_hdmi_input R5: all 1 same area callers in hdmi_input.c
+hdmi_input.c	131	B1:BCF0	-	-	_s2_sizes_mode_set	new?	-	rewritten	-	GUESS	R5: its one caller s2_defaults B1:BD32 (ACALL at B1:BD34); s4's R5 went by its callee regModify; inventory name fracpll_enable is B1:ADAE's; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	132	B1:BDA5	-	-	out_fmt_bit2_set	new	-	s-only	-	GUESS	R5: its one caller s2_defaults B1:BD32 (ACALL at B1:BD3C); s4's R5 went by its callee regModify; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	133	B1:BDB3	-	-	out_fmt_bit1_clear	new?	-	modified	-	GUESS	R5: its one caller s2_defaults B1:BD32 (ACALL at B1:BD38); s4's R5 went by its callee regModify; inventory name hd_tx_shell_reset_enable is placed at B0:8FDE; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	134	B1:BDF3	-	-	_out_format_set	pixel_clock_pll.c:_pll_gate	-	rewritten	-	GUESS	R5: its one caller out_format_apply B1:BE54 (ACALL at B1:BE68); the inventory name _pll_gate is by shape; s4's R5 went by its callee regModify; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT) over _pll_gate (-)
+hdmi_input.c	135	B1:9EB8	-	-	otg_update_wait	new?	-	modified	-	GUESS	R5: its one caller capture_release B1:C182 (LCALL at B1:C1FC); s4's R5 went by its callee regModify; inventory name _spin2 is placed at C:3330; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	136	B1:860F	-	-	win_path_bypass_init	new	-	s-only	-	GUESS	R5: its one caller video_path_hw_init B1:CC01 (LJMP at B1:CC2D); s4's R5 went by callee regClearBits (step 10 round 5 part A5); name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	137	B1:98E0	-	-	hdmi_rx_front_init	new	-	s-only	-	GUESS	F12 merge from new_b19845.c (step 10 round 6 part M8-3); name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	138	B1:AD49	-	-	audio_clk_block_init	streamer_window.c:audio_clk_block_init	-	rewritten	-	GUESS	F12 merge from streamer_window_b1.c (step 10 round 6 part M8-3)
+hdmi_input.c	139	B1:BB5F	-	-	audio_serial_port_init	new?	-	rewritten	-	GUESS	F12 merge from streamer_window_b1.c (step 10 round 6 part M8-3); inventory name _audio_serial_port_apply is B1:ADFD's; name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	140	B1:D6B8	-	-	audio_pads_init	hdmi_input.c:capture_restart	-	rewritten	-	GUESS	F12 merge from streamer_window_b1.c (step 10 round 6 part M8-3); name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT) over capture_restart (-)
+hdmi_input.c	141	B1:D6A8	-	-	_ddc_f065_bit4_set	hdmi_input.c:_ddc_f065_bit4_set	-	modified	-	GUESS	F12 merge from streamer_window_b1.c (step 10 round 6 part M8-3)
+hdmi_input.c	142	B1:A486	-	-	audio_f025_init	new	-	s-only	-	GUESS	F12 merge from streamer_window_b1.c (step 10 round 6 part M8-3); name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	143	B1:B90F	-	-	_audio_out_route	new	-	s-only	-	GUESS	F12 merge from streamer_window_b1.c (step 10 round 6 part M8-3); name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	144	B1:B930	-	-	_audio_pad_route	new	-	s-only	-	GUESS	F12 merge from streamer_window_b1.c (step 10 round 6 part M8-3); name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	145	B1:BA65	-	-	_audio_i2s_route	new	-	s-only	-	GUESS	F12 merge from streamer_window_b1.c (step 10 round 6 part M8-3); name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	146	B1:C9B0	-	-	video_status_get	video_status.c:video_status_get	RELOC	modified	-	GUESS	F12 merge from video_status.c (step 10 round 6 part M8-3)
+hdmi_input.c	147	B1:B868	-	-	_mix3_mode_apply	f0a0_mode.c:_mix3_mode_apply	-	modified	-	GUESS	F12 merge from f0a0_mode.c (step 10 round 6 part M8-3)
+hdmi_input.c	148	B1:B8D8	-	-	_audio_mix_apply	new	-	s-only	-	GUESS	F12 merge from f0a0_mode.c (step 10 round 6 part M8-3); name: src/ms2131s hdmi_input.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+hdmi_input.c	149	B1:B8DE	-	-	_mix3_route_apply	-	-	-	-	GUESS	src/ms2131s row hdmi_input.c (work/link/b31s/00-place.tsv, EXACT) at no function of the inventory or place table
+hdmi_input.c	150	B1:D010	-	-	in_format_enable	in_format_enable.c:in_format_enable	CONST	modified	-	GUESS	F12 merge from in_format_enable.c (step 10 round 6 part M8-3)
+hdmi_input.c	151	B1:8B58	-	-	video_mute_set	scaler_f6e9_flag.c:video_mute_set	-	-	-	GUESS	src/ms2131s row hdmi_input.c (work/link/b31s/00-place.tsv, EXACT) at no function of the inventory or place table
+hdmi_input.c	152	B1:8B6A	-	-	video_output_mute	-	-	-	-	GUESS	src/ms2131s row hdmi_input.c (work/link/b31s/00-place.tsv, EXACT) at no function of the inventory or place table
+hdmi_input.c	153	B1:99AE	-	-	win_en_set	-	-	-	-	GUESS	src/ms2131s row hdmi_input.c (work/link/b31s/00-place.tsv, EXACT) at no function of the inventory or place table
+hdmi_input.c	154	B1:9A88	-	-	win_b7_set	-	-	-	-	GUESS	src/ms2131s row hdmi_input.c (work/link/b31s/00-place.tsv, EXACT) at no function of the inventory or place table
+housekeeping_and_timer0_b1.c	0	B1:D8D4	83	-	housekeeping_pass	housekeeping_and_timer0.c:housekeeping_pass	-	rewritten	-	GUESS	s4 B1_cpu_clock R1: slot 83 file in run; name: MS2131 0xA07B housekeeping_pass, edited (R: modules NOTES 5, plan 4.3)
+video_out_timing_api.c	0	B1:C9A8	84	B1:C9A0	_uvc_set_brightness	new	-	s-only	-	GUESS	wrapper slot 84, SJMP B1:C9A0: split by jump target; name: int1_isr binds _uvc_set_brightness to B1:C9A8 (00-place.tsv), SJMP B1:C9A0, AJMP B1:C85D; one SJMP B1:C9A0
+video_out_timing_api.c	1	B1:C9AA	85	B1:C9A2	_uvc_set_contrast	new	-	s-only	-	GUESS	wrapper slot 85, SJMP B1:C9A2: split by jump target; name: int1_isr binds _uvc_set_contrast to B1:C9AA (00-place.tsv), SJMP B1:C9A2, SJMP B1:C943; one SJMP B1:C9A2
+video_out_timing_api.c	2	B1:C9AC	86	B1:C9A4	_set_saturation	new	-	s-only	-	GUESS	wrapper slot 86, SJMP B1:C9A4: split by jump target; name: int1_isr binds _set_saturation to B1:C9AC (00-place.tsv), SJMP B1:C9A4, AJMP B1:C904; one SJMP B1:C9A4
+video_out_timing_api.c	3	B1:C9AE	87	B1:C9A6	_set_hue	new	-	s-only	-	GUESS	wrapper slot 87, SJMP B1:C9A6: split by jump target; name: int1_isr binds _set_hue to B1:C9AE (00-place.tsv), SJMP B1:C9A6, AJMP B1:C8B1; one SJMP B1:C9A6
+video_out_timing_api.c	4	B1:D918	88	C:753E	usb_event_api	new	-	same	-	GUESS	F12 merge slot 88 from usb_event_ring_api.c (step 10 round 6 part M8-3); one LJMP C:753E (inventory name _mix3_route_set by shape only); name: src/ms2131s video_out_timing_api.c (work/link/b31s/00-place.tsv, WEAK), GUESS
+video_out_timing_api.c	5	B1:9EF8	89	C:0216	hd_tx_hpd_api	new	-	same	-	GUESS	F12 merge slot 89 from hdmi_tx_ddc_api.c (step 10 round 6 part M8-3); one LJMP C:0216 (inventory name _mix3_route_set by shape only); name: src/ms2131s video_out_timing_api.c (work/link/b31s/00-place.tsv, WEAK), GUESS
+video_out_timing_api.c	6	B1:B263	90	-	_pin_mux_select	pin_mux_select.c:_pin_mux_select	EXACT	same	-	GUESS	F12 merge slot 90 from pin_mux_select.c (step 10 round 6 part M8-3)
+reg_modify.c	0	B1:82C4	91	-	_regModify	reg_modify.c:_regModify	EXACT	same	-	GUESS	s4 B1_reg_modify R5: weak name reg_modify.c
+reg_modify.c	1	B1:82E5	92	-	_regSetBits	frame_rate_mode.c:_regSetBits	EXACT	slot-block	-	GUESS	s4 B1_S_only_B182E5 R6: free component of 1
+reg_modify.c	2	B1:82D4	93	-	_regClearBits	vector_gap_routines.c:_regClearBits	WEAK	slot-block	-	GUESS	s4 B1_S_only_B182D4 R6: free component of 1
+reg_modify.c	3	B1:8670	94	-	_regModifyBool	reg_modify_bool.c:_regModifyBool	EXACT	same	-	GUESS	s4 B1_reg_modify_bool R1: slot 94 file in run
+reg_modify.c	4	B1:9ACB	-	-	rx_f500_bit0_set	block_enable_bit0.c:rx_f500_bit0_set	EXACT	same	-	GUESS	s4 B1_reg_modify R5: all 1 same area callees in reg_modify.c
+reg_modify.c	5	B1:C710	-	-	rx_f5c0_bit0_set	block_enable_bit0.c:rx_f5c0_bit0_set	EXACT	same	-	GUESS	s4 B1_reg_modify R5: all 1 same area callees in reg_modify.c
+reg_modify.c	6	B1:83AB	-	-	-	new	-	s-only	-	GUESS	s4 B1_reg_modify kept, no rule decides: same area callers in hdmi_input.c, reg_modify.c (GUESS)
+reg_modify.c	7	B1:CBD8	-	-	-	new	-	s-only	-	GUESS	s4 B1_reg_modify_bool R5: all 1 same area callees in reg_modify_bool.c
+video_mode_table.c	0	B1:D91B	-	-	_mode_lookup	video_mode_table.c:_mode_lookup	CONST	modified	-	GUESS	s4 B1_video_mode_table R4: whole MS2131 file video_mode_table.c one object
+video_mode_table.c	1	B1:D990	-	-	_mode_not_in_table	new?	-	rewritten	-	GUESS	here by its data: scans static mode_table (C:25EF) and mode_count (C:272A) of video_mode_table.c, right after mode_lookup B1:D91B+117 (step 10 round 5 part A5); inventory name _mode_lookup is placed at B1:D91B; name: src/ms2131s video_mode_table.c (work/link/b31s/00-place.tsv, EXACT), GUESS
+reg32_port.c	0	B1:804B	95	-	_win_write	reg32_port.c:_win_write	EXACT	same	-	GUESS	s4 B1_reg32_port R1: slot 95 file in run
+reg32_port.c	1	B1:8096	96	-	_reg_modify32	reg32_port.c:_reg_modify32	EXACT	same	-	GUESS	s4 B1_reg32_port R1: slot 96 file in run
+reg32_port.c	2	B1:80E9	97	-	_reg_set_bits32	reg32_port.c:_reg_set_bits32	EXACT	same	-	GUESS	s4 B1_reg32_port R1: slot 97 file in run
+reg32_port.c	3	B1:8649	98	-	_reg_clear_bits32	reg32_port.c:_reg_clear_bits32	EXACT	same	-	GUESS	s4 B1_reg32_port R1: slot 98 file in run
+reg32_port.c	4	B1:862F	99	-	_reg_modify_bool32	reg32_port.c:_reg_modify_bool32	EXACT	rewritten	-	GUESS	s4 B1_reg32_port R1: slot 99 file in run
+reg32_port.c	5	B1:827A	100	-	_read32	reg32_port.c:_read32	EXACT	same	-	GUESS	s4 B1_reg32_port R1: slot 100 file in run
+reg32_port.c	6	B1:8000	101	-	_write32	reg32_port.c:_write32	EXACT	rewritten	-	GUESS	s4 B1_reg32_port R1w: slot 101 next to the run, weak name reg32_port.c
+reg32_port.c	7	B1:D9E1	-	-	_win_read	reg32_port.c:_win_read	EXACT	same	-	GUESS	s4 B1_reg32_port R3: reg32_port.c in reg32_port.c
+reg32_port.c	8	B1:8224	-	-	-	new	-	s-only	-	GUESS	s4 B1_reg32_port R5: all 1 same area callers in reg32_port.c
+INIT.obj	0	C:002D	-	-	INIT	-	-	startup	-	MEASURED	target.py runtime extents
+C51L.LIB	0	C:22A2	-	-	_abs	c51lib_abs.c:_abs	EXACT	same	-	READ	plan 3 library row: ?PR?_ABS?ABS C:22A2-22AD 12 B of C51L.LIB (00-library.tsv _ABS)
+C51L.LIB	1	C:00AD	-	-	?C?SLDIV	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	2	C:00E3	-	-	-	-	-	runtime	-	READ	00-library.tsv, inside ?C?SLDIV C:00AD
+C51L.LIB	3	C:1436	-	-	-	-	-	runtime	-	READ	00-library.tsv, inside ?C?COPY_LOOPS C:139A
+C51L.LIB	4	C:146A	-	-	?C?COPY	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	5	C:1490	-	-	?C?CLDPTR	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	6	C:14A9	-	-	?C?CLDOPTR	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	7	C:14D6	-	-	?C?CSTPTR	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	8	C:14E8	-	-	?C?CSTOPTR	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	9	C:150A	-	-	?C?IMUL	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	10	C:151C	-	-	?C?UIDIV	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	11	C:1571	-	-	?C?IILDX	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	12	C:1587	-	-	?C?ILDIX	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	13	C:159D	-	-	?C?ILDPTR	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	14	C:15C8	-	-	?C?ILDOPTR	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	15	C:1600	-	-	?C?IILDOPTR	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	16	C:164D	-	-	?C?ISTPTR	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	17	C:166C	-	-	?C?ISTOPTR	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	18	C:1699	-	-	?C?LMUL	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	19	C:16E8	-	-	-	-	-	runtime	-	READ	00-library.tsv, inside ?C?LMUL C:1699
+C51L.LIB	20	C:1724	-	-	?C?ULDIV	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	21	C:17B6	-	-	?C?LNOT	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	22	C:17C3	-	-	?C?SLCMP	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	23	C:17D9	-	-	?C?ULCMP	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	24	C:17EA	-	-	?C?ULSHR	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	25	C:17FD	-	-	?C?LSHL	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	26	C:1810	-	-	?C?LLDPTR	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	27	C:1830	-	-	?C?LLDOPTR	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	28	C:1860	-	-	?C?LSTPTR	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	29	C:187A	-	-	?C?LSTOPTR	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	30	C:189E	-	-	?C?LLDIDATA	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	31	C:18AA	-	-	?C?LLDCODE	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	32	C:18BA	-	-	?C?LLDOPTR0	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	33	C:191F	-	-	?C?LSTIDATA	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	34	C:192B	-	-	?C?LSTXDATA	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	35	C:1937	-	-	?C?LSTKXDATA	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	36	C:194E	-	-	?C?LSTKMOVX	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	37	C:1968	-	-	?C?LSTKPTR	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	38	C:1982	-	-	?C?LSTKOPTR	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	39	C:19A6	-	-	?C?OFFXADD	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	40	C:19B2	-	-	?C?PLDPTR	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	41	C:19D2	-	-	?C?PSTPTR	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	42	C:1A21	-	-	?C?PLDOPTR	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	43	C:1A51	-	-	?C?PSTOPTR	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	44	C:1AAA	-	-	?C?CCASE	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	45	C:1AD0	-	-	?C?ICASE	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	46	C:1AFD	-	-	?C?LCASE	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	47	C:1B37	-	-	?C?ICALL	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	48	C:1B3D	-	-	?C?LIMUL	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	49	C:1B6A	-	-	?C?MEMSET	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	50	C:1B96	-	-	?C?LLDXDATA	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	51	C:1BA2	-	-	?C?LLDPDATA	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	52	C:1BAE	-	-	?C?LLDIDATA0	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	53	C:1BBB	-	-	?C?LLDXDATA0	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	54	C:1BC7	-	-	?C?LLDPDATA0	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	55	C:1BD4	-	-	?C?LLDCODE0	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	56	C:1BE4	-	-	?C?LSTPDATA	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	57	C:1BF0	-	-	?C?LSTKIDATA	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	58	C:1C09	-	-	?C?LSTKPDATA	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	59	C:1C22	-	-	?C?PLDIDATA	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	60	C:1C2B	-	-	?C?PSTIDATA	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	61	C:1C34	-	-	?C?PLDXDATA	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	62	C:1C3D	-	-	?C?PSTXDATA	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	63	C:1C46	-	-	?C?PLDPDATA	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	64	C:1C4F	-	-	?C?PSTPDATA	-	-	runtime	-	READ	00-library.tsv
+C51L.LIB	65	C:1C58	-	-	?C?PLDCODE	-	-	runtime	-	READ	00-library.tsv

@@ -1,0 +1,131 @@
+#!/usr/bin/env python3
+"""The flash file from s8link's code image: 0x30 byte header, code, 4 byte trailer
+(work/analysis/10-container-spec.md 3, 5.1, 7, 8, 9, 11). Code length and both checksums come
+from the code; every other header field from the target's hdr in work/scripts/target.py.
+
+V2, flat: the code as linked. V3, banked (a target with views): the code by physical address,
+C:0000-7FFF, B0:8000-FFFF, B1:8000-FFFF, FF padded to 0x18000 bytes; B0:FFD0-FFFF, FF in a
+link, holds a copy of C:7FD0-7FFF. V3b: a V3 file, FF to 0x1A000, then the OSD bitmaps the
+code loads from there, outside every checksum.
+
+usage: s8image [--target NAME] [--dir DIR] [--osd FILE] [-o FILE]
+       s8image --roundtrip FILE
+  --target     as s8link (default ms2131)
+  --dir        s8link's build directory; reads DIR/out/NAME.bin (default as s8link)
+  --osd        V3b OSD payload appended at 0x1A000 (default from target osd / reference)
+  -o           output (default DIR/out/NAME.flash.bin)
+  --roundtrip  unpack FILE into the code a link writes, the header fields no code gives and
+               the OSD data; pack them as a link's code is packed
+Compares the result with the target's reference flash file, or with FILE; exit 1 on any
+difference.
+"""
+import hashlib, os, struct, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+sys.path.insert(0, ROOT + '/tools/lib')
+import target
+
+BANKED, OSD = 0x18000, 0x1A000
+
+
+def arg(flag, default=None):
+    return sys.argv[sys.argv.index(flag) + 1] if flag in sys.argv else default
+
+
+def slot(s):
+    """Length prefixed ASCII string slot: length byte = len + 1, 0xFF pad."""
+    if s is None:
+        return b'\xff' * 16
+    b = s.encode('ascii')
+    assert len(b) <= 15, s
+    return (bytes([len(b) + 1]) + b).ljust(16, b'\xff')
+
+
+def unslot(b):
+    return None if b == b'\xff' * 16 else b[1:b[0]].decode('ascii')
+
+
+def header(code, h):
+    assert len(code) <= 0xFC00 or len(code) == BANKED, 'code over the flash path limit'
+    # the vendor tool truncates the length to 16 bits: 0x8000 for V3 (spec 8.3)
+    return (b'\x3c\xc3' + struct.pack('>HHHB', len(code) & 0xFFFF, h['vid'], h['pid'], h['flags'])
+            + h['reserved'] + bytes(h['stamp']) + slot(h['video']) + slot(h['audio']))
+
+
+def flash(code, h, osd=b''):
+    if len(code) == BANKED:
+        assert code[0xFFD0:0x10000] == b'\xff' * 0x30, 'bank 0 code in B0:FFD0-FFFF'
+        code = code[:0xFFD0] + code[0x7FD0:0x8000] + code[0x10000:]
+    hd = header(code, h)
+    # 3C C3: the build stamp 0x0C..0x0F is outside the header sum
+    hsum = (sum(hd[0x02:0x0C]) + sum(hd[0x10:0x30])) & 0xFFFF
+    img = hd + code + struct.pack('>HH', hsum, sum(code) & 0xFFFF)
+    return img.ljust(OSD, b'\xff') + osd if osd else img
+
+
+def unpack(d):
+    """flash file -> (code as a link writes it, hdr as target.py writes it, OSD data)"""
+    assert d[:2] == b'\x3c\xc3', 'magic ' + d[:2].hex()
+    n = d[2] << 8 | d[3]
+    # 0x8000 in every S file; no flat file in references/ is below 0xC8E7
+    n = BANKED if n == 0x8000 else n
+    assert len(d) >= 0x34 + n, 'file ends at %X, its length field needs %X' % (len(d), 0x34 + n)
+    code = bytearray(d[0x30:0x30 + n])
+    if n == BANKED:
+        code[0xFFD0:0x10000] = b'\xff' * 0x30
+    vid, pid, flags = struct.unpack('>HHB', d[4:9])
+    h = dict(vid=vid, pid=pid, flags=flags, reserved=d[9:12], stamp=tuple(d[12:16]),
+             video=unslot(d[0x10:0x20]), audio=unslot(d[0x20:0x30]))
+    return bytes(code), h, d[OSD:] if n == BANKED else b''
+
+
+def roundtrip(f):
+    d = open(f, 'rb').read()
+    try:
+        code, h, osd = unpack(d)
+        img = flash(code, h, osd)
+    except (AssertionError, ValueError) as e:
+        print('%s: %d bytes, cannot unpack: %s' % (f, len(d), e))
+        return 1
+    n = len(code)
+    kind = 'V2' if n != BANKED else 'V3b' if osd else 'V3'
+    if img == d:
+        computed = 'magic, length %04X, %strailer %s%s' % (
+            n & 0xFFFF, 'B0:FFD0-FFFF, ' if n == BANKED else '',
+            img[0x30 + n:0x34 + n].hex(' ', 2).upper(), ', FF to %X' % OSD if osd else '')
+        carried = 'vid pid flags reserved stamp slots' + (
+            ', %X-%X' % (OSD, len(d) - 1) if osd else '')
+        print('%s: %s, %d bytes, roundtrip equal; computed %s; carried %s'
+              % (f, kind, len(d), computed, carried))
+        return 0
+    diff = [i for i in range(max(len(d), len(img)))
+            if i >= len(d) or i >= len(img) or d[i] != img[i]]
+    i = diff[0]
+    at = ('header' if i < 0x30 else
+          (target.fmt_addr(i - 0x30) if n == BANKED else '%04X' % (i - 0x30)) if i < 0x30 + n
+          else 'trailer' if i < 0x34 + n else 'past the trailer')
+    print('%s: %s, %d bytes, roundtrip DIFFERS in %d bytes, first at file 0x%X (%s)%s'
+          % (f, kind, len(d), len(diff), i, at,
+             '' if len(d) == len(img) else ', repacked %d bytes' % len(img)))
+    return 1
+
+
+if '--roundtrip' in sys.argv:
+    sys.exit(roundtrip(arg('--roundtrip')))
+TGT = target.get(arg('--target', 'ms2131'))
+DIR = os.path.abspath(arg('--dir', ROOT + '/build/link'
+                          + ('' if TGT['name'] == 'ms2131' else '-' + TGT['name'])))
+src = DIR + '/out/' + TGT['name'] + '.bin'
+out = arg('-o', DIR + '/out/' + TGT['name'] + '.flash.bin')
+code = open(src, 'rb').read()
+ref = open(TGT['flash'], 'rb').read()
+osd_arg = arg('--osd')
+osd = (open(osd_arg, 'rb').read() if osd_arg else
+       open(TGT['osd'], 'rb').read() if isinstance(TGT.get('osd'), str) else
+       ref[OSD:] if TGT.get('osd') else b'')
+img = flash(code.ljust(BANKED, b'\xff') if 'views' in TGT else code, TGT['hdr'], osd)
+open(out, 'wb').write(img)
+print('%s: %d bytes, sha256 %s, %s' % (out, len(img), hashlib.sha256(img).hexdigest(),
+                                         'equals ' + os.path.basename(TGT['flash']) if img == ref
+                                         else 'DIFFERS from ' + os.path.basename(TGT['flash'])))
+sys.exit(img != ref)

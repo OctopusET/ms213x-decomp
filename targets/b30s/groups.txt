@@ -1,0 +1,50 @@
+# b30s LX51 input objects in command file order (M3).
+# Checked by tools/s8modcheck --target b30s.
+area	object	tag	init	dirs	test	note
+COMMON	L51_BANK.obj	MEASURED	-	A51 install L51_BANK.A51 V2.22, ?B_MODE 4, SWITCHn MOV 0FFH,#n	-	-
+COMMON	main.c	GUESS	-	CODE SYMBOLS LARGE OPTIMIZE(9,SPEED) OBJECTADVANCED C51VER(952)	M1/M8: _dev_cfg_defaults first in COMMON (C:2395) and ?CO?MAIN Block A C:02BC-10D5	first code COMMON object; owns Block A ?CO?MAIN C:02BC-10D5 (3610 B)
+COMMON	usb_app.c	GUESS	0-12	CODE SYMBOLS LARGE OPTIMIZE(9,SPEED) OBJECTADVANCED C51VER(952)	M3/M5: s8initcmp records 0-12 (USB strings and 345F:2132 device descriptors) and stream_state_sync (C:37FD)	owns records 0-12 and stream_state_sync (C:37FD)
+COMMON	uvc_uac_requests.c	GUESS	13	CODE SYMBOLS LARGE OPTIMIZE(9,SPEED) OBJECTADVANCED C51VER(952)	M3/M4: s8initcmp record 13 (X:1124) and carried b31s rows	carried from b31s uvc_uac_requests.c
+COMMON	ram_118d.c	GUESS	-	LARGE C51VER(952)	M3: fills 1 B XDATA hole at 0x118D below ?XD?USB_GLOBALS (0 B DATA)	data only, 1 B XDATA gap_118d, 0 B DATA
+COMMON	dwc3_gadget.c	GUESS	-	CODE SYMBOLS LARGE OPTIMIZE(9,SPEED) OBJECTADVANCED C51VER(952)	M4: carried b31s dwc3_gadget.c rows	carried from b31s dwc3_gadget.c
+COMMON	usb_device_ctrl.c	GUESS	14	CODE SYMBOLS LARGE OPTIMIZE(9,SPEED) OBJECTADVANCED C51VER(952)	M3/M4: s8initcmp record 14 (X:1F85) and carried b31s rows	carried from b31s usb_device_ctrl.c
+COMMON	usb_globals.c	GUESS	15-37	LARGE C51VER(952)	M3: s8initcmp records 15-37 as one run	data only, 23 records matching b31s usb_globals.c
+COMMON	vendor_cmd_channel.c	GUESS	38-41	CODE SYMBOLS LARGE OPTIMIZE(9,SPEED) OBJECTADVANCED C51VER(952)	M3/M5: s8initcmp records 38-41 and vendor_cmd rows	carried from b31s vendor_cmd_channel.c
+COMMON	usb_ep0_control.c	GUESS	42-43	CODE SYMBOLS LARGE OPTIMIZE(9,SPEED) OBJECTADVANCED C51VER(952)	M3/M5: s8initcmp records 42-43 and EP0 rows	carried from b31s usb_ep0_control.c
+COMMON	uvc_vs_probe.c	GUESS	-	CODE SYMBOLS LARGE OPTIMIZE(9,SPEED) OBJECTADVANCED C51VER(952)	M4/M5: uvc_vs_probe rows	carried from b31s uvc_vs_probe.c
+COMMON	usb_uvc_stream.c	GUESS	-	CODE SYMBOLS LARGE OPTIMIZE(9,SPEED) OBJECTADVANCED C51VER(952)	M4/M5: usb_uvc_stream rows and 52 B CONST	carried from b31s usb_uvc_stream.c
+COMMON	dwc3_core.c	GUESS	-	CODE SYMBOLS LARGE OPTIMIZE(9,SPEED) OBJECTADVANCED C51VER(952)	M4: carried b31s dwc3_core.c rows	carried from b31s dwc3_core.c
+COMMON	usb_isr.c	GUESS	-	CODE SYMBOLS LARGE OPTIMIZE(9,SPEED) OBJECTADVANCED C51VER(952)	M4: usb_isr at C:6F9C (vector C:0003)	carried from b31s usb_isr.c
+COMMON	housekeeping_and_timer0.c	GUESS	44-49	CODE SYMBOLS LARGE OPTIMIZE(9,SPEED) OBJECTADVANCED C51VER(952)	M3/M4: s8initcmp records 44-49 (6 DATA records) and timer ISRs	carried from b31s housekeeping_and_timer0.c (no CJC8988 table)
+COMMON	sfr_reg_window.c	GUESS	-	CODE SYMBOLS LARGE OPTIMIZE(9,SPEED) OBJECTADVANCED C51VER(952)	M4: carried b31s sfr_reg_window.c rows	carried from b31s sfr_reg_window.c
+COMMON	ram_1e85.c	GUESS	50-51	LARGE C51VER(952)	M3: s8initcmp records 50-51 (X:1F60, X:1F5F, 0 readers)	data only; counterpart of b31s ram_1e85.c records 68-69
+COMMON	cpu_clock.c	GUESS	-	CODE SYMBOLS LARGE OPTIMIZE(9,SPEED) OBJECTADVANCED C51VER(952)	M4: _spin2 and _delay_units rows (no codec helpers)	carried from b31s cpu_clock.c (no external codec)
+COMMON	vendor_cmd_unknown.c	GUESS	-	CODE SYMBOLS LARGE OPTIMIZE(9,SPEED) OBJECTADVANCED C51VER(952)	M3/M5: _cmd_unknown at C:0006 (3 B LJMP ?C?CLDPTR)	carried from b31s vendor_cmd_unknown.c
+COMMON	lut_pad_spi_init.c	GUESS	-	CODE SYMBOLS LARGE OPTIMIZE(9,SPEED) OBJECTADVANCED C51VER(952)	M4: spi_flash_master_init at C:7393	carried from b31s lut_pad_spi_init.c
+COMMON	removed_callers.c	GUESS	-	CODE SYMBOLS LARGE OPTIMIZE(9,SPEED) OBJECTADVANCED C51VER(952)	M1: slot 4 (_errdet_wrong_status) D13 outside caller	D13: slot 4 outside caller in COMMON (0 null slots in b30s)
+COMMON	STARTUP.obj	MEASURED	-	A51 install STARTUP.A51, #if 0 -> #if 1	-	-
+BANK0	ms7200_drv_hdmi_rx.c	READ	-	CODE SYMBOLS LARGE OPTIMIZE(9,SPEED) OBJECTADVANCED C51VER(952)	-	SDK ms7200_drv_hdmi_rx.c, slots 0-15, plus stream_start B0:9AB7 and hdmi_rx_get_audio_fifo_status B0:9957
+BANK0	ms7200.c	READ	52	CODE SYMBOLS LARGE OPTIMIZE(9,SPEED) OBJECTADVANCED C51VER(952)	-	SDK ms7200.c, slots 16-27 (hdmirx_hpd_config live at slot 24), record 52 X:1F86
+BANK1	ram_1e8c.c	GUESS	53-54	CODE SYMBOLS LARGE OPTIMIZE(9,SPEED) OBJECTADVANCED C51VER(952)	M3/M5: s8initcmp records 53-54 (X:1F66, X:1F68) and out_timing_apply	carried from b31s ram_1e8c.c
+BANK1	video_out_timing.c	GUESS	55-74	CODE SYMBOLS LARGE OPTIMIZE(9,SPEED) OBJECTADVANCED C51VER(952)	M3/M4: s8initcmp records 55-74 (20 gain records) and picture controls	carried from b31s video_out_timing.c
+BANK1	ram_1e90.c	GUESS	75-77	LARGE C51VER(952)	M3: s8initcmp records 75-77	data only; counterpart of b31s ram_1e90.c
+BANK1	hdmi_rx_eq.c	GUESS	78-81	CODE SYMBOLS LARGE OPTIMIZE(9,SPEED) OBJECTADVANCED C51VER(952)	M3/M4: s8initcmp records 78-81 and hdmi_rx_eq rows	carried from b31s hdmi_rx_eq.c
+BANK1	ram_1ea4.c	GUESS	82	LARGE C51VER(952)	M3: s8initcmp record 82 (X:1F7C)	data only; counterpart of b31s ram_1ea4.c
+BANK1	mjpeg_encoder.c	GUESS	83-84	CODE SYMBOLS LARGE OPTIMIZE(9,SPEED) OBJECTADVANCED C51VER(952)	M3/M4: s8initcmp records 83-84 and mjpeg_encoder rows	carried from b31s mjpeg_encoder.c
+BANK1	i2c_dly.c	GUESS	85	LARGE C51VER(952)	M3: s8initcmp record 85 (D:0x1B = 5, 1 B ?DT?I2C_DLY, 0 B XDATA)	data only; split from uvc_controls.c for zero-pin D:0x1B placement
+BANK1	uvc_controls.c	GUESS	-	LARGE C51VER(952)	M3: 11 B ?DT?UVC_CONTROLS (D:0x2E..0x38) and 10 B ?XD?UVC_CONTROLS (X:1F33..1F3C)	data only; UVC class state (0 init records)
+BANK1	ram_1e9b.c	GUESS	86-88	LARGE C51VER(952)	M3: s8initcmp records 86-88 (X:1F75-1F77)	data only; counterpart of b31s ram_1e9b.c
+BANK1	new_b1ab12.c	GUESS	-	CODE SYMBOLS LARGE OPTIMIZE(9,SPEED) OBJECTADVANCED C51VER(952)	M4: slots 28-33 carried from b31s new_b1ab12.c	slots 28-33 audio input control
+BANK1	paged_word_window.c	GUESS	-	CODE SYMBOLS LARGE OPTIMIZE(9,SPEED) OBJECTADVANCED C51VER(952)	M4: slots 34-35 carried from b31s paged_word_window.c	slots 34-35 _winWordRead/_winWordWrite
+BANK1	lut_pad_spi_init_b1.c	GUESS	-	CODE SYMBOLS LARGE OPTIMIZE(9,SPEED) OBJECTADVANCED C51VER(952)	M4/M7: slot 36 spi_flash_size_bytes and 512 B JPEG Q-table CONST	slot 36 spi_flash_size_bytes
+BANK1	spi_master.c	GUESS	-	CODE SYMBOLS LARGE OPTIMIZE(9,SPEED) OBJECTADVANCED C51VER(952)	M4: carried b31s spi_master.c rows	carried from b31s spi_master.c
+BANK1	spi_nor_flash.c	GUESS	-	CODE SYMBOLS LARGE OPTIMIZE(9,SPEED) OBJECTADVANCED C51VER(952)	M4: slots 37-42 carried from b31s spi_nor_flash.c	slots 37-42 SPI NOR flash API
+BANK1	pixel_clock_pll.c	GUESS	-	CODE SYMBOLS LARGE OPTIMIZE(9,SPEED) OBJECTADVANCED C51VER(952)	M3/M4: slot 43 _cpu_clock_set, D:0x1C cpu_mhz, and pixel PLL rows	slot 43 _cpu_clock_set; owns 1 B DATA cpu_mhz (D:0x1C)
+BANK1	hdmi_input.c	GUESS	89-137	CODE SYMBOLS LARGE OPTIMIZE(9,SPEED) OBJECTADVANCED C51VER(952)	M3/M5: slots 44-56 and s8initcmp records 89-137 (X:1B50..1E1C)	slots 44-56; records 89-137 in ?XD?HDMI_INPUT; path_mode_reg _at_ 0x1F00
+BANK1	housekeeping_and_timer0_b1.c	GUESS	-	CODE SYMBOLS LARGE OPTIMIZE(9,SPEED) OBJECTADVANCED C51VER(952)	M4: slot 57 housekeeping_pass	slot 57 housekeeping_pass
+BANK1	video_out_timing_api.c	GUESS	-	CODE SYMBOLS LARGE OPTIMIZE(9,SPEED) OBJECTADVANCED C51VER(952)	M5: slots 58-63 (4 picture wrappers + usb_event_api + timers_start)	slots 58-63 B1 API wrappers
+BANK1	reg_modify.c	GUESS	-	CODE SYMBOLS LARGE OPTIMIZE(9,SPEED) OBJECTADVANCED C51VER(952)	M4: slots 64-67 reg_modify routines	slots 64-67 _regModify/_regSetBits/_regClearBits/_regModifyBool
+BANK1	video_mode_table.c	GUESS	-	CODE SYMBOLS LARGE OPTIMIZE(9,SPEED) OBJECTADVANCED C51VER(952)	M5/M7: 16-mode table CONST and _mode_lookup	carried from b31s video_mode_table.c (16 modes)
+BANK1	reg32_port.c	GUESS	-	CODE SYMBOLS LARGE OPTIMIZE(9,SPEED) OBJECTADVANCED C51VER(952)	M4: slots 68-74 reg32_port routines	slots 68-74 32-bit register port
+COMMON	INIT.obj	MEASURED	-	A51 install INIT.A51 unchanged; last, its 00 ends ?C_INITSEG	-	-
+COMMON	C51L.LIB	READ	-	library C51L.LIB of the install (00-library.tsv)	-	-

@@ -1,0 +1,69 @@
+# b31s LX51 input objects in command file order (plan 4.3, step 6). Written by
+# work/scratch/s8/step6/build.py; checked by tools/s8modcheck --target b31s.
+# One line per object, tab separated:
+#   area    COMMON, BANK0 or BANK1; consecutive lines of one area form one {} group
+#   object  the S source file (src/ms2131s, step 7), or an install .obj or .LIB
+#   tag     MEASURED, READ or GUESS: the evidence for the object's composition
+#   init    ?C_INITSEG records (0 based, image order) it defines, '-' none known
+#   dirs    C51 directives, only for an object with no code row ('-' otherwise: the
+#           manifest rows carry them)
+#   test    for a GUESS object, the test that would decide it
+#   note    evidence; MS2131 vendor modules of its members (src/ms2131 headers)
+# Members: members.tsv. A line `SEGMENTS<TAB><segment><TAB><address>` (address '-', or C:,
+# B0:, B1: hex) declares a code SEGMENTS control on a listed object's segment; there is none
+# (plan F9, step 5).
+# MS2131 vendor modules (M_ labels of src/ms2131 headers) group MS2131 files, not S objects:
+# in every area the note lists them and no tag rests on them. READ needs an S side source:
+# the MS7200 SDK file split (bank 0), C51's vector rule, the library table and plan 3,
+# target.py's runtime extents.
+area	object	tag	init	dirs	test	note
+COMMON	L51_BANK.obj	MEASURED	-	A51 install L51_BANK.A51 V2.22, ?B_MODE 4, SWITCHn MOV 0FFH,#n (plan 3)	-	-
+COMMON	ram_118d.c	GUESS	-	LARGE C51VER(952)	M3: s8initcmp records 23 and 70 and DATA 0x4B/SP=0x4B without it	data only, one byte X:118D nothing reads and one byte DATA 0x4A ahead of main.c: INFERRED a one byte XDATA segment ahead of dwc3_gadget.c (first fit leaves X:118D after flash_write's frame) and a one byte DATA segment ahead of main.c (iso_mult at DATA 0x4B, SP=0x4B)
+COMMON	main.c	GUESS	-	-	F1 rotation: _dev_cfg_defaults first in main.c and main.c first in COMMON puts it at C:2851; its object (main.c or its own) by M8 packing	first code COMMON object (after L51_BANK.obj and data-only ram_118d.c): _dev_cfg_defaults is the first packed common segment C:2851 (step 5 F1 rule, 26 of 26 links); owns Block A ?CO?MAIN C:0343-1399 (4183 B)
+COMMON	usb_app.c	GUESS	0-21	-	M8: link it as its own object and merged with its callers' object (R5), cmp common packing, and s8initcmp records 0-21; equal: CHOSEN (O7)	-
+COMMON	uvc_uac_requests.c	GUESS	22	-	M8: link it as its own object and merged with its callers' object (R5), cmp common packing, and s8initcmp records 22; equal: CHOSEN (O7)	uvc_uac_requests.c M_CEAF,usb_ep0_control.c M_A955
+COMMON	dwc3_gadget.c	GUESS	-	-	M8: link it as its own object and merged with its callers' object (R5), cmp common packing; equal: CHOSEN (O7)	dwc3_gadget.c M_254B
+COMMON	usb_device_ctrl.c	GUESS	23	-	M8: link it as its own object and merged with its callers' object (R5), cmp common packing, and s8initcmp records 23; equal: CHOSEN (O7)	usb_device_ctrl.c M_A255
+COMMON	usb_globals.c	GUESS	24-46	LARGE C51VER(952)	M3: s8initcmp records 24-46 as one run of this object	data only, as MS2131 usb_globals.c; records 24-34 carry ?XD?USB_GLOBALS names
+COMMON	vendor_cmd_channel.c	GUESS	47-50	-	M8: link it as its own object and merged with its callers' object (R5), cmp common packing, and s8initcmp records 47-50; equal: CHOSEN (O7)	vendor_cmd_channel.c M_4754,sfr_reg_window.c M_51C9
+COMMON	usb_ep0_control.c	GUESS	51-52	-	M8: link it as its own object and merged with its callers' object (R5), cmp common packing, and s8initcmp records 51-52; equal: CHOSEN (O7)	usb_ep0_control.c M_A955,uvc_uac_requests.c M_CEAF,vendor_cmd_channel.c M_4754
+COMMON	uvc_vs_probe.c	GUESS	-	-	M8: link it as its own object and merged with its callers' object (R5), cmp common packing; equal: CHOSEN (O7)	uvc_vs_probe.c M_D691
+COMMON	usb_uvc_stream.c	GUESS	-	-	M8: link it as its own object and merged with its callers' object (R5), cmp common packing; equal: CHOSEN (O7)	usb_uvc_stream.c M_6DE9
+COMMON	dwc3_core.c	GUESS	-	-	M8: link it as its own object and merged with its callers' object (R5), cmp common packing; equal: CHOSEN (O7)	dwc3_core.c M_BDDE,dwc3_event_buffer.c M_EE09
+COMMON	usb_isr.c	GUESS	-	-	M8: link it as its own object and merged with its callers' object (R5), cmp common packing; equal: CHOSEN (O7)	-
+COMMON	housekeeping_and_timer0.c	GUESS	53-59	-	M8: link it as its own object and merged with its callers' object (R5), cmp common packing, and s8initcmp records 53-59; equal: CHOSEN (O7)	records 53-58 READ: MS2131 housekeeping_and_timer0.c's six DATA records by order and sizes (int1_tick_count bound D:29); 59 holder GUESS, owner open; cpu_clock.c M_tick_timer
+COMMON	ram_1c82.c	GUESS	60-67	-	M3/M8: s8initcmp records 60-67 at their addresses with this object alone and as data of its readers' object; equal: CHOSEN (O7)	holder GUESS, owner open; INFERRED a module of its own (note 91, the record run): D:41, X:1C81-1C9F; LED chain code members C:7B7A..C:7CF1 and readers usb_app.c (C:3845 C:398B C:39B2 C:3ACA stream_state_sync) and timer0_isr
+COMMON	sfr_reg_window.c	GUESS	-	-	M8: link it as its own object and merged with its callers' object (R5), cmp common packing; equal: CHOSEN (O7)	sfr_reg_window.c M_51C9
+COMMON	ram_1e85.c	GUESS	68-69	LARGE C51VER(952)	M3/M8: s8initcmp records 68-69 at their addresses with this object alone and as data of its readers' object; equal: CHOSEN (O7)	data only; holder GUESS, owner open; INFERRED a module of its own (note 91, the record run): X:1E81-1E86, six bytes between reg_write32_b's and reg_read32_b's frames; no reader
+COMMON	cpu_clock.c	GUESS	-	-	M8: link it as its own object and merged with its callers' object (R5), cmp common packing; equal: CHOSEN (O7)	cpu_clock.c M_tick_timer
+COMMON	vendor_cmd_unknown.c	GUESS	-	-	M8: link it as its own object and merged with its callers' object (R5), cmp common packing; equal: CHOSEN (O7)	-
+COMMON	lut_pad_spi_init.c	GUESS	-	-	M8: link it as its own object and merged with its callers' object (R5), cmp common packing; equal: CHOSEN (O7)	-
+COMMON	removed_callers.c	GUESS	-	CODE LARGE OPTIMIZE(9,SPEED) OBJECTADVANCED C51VER(952)	none in bytes unless a removed body left a block (F14); M8/M9 packing	D13: a slot exists only when an outside caller did (step 5 F14, refute-step5/slot4); which objects held the callers is not in the bytes
+COMMON	STARTUP.obj	MEASURED	-	A51 install STARTUP.A51, #if 0 -> #if 1 (plan 3)	-	-
+BANK0	ms7200_drv_hdmi_rx.c	READ	-	-	-	SDK ms7200_drv_hdmi_rx.c (READ), slots 0-16 MEASURED (step 5 44 of 44), V9.52 (discriminators); hdmi_rx_phy.c M_37A0
+BANK0	ms7200.c	READ	70	-	-	SDK ms7200.c (READ), slots 17-28 MEASURED; record 70 owner GUESS (equal hex in drv, step 5 iec_in_drv); audio_clock.c M_DD4D
+BANK0	hdmi_tx_ddc.c	GUESS	71-72	-	M8: link slots 29-43 as one object and cut where MS2131 files interleave (32, 37, 38, 40, 41 from other files), cmp B0 packing; equal: CHOSEN (O7); an MS7210 SDK file list decides it	slots 29-43 one run MEASURED (step 5 final); one object GUESS: no MS7210 SDK in references (plan 4.3); records 71-72 MEASURED (step 5 final); hdmi_tx_ddc.c M_3A79
+BANK0	hdmi_input_regs.c	GUESS	-	-	F7: _regModifyDirect in drv, ms7200.c and as its own object, each with the link's REGFILE, per function code against b31s (step 5 left it open)	_regModifyDirect: not in TX (MEASURED step 5 percomp), its object open
+BANK1	ram_1e8c.c	GUESS	73-74	-	M3/M8: s8initcmp records 73-74 at their addresses with this object alone and as data of its readers' object; equal: CHOSEN (O7)	holder GUESS, owner open; INFERRED a module of its own (note 91, the record run): X:1E8C-1E8F vo_hactive/vo_htotal; code member B1:A491 out_timing_apply (standalone 21 B ?CO?RAM_1E8C at C:2820)
+BANK1	video_out_timing.c	GUESS	75-94	-	M8: link it as its own object and inside its callers' object (R5), cmp B1 packing, and s8initcmp records 75-94; equal: CHOSEN (O7)	records 75-94 READ: the MS2131 gains by value
+BANK1	ram_1e90.c	GUESS	95-97	LARGE C51VER(952)	M3/M8: s8initcmp records 95-97 at their addresses with this object alone and as data of its readers' object; equal: CHOSEN (O7)	data only; holder GUESS, owner open; INFERRED a module of its own (note 91, the record run): X:1E90-1E93; readers hdmi_input.c members, B1:98E0 (hdmi_input.c), B1:83AB (reg_modify.c)
+BANK1	hdmi_rx_eq.c	GUESS	98-101	-	M8: link it as its own object and inside its callers' object (R5), cmp B1 packing, and s8initcmp records 98-101; equal: CHOSEN (O7)	hdmi_rx_eq.c M_hdmi_rx_eq
+BANK1	ram_1ea4.c	GUESS	102	LARGE C51VER(952)	M3/M8: s8initcmp records 102 at their addresses with this object alone and as data of its readers' object; equal: CHOSEN (O7)	data only; holder GUESS, owner open; INFERRED a module of its own (note 91, the record run): X:1EA4-1EA5 pll_slot; not pixel_clock_pll.c's (slot 68): the segment and mjpeg_encoder.c's lie ahead of spi_nor_flash.c's (slots 62-67) two byte frames; readers pixel_clock_pll.c members
+BANK1	mjpeg_encoder.c	GUESS	103-104	-	M8: link it as its own object and inside its callers' object (R5), cmp B1 packing, and s8initcmp records 103-104; equal: CHOSEN (O7)	mjpeg_encoder.c M_936E
+BANK1	ram_1e9b.c	GUESS	105-107	LARGE C51VER(952)	M3/M8: s8initcmp records 105-107 at their addresses with this object alone and as data of its readers' object; equal: CHOSEN (O7)	data only; holder GUESS, owner open; INFERRED a module of its own (note 91, the record run): X:1E9B-1E9D; no reader; MS2131 usb_ep0_control.c's ctl_value0-2 by values and layout
+BANK1	uvc_controls.c	GUESS	108	LARGE C51VER(952)	M3: s8datacheck no contradiction on it and s8initcmp record 108 at DATA 0x2F; M8: as data of uvc_uac_requests.c's or uvc_vs_probe.c's object, cmp packing; equal: CHOSEN (O7)	data only, MS2131 uvc_controls.c's definitions plus record 108 (i2c_dly=5 at DATA 0x2F, layout name sum 43 < cur_format 58): rows bind its DATA 0x2F..0x38 (10 B) and pu_* at its offsets from X:1E59 (s3/s-layout xseg_B.tsv); not uvc_uac_requests.c's (bound X:1123, pu_error at X:1124)
+BANK1	new_b1ab12.c	GUESS	-	-	F12: link the cut 50|51 both ways (this run merged with its neighbour), cmp B1 packing; equal: CHOSEN (O7)	-
+BANK1	paged_word_window.c	GUESS	-	-	F12: link the cuts 50|51 and 52|53 both ways (this run merged with its neighbour), cmp B1 packing; equal: CHOSEN (O7)	paged_word_window.c M_D70B
+BANK1	i2c_bitbang.c	GUESS	-	-	F12: link the cuts 52|53 and 54|55 both ways (this run merged with its neighbour), cmp B1 packing; equal: CHOSEN (O7)	i2c_bitbang.c M_D35B
+BANK1	lut_pad_spi_init_b1.c	GUESS	-	-	F12: link slots 55-61 inside the jump target's object, with the slot neighbours, and alone, cmp B1 packing; equal: CHOSEN (O7)	wrapper slots 55,56,57,58,59,60 split by jump target (R: modules cuts20 rows 13, 19)
+BANK1	spi_master.c	GUESS	-	-	M8: link it as its own object and inside its callers' object (R5), cmp B1 packing; equal: CHOSEN (O7)	spi_master.c M_8650
+BANK1	spi_nor_flash.c	GUESS	-	-	F12: link the cuts 61|62 and 67|68 both ways (this run merged with its neighbour), cmp B1 packing; equal: CHOSEN (O7)	spi_nor_flash.c M_8E08
+BANK1	pixel_clock_pll.c	GUESS	-	-	F12: link the cuts 67|68 and 68|69 both ways (this run merged with its neighbour), cmp B1 packing; equal: CHOSEN (O7)	-
+BANK1	hdmi_input.c	GUESS	109-167	-	F12: link the cuts 71|72, 72|73, 77|78 and 82|83 both ways (73, 76, 77, one jump each, as jump target wrapper objects like 55-60 and 84-89; 72 and 78-82 as two objects), cmp B1 packing; equal: CHOSEN (O7)	records 109-167 MEASURED in X:2000-28DC, MS2131 hdmi_input.c's segment there (READ); hdmi_input.c M_2F65
+BANK1	housekeeping_and_timer0_b1.c	GUESS	-	-	F12: link the cuts 82|83 and 83|84 both ways (this run merged with its neighbour), cmp B1 packing; equal: CHOSEN (O7)	slot 83 housekeeping_pass, MS2131 0xA07B rewritten (R: modules NOTES 5), an edited origin (plan 4.3)
+BANK1	video_out_timing_api.c	GUESS	-	-	F12: link slots 84-90 inside the jump target's object, with the slot neighbours, and alone, cmp B1 packing; equal: CHOSEN (O7)	wrapper slots 84,85,86,87,88,89 split by jump target (R: modules cuts20 rows 13, 19)
+BANK1	reg_modify.c	GUESS	-	-	F12: link the cuts 90|91 and 94|95 both ways (this run merged with its neighbour), cmp B1 packing; equal: CHOSEN (O7)	slots 91-94 one run (R: modules: 92 regSetBits, 93 regClearBits)
+BANK1	video_mode_table.c	GUESS	-	-	M8: link it as its own object and inside its callers' object (R5), cmp B1 packing; equal: CHOSEN (O7)	video_mode_table.c M_mode_table
+BANK1	reg32_port.c	GUESS	-	-	F12: link the cut 94|95 both ways (this run merged with its neighbour), cmp B1 packing; equal: CHOSEN (O7)	reg32_port.c M_A5FA
+COMMON	INIT.obj	MEASURED	-	A51 install INIT.A51 unchanged; last, its 00 ends ?C_INITSEG	-	-
+COMMON	C51L.LIB	READ	-	library C51L.LIB of the install (00-library.tsv)	-	-

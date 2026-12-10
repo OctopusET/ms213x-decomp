@@ -1,0 +1,65 @@
+#!/usr/bin/env python3
+"""Place every function of a target's rows in its S image: the table s8match holds hits against.
+
+usage: s8place <target> [--check]
+Reads the target's manifest (work/scripts/target.py; addr is the expected S address or -),
+compiles each file as its rows say (s8match's directives and cache), tries every listing function
+at every entry of the image and places it where exactly one hit holds against the functions
+placed before it and those placed with it (s8oracle.place). Every placed row is then judged as
+s8match judges it and kept only if it comes out at its address. Writes the target's place table:
+a stamp line (the hash of the manifest, sources, headers and .reg it is placed from, which
+s8match requires, and the hash of the rows below it), then address, entry code length, file,
+function, verdict, link bindings.
+--check: write nothing; judge every row of the existing place table again and list a stamp the
+sources no longer give, rows edited by hand, data symbols with two values, callee bindings off
+their row, and rows s8match would not put there. Exit 1 if there is any.
+"""
+import os, sys
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import s8oracle as so   # noqa: E402
+
+args = [a for a in sys.argv[1:] if a != '--check']
+if len(args) != 1 or args[0] not in so.TARGETS:
+    sys.exit(__doc__.split('\n\n')[1] + '\ntargets: ' + ', '.join(so.TARGETS))
+I = so.Img(args[0])
+if '--check' in sys.argv and not os.path.isfile(I.place):
+    sys.exit('no place table %s' % os.path.relpath(I.place, so.ROOT))
+old = so.Tree.load(I, I.place) if '--check' in sys.argv else None
+stamp = so.stamp(I)
+funcs, hits, lst = {}, {}, {}
+for r in so.tsv(I.manifest):
+    if old and r['func'] not in old.placed:
+        continue
+    src = os.path.join(I.src, r['srcfile'])
+    if src not in lst:
+        reg = os.path.join(I.src, r['regfile']) if r['regfile'] not in ('', '-') else None
+        L = I.compile(src, r['directives'], reg)
+        lst[src] = so.Listing(L).funcs if L else {}
+    items = lst[src].get(r['func'])
+    if items:
+        near = I.parse_addr(r['addr'])[0] if r['addr'] != '-' else None
+        funcs[r['func']] = (r['srcfile'], items, near)
+all_items = {f: v[1] for f, v in funcs.items()}
+hits = {f: so.search(I, v[1], v[2], funcs=old.funcs if old else frozenset(), all_items=all_items)
+        for f, v in funcs.items()}
+if old is None:
+    tree = so.place(I, funcs, hits)
+    tree.save(I.place, stamp)
+    print('%d functions, %d placed -> %s' % (len(funcs), len(tree.rows), os.path.relpath(I.place, so.ROOT)))
+    sys.exit()
+was = so.placed_stamp(I.place)
+bad = ([] if was == stamp else ['rows edited after s8place wrote them'] if was == 'edited'
+       else ['stamp %s, the sources give %s' % (was, stamp)]) + old.conflicts()
+for x in old.rows:
+    f = x['func']
+    if f not in funcs:
+        bad.append('%s: not in the manifest or its listing' % f)
+        continue
+    r, also, _ = so.verdict(I, f, funcs[f][1], hits[f], old, funcs[f][2], all_items)
+    if r['verdict'] == 'MISS' or r['entry'] != x['addr'] or also:
+        bad.append('%s at %s: s8match says %s %s%s' % (f, I.name(x['addr']), r['verdict'],
+                                                      I.name(r['entry']) if r.get('entry') is not None else '-',
+                                                      ' also ' + ','.join(I.name(a) for a in also) if also else ''))
+print('\n'.join(bad + ['%d rows, %d problems' % (len(old.rows), len(bad))]))
+sys.exit(1 if bad else 0)

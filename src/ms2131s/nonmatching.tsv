@@ -1,0 +1,5 @@
+# The best S reconstruction of an address so far that does not reproduce its bytes (D5).
+# manifest.tsv's six columns, then why the row is not EXACT in b31s. A row moves to
+# manifest.tsv when s8match prints EXACT, or WEAK without diffs=, for it in src/ms2131s.
+addr	size	srcfile	func	regfile	directives	why
+C:0009	1	main.c	usb_hook_nop	-	CODE SYMBOLS LARGE OPTIMIZE(9,SPEED) OBJECTADVANCED C51VER(952)	MISS: nothing calls or jumps to C:0009, so no caller places it; _dev_cfg_defaults binds the address as data (d:usb_hook_nop=0009, its PSTOPTR of FF:0009), and C:0009 holds the one RET this text builds

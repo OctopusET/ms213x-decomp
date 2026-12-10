@@ -1,0 +1,31 @@
+# tools/verify-gate baseline; one Keil job.
+# Rows: target, check, one line the check compares. Commands from the repo root, T the
+# target, D the gate's --dir:
+#   s8link       tools/s8link --target T --dir D/T --jobs 1 (lines compiled, pass,
+#                Program Size, LX51 RUN COMPLETE, placed)
+#   s8cmp        tools/s8cmp --target T --dir D/T (its JSON, keys sorted, on one line)
+#   s8initcmp    tools/s8initcmp --target T --dir D/T
+#   s8image      tools/s8image --target T --dir D/T (the line after its file name)
+#   c51regaudit  tools/c51regaudit (stdout and stderr)
+# Whole outputs beside this file:
+#   T-c51rows.tsv        tools/c51rows --jobs 1 --target T
+#   ms2131-progress.txt  C51JOBS=1 tools/progress
+ms2131	c51regaudit	7 register files, 0 stale entries
+ms2131	s8link	compiled 126 units, 0 failed, 5 with warnings (9 warnings)
+ms2131	s8link	pass 1: 26 functions called from main and an interrupt excluded from overlay
+ms2131	s8link	Program Size: data=76.7 xdata=9053 const=4697 code=58590
+ms2131	s8link	LX51 RUN COMPLETE.  71 WARNING(S),  0 ERROR(S)
+ms2131	s8link	placed 63287 bytes, top F736; differ: 0 of 65536, 0 of the image's 63287
+ms2131	s8cmp	{"at_home_view": {}, "differ_64k": 0, "differ_image_range": 0, "dptr_fixups": {"by_cause_sites": {}, "link_segments": 0, "single_delta_segments": 0, "sites": 0}, "in_place_view": {}, "link_bytes_placed_in_image_range": 63287, "segments": 498, "segments_in_place": 498, "segments_shifted": 0, "segments_unhomed": 0}
+ms2131	s8initcmp	equal   image   1-112  link   1-112
+ms2131	s8initcmp	image 112 records, link 112; 112 equal in space/size/value, 112 of those also at the same address
+ms2131	s8image	63339 bytes, sha256 609f8394bfa6b7e2d60d6dc792cb7518ea595bb9793fb5c5eaf55df91cdd1893, equals ms2131.bin
+lib2027	s8link	compiled 126 units, 0 failed, 6 with warnings (10 warnings)
+lib2027	s8link	pass 1: 25 functions called from main and an interrupt excluded from overlay
+lib2027	s8link	Program Size: data=76.2 xdata=9020 const=4713 code=59245
+lib2027	s8link	LX51 RUN COMPLETE.  71 WARNING(S),  0 ERROR(S)
+lib2027	s8link	placed 63958 bytes, top F9D5; differ: 0 of 65536, 0 of the image's 63958
+lib2027	s8cmp	{"at_home_view": {"unhomed (const)": {"bytes": 1, "examples": []}}, "differ_64k": 0, "differ_image_range": 0, "dptr_fixups": {"by_cause_sites": {}, "link_segments": 0, "single_delta_segments": 0, "sites": 0}, "in_place_view": {}, "link_bytes_placed_in_image_range": 63958, "segments": 501, "segments_in_place": 499, "segments_shifted": 1, "segments_unhomed": 1}
+lib2027	s8initcmp	equal   image   1-115  link   1-115
+lib2027	s8initcmp	image 115 records, link 115; 115 equal in space/size/value, 115 of those also at the same address
+lib2027	s8image	64010 bytes, sha256 30cef6c74b5f922bf1d6c5e3db9d0f64683954f0fc99260c0369793041383178, equals lib2027.bin

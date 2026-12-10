@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+"""Align the s8link result's ?C_INITSEG records with the image's by (space, size, value);
+addresses compared separately.
+
+usage: s8initcmp [--target NAME] [--dir DIR]
+  --target  as s8link's (default ms2131)
+  --dir     the s8link build directory (default as s8link's)
+"""
+import difflib, os, re, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+sys.path.insert(0, ROOT + '/tools/lib')
+import target
+TGT = target.get(sys.argv[sys.argv.index('--target') + 1] if '--target' in sys.argv else 'ms2131')
+OUT = os.path.abspath(sys.argv[sys.argv.index('--dir') + 1] if '--dir' in sys.argv
+                      else ROOT + '/build/link'
+                      + ('' if TGT['name'] == 'ms2131' else '-' + TGT['name'])) + '/out'
+IMG = target.image(TGT)
+BIN = open('%s/%s.bin' % (OUT, TGT['name']), 'rb').read()
+# ?C_INITSEG's image address, the operand of INIT.A51's MOV DPTR,#?C_INITSEG
+INITSEG = TGT['initseg']
+
+
+def recs(d, at):
+    """(offset, space X/D/I/B/END, size, address, value) per record, INIT.A51's encoding."""
+    out = []
+    while True:
+        s = at
+        t = d[at]
+        at += 1
+        if t == 0:
+            out.append((s, 'END', 0, None, b''))
+            return out
+        sp = t & 0xC0
+        if sp == 0xC0:
+            n = t & 0x3F
+            out.append((s, 'B', n, None, bytes(d[at:at + n])))
+            at += n
+            continue
+        n = t & 0x1F
+        if t & 0x20:
+            n = n * 256 + d[at]
+            at += 1
+        if sp == 0x40:
+            a = d[at] << 8 | d[at + 1]
+            at += 2
+        else:
+            a = d[at]
+            at += 1
+        out.append((s, {0x40: 'X', 0x00: 'D', 0x80: 'I'}[sp], n, a, bytes(d[at:at + n])))
+        at += n
+
+
+def fmt(rs):
+    return ' '.join('%s%d@%s' % (r[1], r[2], '%04X' % r[3] if r[3] is not None else r[4].hex())
+                    for r in rs)[:300]
+
+
+m = re.search(r'^([0-9A-F]{6})H\s+\S+\s+\S+\s+\S+\s+\S+\s+CODE\s+\?C_INITSEG',
+              open('%s/%s.map' % (OUT, TGT['name']), errors='replace').read(), re.M)
+a = recs(IMG, INITSEG)[:-1]
+b = recs(BIN, int(m.group(1), 16))[:-1]
+key = lambda r: (r[1], r[2], r[4] if r[1] != 'B' else bytes([r[4][0] & 0x80]))
+sm = difflib.SequenceMatcher(None, [key(r) for r in a], [key(r) for r in b], autojunk=False)
+same = eqn = 0
+for op, i1, i2, j1, j2 in sm.get_opcodes():
+    if op == 'equal':
+        eqn += i2 - i1
+        same += sum(1 for k in range(i2 - i1) if a[i1 + k][3] == b[j1 + k][3]
+                    and (a[i1 + k][1] != 'B' or a[i1 + k][4] == b[j1 + k][4]))
+        print('equal   image %3d-%3d  link %3d-%3d' % (i1 + 1, i2, j1 + 1, j2))
+    else:
+        print('%-7s image %3d-%3d  link %3d-%3d  image: %s | link: %s'
+              % (op, i1 + 1, i2, j1 + 1, j2, fmt(a[i1:i2]), fmt(b[j1:j2])))
+print('image %d records, link %d; %d equal in space/size/value, %d of those also at the same address'
+      % (len(a), len(b), eqn, same))

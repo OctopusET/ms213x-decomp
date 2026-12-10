@@ -1,0 +1,1308 @@
+addr	size	srcfile	func	regfile	directives
+0006	5	vector_gap_routines.c	_regClearBits	-	CODE SMALL OPTIMIZE(8,SPEED)
+000e	5	mjpeg_encoder.c	mjpeg_head_clear	-	CODE SMALL OPTIMIZE(9,SPEED) OMF2
+0016	5	fracpll_enable.c	fracpll_disable	-	CODE SMALL OPTIMIZE(9,SPEED) OMF2
+1fec	23	hdmi_input.c	L?0502	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2003	14	hdmi_input.c	L?0512	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2011	19	hdmi_input.c	L?0526	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2024	11	hdmi_input.c	L?0538	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+25a8	18	dwc3_gadget.c	L?0349	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+25f1	11	dwc3_gadget.c	L?0357	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2626	15	dwc3_gadget.c	L?0364	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2635	14	dwc3_gadget.c	L?0366	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2655	11	dwc3_gadget.c	L?0371	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+26b6	11	dwc3_gadget.c	L?0386	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+26d5	6	dwc3_gadget.c	L?0394	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+26e2	8	dwc3_gadget.c	L?0398	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+271a	16	dwc3_gadget.c	L?0406	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2770	11	dwc3_gadget.c	L?0424	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2817	28	dwc3_gadget.c	L?0451	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2833	25	dwc3_gadget.c	L?0453	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2860	7	dwc3_gadget.c	L?0457	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+287a	18	dwc3_gadget.c	L?0462	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+289c	11	dwc3_gadget.c	L?0466	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+28da	6	dwc3_gadget.c	L?0479	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2910	15	dwc3_gadget.c	L?0488	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+292a	15	dwc3_gadget.c	L?0490	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+29d2	6	dwc3_gadget.c	L?0508	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2a2e	7	dwc3_gadget.c	L?0519	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2a46	9	dwc3_gadget.c	L?0524	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2fb5	44	hdmi_input.c	L?0414	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2fe9	15	hdmi_input.c	L?0421	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2ff0	8	hdmi_input.c	L?0422	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3016	33	hdmi_input.c	L?0431	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3082	17	hdmi_input.c	L?0443	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+30db	10	hdmi_input.c	L?0458	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+30de	7	hdmi_input.c	L?0460	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+30e5	22	hdmi_input.c	L?0461	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+30fb	16	hdmi_input.c	L?0463	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+317f	15	hdmi_input.c	L?0478	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+31ac	20	hdmi_input.c	L?0482	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+31d0	12	hdmi_input.c	L?0489	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+31f8	7	hdmi_input.c	L?0495	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3240	9	hdmi_input.c	L?0513	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3253	9	hdmi_input.c	L?0517	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3286	11	hdmi_input.c	L?0527	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+32b3	7	hdmi_input.c	L?0534	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+32ba	7	hdmi_input.c	L?0536	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+32f3	15	hdmi_input.c	L?0545	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+330f	9	hdmi_input.c	L?0548	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3326	9	hdmi_input.c	L?0551	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3338	14	hdmi_input.c	L?0555	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3354	14	hdmi_input.c	L?0557	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3369	7	hdmi_input.c	L?0560	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3370	12	hdmi_input.c	L?0562	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+337c	13	hdmi_input.c	L?0563	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3389	13	hdmi_input.c	L?0564	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3396	7	hdmi_input.c	L?0565	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+33b5	12	hdmi_input.c	L?0569	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+33c3	7	hdmi_input.c	L?0571	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+33ea	8	hdmi_input.c	L?0575	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+37db	12	hdmi_rx_phy.c	L?0299	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3803	6	hdmi_rx_phy.c	L?0304	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+38a9	10	hdmi_rx_phy.c	L?0331	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+38da	7	hdmi_rx_phy.c	L?0341	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3945	7	hdmi_rx_phy.c	L?0365	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3975	8	hdmi_rx_phy.c	L?0375	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+39e2	7	hdmi_rx_phy.c	L?0394	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3a01	13	hdmi_rx_phy.c	L?0402	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3a2e	12	hdmi_rx_phy.c	L?0406	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3b89	10	hdmi_tx_ddc.c	L?0356	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+3bb5	13	hdmi_tx_ddc.c	L?0365	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+3c01	7	hdmi_tx_ddc.c	L?0379	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+3c5a	8	hdmi_tx_ddc.c	L?0396	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+3c7f	14	hdmi_tx_ddc.c	L?0399	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+3ca9	6	hdmi_tx_ddc.c	L?0402	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+3cff	7	hdmi_tx_ddc.c	L?0421	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+3d16	10	hdmi_tx_ddc.c	L?0426	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+4818	9	vendor_cmd_channel.c	L?0187	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+4897	19	vendor_cmd_channel.c	L?0203	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+48c3	20	vendor_cmd_channel.c	L?0209	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+48da	7	vendor_cmd_channel.c	L?0211	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+48e4	6	vendor_cmd_channel.c	L?0213	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+48ea	7	vendor_cmd_channel.c	L?0214	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+4971	7	vendor_cmd_channel.c	L?0232	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+497f	10	vendor_cmd_channel.c	L?0236	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+51c9	17	sfr_reg_window.c	L?0040	-	CODE LARGE OPTIMIZE(9,SPEED)
+51eb	17	sfr_reg_window.c	L?0042	-	CODE LARGE OPTIMIZE(9,SPEED)
+51fc	17	sfr_reg_window.c	L?0043	-	CODE LARGE OPTIMIZE(9,SPEED)
+52a3	8	sfr_reg_window.c	L?0054	-	CODE LARGE OPTIMIZE(9,SPEED)
+534f	6	sfr_reg_window.c	L?0074	-	CODE LARGE OPTIMIZE(9,SPEED)
+5386	8	sfr_reg_window.c	L?0085	-	CODE LARGE OPTIMIZE(9,SPEED)
+5393	8	sfr_reg_window.c	L?0087	-	CODE LARGE OPTIMIZE(9,SPEED)
+539b	8	sfr_reg_window.c	L?0088	-	CODE LARGE OPTIMIZE(9,SPEED)
+6dd3	22	hdmi_rx_phy.c	L?0342	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+6de9	30	usb_uvc_stream.c	L?0096	usb_uvc_stream.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+6e27	8	usb_uvc_stream.c	L?0106	usb_uvc_stream.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+6e40	8	usb_uvc_stream.c	L?0110	usb_uvc_stream.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+6ea3	7	usb_uvc_stream.c	L?0119	usb_uvc_stream.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+6edf	10	usb_uvc_stream.c	L?0125	usb_uvc_stream.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+704a	11	hdmi_input.c	L?0578	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+7857	12	hdmi_rx_phy.c	L?0409	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+7863	279	audio_serial_port.c	_audio_serial_port_apply	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+7c99	12	hdmi_tx_ddc.c	L?0415	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+7ea8	256	hdmi_input.c	_audio_route_set	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+86e1	7	spi_master.c	L?0082	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+86e8	13	spi_master.c	L?0083	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+870d	7	spi_master.c	L?0089	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+872c	11	spi_master.c	L?0093	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+8e89	6	spi_nor_flash.c	L?0093	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+8e8f	9	spi_nor_flash.c	L?0094	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+94de	12	hdmi_rx_phy.c	L?0356	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+9706	14	hdmi_rx_phy.c	L?0362	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+9a8c	175	rx_mode_search.c	_mode_search	-	CODE LARGE OPTIMIZE(7,SPEED)
+9f2b	8	dwc3_gadget.c	L?0509	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+9f4a	17	video_out_timing.c	L?0025	-	CODE LARGE OPTIMIZE(9,SPEED)
+9fbe	8	video_out_timing.c	L?0038	-	CODE LARGE OPTIMIZE(9,SPEED)
+a27e	15	usb_device_ctrl.c	L?0144	usb_device_ctrl.reg	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956) OMF2
+a2a2	13	usb_device_ctrl.c	L?0146	usb_device_ctrl.reg	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956) OMF2
+a2a6	9	usb_device_ctrl.c	L?0147	usb_device_ctrl.reg	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956) OMF2
+a2ec	6	usb_device_ctrl.c	L?0161	usb_device_ctrl.reg	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956) OMF2
+a504	12	pixel_clock_pll.c	L?0071	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+a54c	12	pixel_clock_pll.c	L?0082	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+a558	9	pixel_clock_pll.c	L?0083	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+a955	12	usb_ep0_control.c	L?0221	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+a977	20	usb_ep0_control.c	L?0228	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+a996	7	usb_ep0_control.c	L?0234	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+a9aa	14	usb_ep0_control.c	L?0238	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+a9b8	15	usb_ep0_control.c	L?0239	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+a9c7	7	usb_ep0_control.c	L?0240	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+a9d5	7	usb_ep0_control.c	L?0243	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+b3af	13	i2c_bitbang.c	L?0074	-	CODE LARGE OPTIMIZE(9,SPEED)
+b431	116	hdmi_input.c	_pad_nibble_set	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+b6da	110	f0a0_mode.c	_mix3_mode_apply	-	CODE SMALL OPTIMIZE(9,SPEED)
+b9d1	106	audio_serial_port.c	_audio_rate_lookup	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+bdf3	11	dwc3_core.c	L?0024	-	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956)
+be0f	6	dwc3_core.c	L?0029	-	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956)
+c422	89	uvc_uac_requests.c	uvc_vc_get_info	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+c631	86	output_recycle.c	output_recycle_twice	-	CODE SMALL OPTIMIZE(9,SPEED)
+cce8	77	regbank_base.c	_trb_pool_base	-	CODE SMALL OPTIMIZE(8,SPEED)
+cee0	13	uvc_uac_requests.c	L?0180	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+d199	12	main.c	L?0042	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+d1af	7	main.c	L?0046	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+d2d7	67	uvc_uac_requests.c	vc_get_res	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+d387	7	i2c_bitbang.c	L?0076	-	CODE LARGE OPTIMIZE(9,SPEED)
+d41e	65	spi_nor_flash.c	_flash_read_status	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+d783	60	hdmi_rx_phy.c	_audio_fifo_interrupt_get_status	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+d7fb	59	usb_uvc_stream.c	ep_xfer_not_ready	usb_uvc_stream.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+d836	59	usb_isr.c	usb_isr	usb_isr.reg	CODE SMALL OPTIMIZE(8,SPEED)
+d920	57	dwc3_core.c	usb_core_init	-	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956)
+d959	57	payload_size_rx_eq.c	usb_stream_packet_size_update	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+d992	56	video_out_timing.c	_set_saturation	-	CODE LARGE OPTIMIZE(9,SPEED)
+da02	55	cpu_clock.c	_cpu_clock_set	-	CODE LARGE OPTIMIZE(9,SPEED)
+da39	55	hdmi_input_regs.c	stream_start	hdmi_input_regs.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+db13	54	dwc3_gadget.c	_dwc3_gadget_init_endpoints	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+db49	54	dwc3_gadget.c	dwc3_gadget_init	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+dc1c	52	spi_nor_flash.c	_spi_read	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+dc50	51	hdmi_rx_phy.c	_ireg_write_triple	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+dd1c	49	hdmi_input.c	d0_block_init	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+ddaf	49	uvc_uac_requests.c	uac_set_cur	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+dde0	48	hdmi_lane_reg2.c	phy_eqctrl1_write	-	CODE LARGE OPTIMIZE(9,SPEED)
+de10	48	hdmi_tx_ddc.c	_edid_header_check	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+de40	47	cpu_clock.c	timer0_start	-	CODE LARGE OPTIMIZE(9,SPEED)
+de6f	47	hdmi_rx_phy.c	mdt_get_sync_polarity	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+de9e	47	usb_device_ctrl.c	_dwc3_ep0_handle_u1	usb_device_ctrl.reg	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956) OMF2
+decd	47	usb_device_ctrl.c	_dwc3_ep0_handle_u2	usb_device_ctrl.reg	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956) OMF2
+dfe4	46	usb_get_configuration.c	usb_get_configuration	-	CODE SMALL OPTIMIZE(8,SPEED)
+e06a	43	video_out_timing.c	_uvc_set_brightness	-	CODE LARGE OPTIMIZE(9,SPEED)
+e095	43	video_out_timing.c	_set_hue	-	CODE LARGE OPTIMIZE(9,SPEED)
+e0c0	43	lut_pad_spi_init.c	_lut128_load	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+e0eb	43	rx_reg32_bits.c	errdet_clr	-	CODE LARGE OPTIMIZE(8,SPEED)
+e16c	43	usb_device_ctrl.c	dwc3_ep0_complete_status	usb_device_ctrl.reg	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956) OMF2
+e218	42	housekeeping_and_timer0.c	usb_start	-	CODE SMALL OPTIMIZE(8,SPEED)
+e242	42	rx_f5ed_usb_reenum.c	f5ed_f5cf_enable	-	CODE SMALL OPTIMIZE(8,SPEED)
+e26c	42	hdmi_tx_ddc.c	hd_tx_shell_init	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+e296	42	uvc_vs_probe.c	uvc_vs_get	-	CODE SMALL OPTIMIZE(9,SPEED) OMF2
+e2ea	42	usb_ep0_control.c	audio_fu_get_min	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+e314	42	hid_class_request.c	hid_class_request	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+e368	41	hdmi_input.c	capture_restart	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+e3cb	24	cpu_clock.c	L?0025	-	CODE LARGE OPTIMIZE(9,SPEED)
+e3e3	41	hdcp_data_enable.c	hdmi_rx_controller_hdcp_data_enable	-	CODE LARGE OPTIMIZE(8,SPEED)
+e40c	41	mdt_get_hfreq.c	mdt_get_hfreq	-	CODE SMALL OPTIMIZE(7,SPEED)
+e45e	41	usb_device_ctrl.c	dwc3_ep0_out_start	usb_device_ctrl.reg	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956) OMF2
+e4b0	40	reg_modify.c	_regModify	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+e4d8	40	reg32_port.c	_reg_modify_bool32	-	CODE LARGE OPTIMIZE(9,SPEED)
+e539	15	fps_servo_timer1.c	L?0025	-	CODE LARGE OPTIMIZE(9,SPEED)
+e576	38	frame_rate_mode.c	_frame_rate_mode	-	CODE LARGE OPTIMIZE(8,SPEED)
+e5c1	37	rx_reg32_bits.c	_hdmirx_hdcp_init	-	CODE LARGE OPTIMIZE(8,SPEED)
+e5e6	37	usb_device_ctrl.c	dwc3_ep0_stall_and_restart	usb_device_ctrl.reg	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956) OMF2
+e60b	37	usb_device_ctrl.c	dwc3_ep0_xfer_complete	usb_device_ctrl.reg	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956) OMF2
+e630	36	pin_mux_select.c	_pin_mux_select	-	CODE LARGE OPTIMIZE(8,SPEED)
+e678	35	rx_f5ed_usb_reenum.c	usb_reenumerate	-	CODE SMALL OPTIMIZE(8,SPEED)
+e6be	35	hdmi_rx_hpd.c	hdmi_rx_controller_hpd_set	-	CODE LARGE OPTIMIZE(8,SPEED)
+e6e1	35	hdmi_rx_phy.c	avi_it_content	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+e727	35	spi_nor_flash.c	_flash_read_if_any	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+e74a	34	usb_uvc_stream.c	int_ep_arm	usb_uvc_stream.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+e76c	34	hdmi_input_regs.c	_regModifyDirect	hdmi_input_regs.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+e7b0	34	usb_ep0_control.c	audio_fu_request	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+e7d2	33	reg32_port.c	_reg_clear_bits32	-	CODE LARGE OPTIMIZE(9,SPEED)
+e835	33	uvc_uac_requests.c	uac_get_res	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+e856	32	rx_f5e0_probe.c	f5e0_probe	-	CODE SMALL OPTIMIZE(8,SPEED)
+e876	32	hdmi_rx_phy.c	_hdmi_rx_get_mdt_interrupt_status_ext	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+e896	31	reg_modify_bool.c	_regModifyBool	reg_modify_bool.reg	CODE LARGE OPTIMIZE(8,SPEED)
+e8f3	31	set_cur_route.c	class_set_cur_route	-	CODE SMALL OPTIMIZE(8,SPEED)
+e912	31	hdmi_rx_status_regs.c	class_get_cur_route	-	CODE SMALL OPTIMIZE(8,SPEED)
+e931	31	get_min_route.c	class_get_min_route	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+e950	31	frame_rate_mode.c	class_get_max_route	-	CODE LARGE OPTIMIZE(8,SPEED)
+e96f	30	housekeeping_and_timer0.c	usb_state_reset	-	CODE SMALL OPTIMIZE(8,SPEED)
+e98d	30	usb_uvc_stream.c	_usb_ram_init	usb_uvc_stream.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+e9c9	29	audio_clock.c	_hdmirx_init	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+ea02	27	hdcp_strap.c	hdcp_strap_load	-	CODE LARGE OPTIMIZE(8,SPEED) OMF2
+ea1d	27	usb_uvc_stream.c	usb_f2_init	usb_uvc_stream.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+ea53	27	hdmi_rx_phy.c	_hdmi_rx_pdec_interrupt_get_status_ext	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+ea6e	27	hdmi_rx_phy.c	_hdmi_rx_hdmi_interrupt_get_status_ext	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+eaa4	27	hdmi_tx_ddc.c	serial_master_mode_apply	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+eabf	27	in_format_enable.c	in_format_enable	-	CODE SMALL OPTIMIZE(8,SPEED)
+eada	27	spi_nor_flash.c	flash_write_enable	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+eaf5	26	dwc3_core.c	dwc3_cache_hwparams	-	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956)
+eb0f	26	dwc3_gadget.c	dwc3_gadget_enable_irq	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+eb29	25	usb_isr.c	_link_reapply	usb_isr.reg	CODE SMALL OPTIMIZE(8,SPEED)
+eb5a	24	usb_device_ctrl.c	dwc3_ep0_complete_data	usb_device_ctrl.reg	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956) OMF2
+eb72	23	i2c_bitbang.c	i2c_bb_start	-	CODE LARGE OPTIMIZE(9,SPEED)
+eb89	23	i2c_bitbang.c	i2c_bb_stop	-	CODE LARGE OPTIMIZE(9,SPEED)
+eba0	23	hdmi_rx_eq.c	rx_reset_pulse	-	CODE SMALL OPTIMIZE(9,SPEED)
+ebb7	23	hdmi_input_regs.c	hd_tx_stop	hdmi_input_regs.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+ebce	23	f0a0_mode.c	audio_mix_preset	-	CODE SMALL OPTIMIZE(9,SPEED)
+ebe5	23	hid_set_report.c	hid_class_req	-	CODE SMALL OPTIMIZE(8,SPEED)
+ec03	15	cpu_clock.c	_delay_units	-	CODE LARGE OPTIMIZE(9,SPEED)
+ec19	15	cpu_clock.c	_delay_units_copy	-	CODE LARGE OPTIMIZE(9,SPEED)
+ec28	22	rx_reg32_bits.c	hdmi_rx_audio_output_enable	-	CODE LARGE OPTIMIZE(8,SPEED)
+ec3e	22	hdmi_rx_phy.c	_hdmi_rx_controller_reset	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+ec54	22	hdmi_tx_ddc.c	serm_mode_select	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+ec80	21	hdmi_input.c	sys_default_hdmi_video_config	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+ec95	21	payload_size_rx_eq.c	_rx_eq_set	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+ecaa	21	spi_xfer_hid_idle.c	hdmi_rx_hdcp_encryption_enable	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+ecbf	21	swap_mode.c	_csc_code	-	CODE SMALL OPTIMIZE(4,SPEED)
+ecd4	21	pin_mux_select.c	class_get_res_route	-	CODE LARGE OPTIMIZE(8,SPEED)
+ece9	21	uvc_interface_route.c	class_get_def_route	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+ecfe	20	usb_state_reload.c	usb_state_reload	-	CODE SMALL OPTIMIZE(8,SPEED)
+ed12	20	hdmi_tx_ddc.c	hd_tx_shell_video_mute_enable	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+ed3a	20	hdmi_tx_ddc.c	_hd_tx_shell_set_color_space	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+ed76	19	gpio_init.c	gpio_init	-	CODE SMALL OPTIMIZE(8,SPEED)
+ed89	19	hdmi_input.c	sys_default_hdmi_audio_config	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+edaf	18	hdmi_input.c	_ddc_f065_bit4_set	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+edc1	18	video_status.c	video_status_get	-	CODE SMALL OPTIMIZE(8,SPEED)
+ee09	18	dwc3_event_buffer.c	_init_pair	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+ee1b	17	lut_pad_spi_init.c	pad_f01d_low_init	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+ee2c	17	hdmi_rx_phy.c	hdmi_rx_controller_dvidet	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+ee3d	17	hdmi_rx_status_regs.c	pdec_get_vic	-	CODE SMALL OPTIMIZE(8,SPEED)
+ee6f	15	hdcp_data_enable.c	unit2_enable	-	CODE LARGE OPTIMIZE(8,SPEED)
+ee7e	15	power_gate_f015.c	unit4_enable	-	CODE SMALL OPTIMIZE(8,SPEED)
+ee8d	15	gcp_avmute_sharpness.c	hdmi_rx_controller_get_gcp_avmute	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+eeb3	7	f0a0_mode.c	L?0019	-	CODE SMALL OPTIMIZE(9,SPEED)
+eeba	15	usb_device_ctrl.c	dwc3_ep0_xfernotready	usb_device_ctrl.reg	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956) OMF2
+eec9	14	lut_pad_spi_init.c	spi_flash_master_init	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+eed7	14	hdmi_rx_phy.c	hdmi_rx_controller_hdcp_get_status	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+eee5	14	hdmi_rx_status_regs.c	fd04_bit2_apply	-	CODE SMALL OPTIMIZE(8,SPEED)
+eef3	14	get_min_route.c	f065_bit3_apply	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+ef01	14	frame_rate_mode.c	f00c_bit5_update	-	CODE LARGE OPTIMIZE(8,SPEED)
+ef0f	14	gadget_stop_src_detect.c	soft_disconnect	-	CODE SMALL OPTIMIZE(8,SPEED)
+ef1d	14	usb_ep0_control.c	usb_set_feature	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+ef2b	13	edid_load_vc_info.c	_edid_ram_load	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+ef38	13	regbank_base.c	spi_read_byte	-	CODE SMALL OPTIMIZE(8,SPEED)
+ef45	13	hdmi_rx_phy.c	pdec_get_clk_rpt	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+ef52	13	hdmi_rx_phy.c	pdec_get_aspect_ratio	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+ef5f	13	hdmi_rx_phy.c	pdec_get_color_space	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+ef6c	13	rx_mode_search.c	pdec_get_audio_speaker_locations	-	CODE LARGE OPTIMIZE(7,SPEED)
+ef79	13	payload_size_rx_eq.c	set_sel_data_drop	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+ef86	13	spi_xfer_hid_idle.c	hid_get_idle	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+ef93	13	vendor_cmd_channel.c	vendor_cmd_receive	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+efa0	12	hdmi_input.c	sys_default_hdmi_vendor_specific_config	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+efac	12	usb_event_dispatch.c	usb_event_dispatch	-	CODE SMALL OPTIMIZE(8,SPEED)
+efb8	12	usb_state_reload.c	hdmi_rx_get_audio_fifo_status	-	CODE SMALL OPTIMIZE(8,SPEED)
+efc4	12	video_status.c	pdec_get_scan_info	-	CODE SMALL OPTIMIZE(8,SPEED)
+efd0	12	hdcp_data_enable.c	pdec_get_audio_channels	-	CODE LARGE OPTIMIZE(8,SPEED)
+efdc	12	hdmi_rx_phy.c	phy_eq_default	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+eff4	12	c51lib_abs.c	_abs	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+f000	11	cpu_clock.c	_spin2	-	CODE LARGE OPTIMIZE(9,SPEED)
+f00b	11	gcp_avmute_sharpness.c	_sharpness_set	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+f016	11	scaler_f6e9_flag.c	_video_mute_set	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+f021	11	hdmi_input_regs.c	_video_status_set	hdmi_input_regs.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+f02c	11	edid_load_vc_info.c	class_get_info_route	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+f037	11	regbank_base.c	class_get_len_route	-	CODE SMALL OPTIMIZE(8,SPEED)
+f042	10	spi_xfer_hid_idle.c	_spi_xfer_byte	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+f04c	10	usb_isr.c	_hdmi_out_disable	usb_isr.reg	CODE SMALL OPTIMIZE(8,SPEED)
+f056	10	vendor_cmd_channel.c	ep0_send_status	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+f060	9	block_enable_bit0.c	f600_bit0_set	-	CODE SMALL OPTIMIZE(8,SPEED)
+f069	9	block_enable_bit0.c	rx_f500_bit0_set	-	CODE SMALL OPTIMIZE(8,SPEED)
+f072	9	block_enable_bit0.c	rx_f5c0_bit0_set	-	CODE SMALL OPTIMIZE(8,SPEED)
+f07b	9	block_enable_bit0.c	f620_bit0_set	-	CODE SMALL OPTIMIZE(8,SPEED)
+f084	9	pixel_clock_pll.c	_pll_slot_select	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+f08d	8	rx_reg32_bits.c	src_detect_bit	-	CODE LARGE OPTIMIZE(8,SPEED)
+f095	8	rx_status_sample.c	pdec_asp_err_get	-	CODE SMALL OPTIMIZE(7,SPEED)
+f09d	8	get_min_route.c	audio_mute_set	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+f0a5	8	frame_rate_mode.c	audio_mute_clear	-	CODE LARGE OPTIMIZE(8,SPEED)
+f0ad	7	get_min_route.c	_ep_stop_active_transfer	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+f0b4	7	frame_rate_mode.c	_regSetBits	-	CODE LARGE OPTIMIZE(8,SPEED)
+f0bb	7	gadget_stop_src_detect.c	src_detected	-	CODE SMALL OPTIMIZE(8,SPEED)
+f0c2	7	reg8_port.c	_reg_read	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+f0c9	7	reg8_port.c	_xwrite	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+f0d0	7	hid_set_idle.c	wvalue_high_store	-	CODE SMALL OPTIMIZE(8,SPEED)
+f0d7	6	rx_f5c0_ready.c	reg_f5c0_bit0	-	CODE SMALL OPTIMIZE(8,SPEED)
+f0e3	6	usb_ep0_control.c	usb_get_status	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+f0ed	4	rx_status_sample.c	hdmirx_input_clk_get	-	CODE SMALL OPTIMIZE(7,SPEED)
+f0f1	4	get_min_route.c	_hdmirx_input_timing_get	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+f0f5	4	hdmirx_audio_fifo_status_get.c	hdmirx_audio_fifo_status_get	-	CODE SMALL OPTIMIZE(7,SPEED)
+ceb8	7	uvc_uac_requests.c	L?0178	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+f0dd	6	mjpeg_encoder.c	mjpeg_head_set	-	CODE SMALL OPTIMIZE(9,SPEED) OMF2
+d747	60	hdmi_rx_phy.c	_hdmi_rx_hdmi_interrupt_get_status	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+ea89	27	hdmi_rx_phy.c	_audio_fifo_interrupt_get_status_ext	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+dadd	54	hdmi_rx_phy.c	_hdmi_rx_pdec_interrupt_get_status	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+af79	116	hdmi_rx_setup.c	_hdmi_rx_setup	-	CODE LARGE OPTIMIZE(9,SPEED)
+c8dc	83	hdmi_rx_phy.c	_hdmi_rx_edid_config	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+d617	61	pdec_get_4Kx2K_vic.c	_pdec_get_audio_sample_packet	-	CODE LARGE OPTIMIZE(8,SPEED) C51VER(956)
+cd82	76	video_mode_apply.c	_csc_config	video_mode_apply.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+c47b	88	cpu_clock.c	timer1_start	-	CODE LARGE OPTIMIZE(9,SPEED)
+9bea	173	video_mode_table.c	_mode_lookup	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+f0fc	3	out_mode_request.c	_mix3_route_set	-	CODE SMALL OPTIMIZE(8,SPEED)
+c52b	88	pixel_clock_pll.c	_pll_power_off	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+f102	3	spi_nor_flash.c	spi_cs_low	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+cbb0	78	streamer_window.c	audio_clk_block_init	-	CODE SMALL OPTIMIZE(8,SPEED)
+c25c	91	streamer_window.c	_streamer_sfr_mode	-	CODE SMALL OPTIMIZE(8,SPEED)
+d4df	63	usb_app.c	plug_detect_poll	-	CODE SMALL OPTIMIZE(9,SPEED)
+f119	1	main.c	usb_hook_nop	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+f11a	1	state_hook_off.c	hook_state_off	-	CODE SMALL OPTIMIZE(8,SPEED)
+f11b	1	state_hook_on.c	hook_flag_on	-	CODE SMALL OPTIMIZE(8,SPEED)
+f11d	1	cmd_ignore.c	cmd_ignore	-	CODE SMALL OPTIMIZE(8,SPEED)
+c789	85	spi_master.c	_spi_flash_stream	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+f117	2	usb_event_ring.c	always_false	-	CODE SMALL OPTIMIZE(8,SPEED)
+b1e0	121	usb_event_ring.c	spi_flash_size_bytes	-	CODE SMALL OPTIMIZE(8,SPEED)
+c7de	85	housekeeping_and_timer0.c	timer0_isr	-	CODE SMALL OPTIMIZE(8,SPEED)
+a07b	160	housekeeping_and_timer0.c	housekeeping_pass	-	CODE SMALL OPTIMIZE(8,SPEED)
+bd7b	99	usb_event_ring.c	usb_event	-	CODE SMALL OPTIMIZE(8,SPEED)
+28f6	6	dwc3_gadget.c	L?0483	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3362	7	hdmi_input.c	L?0558	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+a512	8	pixel_clock_pll.c	L?0073	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+8e51	7	spi_nor_flash.c	L?0083	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+51da	17	sfr_reg_window.c	L?0041	-	CODE LARGE OPTIMIZE(9,SPEED)
+3a42	11	hdmi_rx_phy.c	L?0410	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+cdce	75	usb_setup_fetch.c	usb_setup_fetch	-	CODE SMALL OPTIMIZE(8,SPEED)
+c583	87	out_mode.c	_audio_init	-	CODE LARGE OPTIMIZE(8,SPEED)
+b347	104	i2c_bitbang.c	_i2c_send_byte	-	CODE LARGE OPTIMIZE(9,SPEED)
+f0f9	3	picture_defaults.c	intr_resume	-	CODE SMALL OPTIMIZE(8,SPEED)
+c4d3	88	picture_defaults.c	scaler_picture_defaults	-	CODE SMALL OPTIMIZE(8,SPEED)
+f0ff	3	pin_func_select.c	_i2s1_route_set	-	CODE SMALL OPTIMIZE(8,SPEED)
+1f2f	63	hdmi_input.c	L?0417	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+cf8e	74	hdmi_rx_eq.c	source_scan	-	CODE SMALL OPTIMIZE(9,SPEED)
+aff5	124	audio_rate_shadow.c	_audio_rate_publish	-	CODE LARGE OPTIMIZE(9,SPEED)
+89dd	219	usb_ep0_control.c	usb_setup	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+e2c0	42	usb_ep0_control.c	ep0_finish	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+d20c	68	rx_phy_default.c	rx_phy_default	-	CODE LARGE OPTIMIZE(8,SPEED)
+32c1	14	hdmi_input.c	L?0539	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3a57	7	hdmi_rx_phy.c	L?0412	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+d9ca	54	hdmi_rx_phy.c	errdet_read_enable	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+edd3	18	hdmi_rx_phy.c	errdet_clr_swsel	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+486d	30	vendor_cmd_channel.c	L?0199	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+f11c	1	nop_handler.c	nop_handler	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+3346	14	hdmi_input.c	L?0556	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3ac7	7	hdmi_tx_ddc.c	L?0336	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+b749	109	hdmi_tx_ddc.c	_serm_read16	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+d1c7	69	hdmi_tx_ddc.c	_edid_parse_descriptors	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+8e98	9	spi_nor_flash.c	L?0096	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+b66b	111	scale_ratio_q12.c	_scale_ratio_q12	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+3c9b	14	hdmi_tx_ddc.c	L?0401	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+d0af	71	hdmi_phy_preset.c	hdmi_phy_preset_write	-	CODE SMALL OPTIMIZE(8,SPEED)
+3c3f	7	hdmi_tx_ddc.c	L?0391	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+b58b	112	audio_clock.c	_hdmirx_interrupt_get_and_clear	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+3c50	7	hdmi_tx_ddc.c	L?0394	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+b519	114	usb_ep0_control.c	ep0_setup	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+cebf	33	uvc_uac_requests.c	L?0179	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+e814	33	sfr_reg_window.c	_hw_store_b	-	CODE LARGE OPTIMIZE(9,SPEED)
+cefa	74	reg32_port.c	_win_read	-	CODE LARGE OPTIMIZE(9,SPEED)
+2870	10	dwc3_gadget.c	L?0460	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+a61d	14	reg32_port.c	L?0026	-	CODE LARGE OPTIMIZE(9,SPEED)
+cf44	74	reg32_port.c	_win_write	-	CODE LARGE OPTIMIZE(9,SPEED)
+3cf8	7	hdmi_tx_ddc.c	L?0419	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+f105	3	spi_nor_flash.c	flash_cs_release	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+b259	120	lane_error_probe.c	_errdet_wrong_status	-	CODE LARGE OPTIMIZE(8,SPEED)
+e69b	35	reg32_port.c	_reg_set_bits32	-	CODE LARGE OPTIMIZE(9,SPEED)
+3093	15	hdmi_input.c	L?0445	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+496a	7	vendor_cmd_channel.c	L?0230	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+29fd	10	dwc3_gadget.c	L?0514	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+f108	3	irq_enable.c	irq_enable	-	CODE SMALL OPTIMIZE(8,SPEED)
+ce64	75	uvc_uac_requests.c	vc_get_max	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+32cf	15	hdmi_input.c	L?0540	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2a1a	10	dwc3_gadget.c	L?0517	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+4978	7	vendor_cmd_channel.c	L?0234	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+b0ed	122	hdmi_rx_front.c	hdmi_rx_front_init	-	CODE LARGE OPTIMIZE(9,SPEED)
+f10b	3	stream_kick.c	stream_kick	-	CODE SMALL OPTIMIZE(8,SPEED)
+f10e	3	hdmirx_input_infoframe_get.c	_hdmirx_input_infoframe_get	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+537a	7	sfr_reg_window.c	L?0082	-	CODE LARGE OPTIMIZE(9,SPEED)
+340e	10	hdmi_input.c	L?0581	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+6ef0	15	usb_uvc_stream.c	L?0130	usb_uvc_stream.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+f111	3	iec_fs_apply.c	_iec_fs_apply	-	CODE SMALL OPTIMIZE(8,SPEED)
+cb62	78	reg32_port.c	_write32	-	CODE LARGE OPTIMIZE(9,SPEED)
+342d	10	hdmi_input.c	L?0588	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+aa61	125	usb_uvc_stream.c	usb_stream_arm	usb_uvc_stream.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+cbfe	78	usb_get_interface.c	usb_get_interface	-	CODE LARGE OPTIMIZE(8,SPEED)
+f114	3	usb_get_interface.c	set_sel_data_thunk	-	CODE LARGE OPTIMIZE(8,SPEED)
+8e61	7	spi_nor_flash.c	L?0086	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+cc9a	78	uvc_uac_requests.c	uvc_pu_get_def	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+1f6e	79	hdmi_input.c	L?0426	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+e435	41	dwc3_core.c	dwc3_gusb3pipectl_suspend	-	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956)
+acf6	130	usb_device_ctrl.c	_dwc3_gadget_set_test_mode	usb_device_ctrl.reg	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956) OMF2
+3a6f	10	hdmi_rx_phy.c	L?0417	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+272f	6	dwc3_gadget.c	L?0411	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+8ea9	7	spi_nor_flash.c	L?0099	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+8e6f	16	spi_nor_flash.c	L?0088	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+ca27	79	i2c_bitbang.c	codec_load_init_table	-	CODE LARGE OPTIMIZE(9,SPEED)
+ad78	130	usb_ep0_control.c	req_set_address	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+e487	41	uvc_uac_requests.c	ac_get_max	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+ca76	79	hdmi_tx_pll.c	_hd_tx_phy_init	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+9f6c	8	video_out_timing.c	L?0029	-	CODE LARGE OPTIMIZE(9,SPEED)
+274b	6	dwc3_gadget.c	L?0417	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+a4ef	16	pixel_clock_pll.c	L?0069	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+e33e	42	uvc_uac_requests.c	ac_get_min	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+9fb7	7	video_out_timing.c	L?0036	-	CODE LARGE OPTIMIZE(9,SPEED)
+2801	6	dwc3_gadget.c	L?0446	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+a420	10	hdmi_rx_front.c	L?0026	-	CODE LARGE OPTIMIZE(9,SPEED)
+ab6b	132	pixel_clock_pll.c	_fracpll_band_set	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+28a7	6	dwc3_gadget.c	L?0467	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+a2b2	7	usb_device_ctrl.c	L?0150	usb_device_ctrl.reg	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956) OMF2
+a9dc	133	usb_app.c	stream_state_sync	-	CODE SMALL OPTIMIZE(9,SPEED)
+387a	6	hdmi_rx_phy.c	L?0322	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+a412	7	hdmi_rx_front.c	L?0022	-	CODE LARGE OPTIMIZE(9,SPEED)
+d1bd	10	main.c	L?0050	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+520d	17	sfr_reg_window.c	L?0044	-	CODE LARGE OPTIMIZE(9,SPEED)
+260b	11	dwc3_gadget.c	L?0360	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3939	6	hdmi_rx_phy.c	L?0361	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+a419	7	hdmi_rx_front.c	L?0024	-	CODE LARGE OPTIMIZE(9,SPEED)
+c982	83	fps_select.c	fps_apply	-	CODE SMALL OPTIMIZE(8,SPEED)
+e1ed	43	usb_ep0_control.c	audio_fu_get_res	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+a8cc	137	pixel_clock_pll.c	__pll_power_on	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+264a	11	dwc3_gadget.c	L?0370	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+a9a3	7	usb_ep0_control.c	L?0237	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+521e	17	sfr_reg_window.c	L?0045	-	CODE LARGE OPTIMIZE(9,SPEED)
+3c31	6	hdmi_tx_ddc.c	L?0386	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+a9ce	7	usb_ep0_control.c	L?0242	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+522f	17	sfr_reg_window.c	L?0046	-	CODE LARGE OPTIMIZE(9,SPEED)
+e03e	44	usb_device_ctrl.c	dwc3_ep0_interrupt	usb_device_ctrl.reg	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956) OMF2
+c687	86	dwc3_gadget.c	dwc3_clear_stall_all_ep	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3d10	6	hdmi_tx_ddc.c	L?0424	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+31ed	11	hdmi_input.c	L?0493	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+5251	17	sfr_reg_window.c	L?0048	-	CODE LARGE OPTIMIZE(9,SPEED)
+2908	8	dwc3_gadget.c	L?0486	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+a691	149	usb_ep0_control.c	usb_clear_feature	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+c733	86	spi_nor_flash.c	_flash_erase_sector	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+3d20	6	hdmi_tx_ddc.c	L?0427	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+30c9	8	hdmi_input.c	L?0455	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+33ca	11	hdmi_input.c	L?0572	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+93f5	17	mjpeg_encoder.c	L?0023	-	CODE SMALL OPTIMIZE(9,SPEED) OMF2
+a561	153	usb_device_ctrl.c	ep0_vendor_mode_request	usb_device_ctrl.reg	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956) OMF2
+9fd1	6	video_out_timing.c	L?0041	-	CODE LARGE OPTIMIZE(9,SPEED)
+394c	8	hdmi_rx_phy.c	L?0366	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+4955	11	vendor_cmd_channel.c	L?0228	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+d6b2	17	uvc_vs_probe.c	L?0043	-	CODE SMALL OPTIMIZE(9,SPEED) OMF2
+c312	91	pixel_clock_pll.c	_pll_gate	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+a11b	157	hdmi_rx_phy.c	_measure_into	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+a2bd	6	usb_device_ctrl.c	L?0152	usb_device_ctrl.reg	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956) OMF2
+39ba	11	hdmi_rx_phy.c	L?0385	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3a3a	8	hdmi_rx_phy.c	L?0407	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3ab3	8	hdmi_tx_ddc.c	L?0333	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+9f89	18	video_out_timing.c	L?0032	-	CODE LARGE OPTIMIZE(9,SPEED)
+b8fb	107	paged_word_window.c	_winWordRead	-	CODE LARGE OPTIMIZE(9,SPEED)
+b966	107	paged_word_window.c	_winWordWrite	-	CODE LARGE OPTIMIZE(9,SPEED)
+797a	274	hdmi_input.c	_timing_differs	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+e9e6	28	hdmi_input.c	_edid_install	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+9e8e	144	dwc3_gadget.c	dwc3_gadget_reset_interrupt	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+df88	46	dwc3_gadget.c	_dwc3_gadget_dctl_write_safe	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+942c	178	hdmi_rx_phy.c	_clock_rate_apply	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+80a4	251	vendor_cmd_channel.c	hid_feature_out	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+9b3b	175	vendor_cmd_channel.c	flash_read_stream	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+68ac	329	usb_uvc_stream.c	_uvc_ep_program	usb_uvc_stream.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+a42a	156	usb_ep0_control.c	usb_set_interface	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+c145	94	spi_nor_flash.c	_flash_read_to_usbram	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+c1a3	93	video_out_timing.c	_scaler_ratio_set	-	CODE LARGE OPTIMIZE(9,SPEED)
+c3c8	90	sfr_reg_window.c	_reg_read32	-	CODE LARGE OPTIMIZE(9,SPEED)
+e197	43	sfr_reg_window.c	_reg_write32_b	-	CODE LARGE OPTIMIZE(9,SPEED)
+e1c2	43	sfr_reg_window.c	_reg_write32	-	CODE LARGE OPTIMIZE(9,SPEED)
+abef	132	uvc_vs_probe.c	uvc_vs_probe_set	-	CODE SMALL OPTIMIZE(9,SPEED) OMF2
+bfc9	96	reg32_port.c	_reg_modify32	-	CODE LARGE OPTIMIZE(9,SPEED)
+8d3c	204	hdmi_rx_eq_train.c	rx_eq_train	-	CODE SMALL OPTIMIZE(9,SPEED)
+c2b7	91	hdmi_tx_ddc.c	_serm_write16_muxed	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+d49f	64	hdmi_tx_ddc.c	_serm_write16	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+cc4c	78	uvc_uac_requests.c	vc_get_min	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+cd35	77	uvc_uac_requests.c	vc_get_len	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+ac73	131	dwc3_core.c	dwc3_core_init	-	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956)
+e141	43	dwc3_core.c	dwc3_set_prtcap_device	-	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956)
+a2b9	10	usb_device_ctrl.c	L?0151	usb_device_ctrl.reg	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956) OMF2
+c833	85	hdmi_tx_ddc.c	_hd_tx_shell_set_audio_rate	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+d55d	63	video_out_timing.c	_uvc_set_contrast	-	CODE LARGE OPTIMIZE(9,SPEED)
+2f8b	2	hdmi_input.c	L?0411	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+37a4	9	hdmi_rx_phy.c	L?0293	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3a7c	9	hdmi_tx_ddc.c	L?0325	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+8e7f	9	spi_nor_flash.c	L?0090	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+9f63	9	video_out_timing.c	L?0028	-	CODE LARGE OPTIMIZE(9,SPEED)
+d712	9	paged_word_window.c	L?0007	-	CODE LARGE OPTIMIZE(9,SPEED)
+d8ed	9	scaler_size.c	L?0023	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+8e2e	4	spi_nor_flash.c	L?0076	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+8ec0	9	spi_nor_flash.c	L?0102	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+450f	581	video_out_timing.c	_out_timing_apply	-	CODE LARGE OPTIMIZE(9,SPEED)
+6e5d	34	usb_uvc_stream.c	L?0113	usb_uvc_stream.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+8296	241	vendor_cmd_channel.c	host_sfr_write	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+8387	241	vendor_cmd_channel.c	host_sfr_read	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+2f66	27	hdmi_input.c	L?0409	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+97c8	179	main.c	_dev_cfg_defaults	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+b167	121	hdmi_tx_ddc.c	_serial_master_timing_apply	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+b823	108	int1_picture_ctrl.c	int1_isr	-	CODE LARGE OPTIMIZE(9,SPEED)
+b5fb	95	dwc3_core.c	dwc3_core_soft_reset	-	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956)
+a842	138	usb_device_ctrl.c	_dwc3_ep0_handle_test	usb_device_ctrl.reg	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956) OMF2
+aae6	133	hdmi_rx_phy.c	_hdmi_reg_write	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+bbdf	82	spi_nor_flash.c	flash_erase_chip_checked	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+bea4	98	scaler_size.c	_scaler_set_size	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+bcb0	103	spi_nor_flash.c	_flash_page_program	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+bf68	97	spi_nor_flash.c	_flash_read	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+c0e7	94	usb_device_ctrl.c	_dwc3_ep0_handle_feature	usb_device_ctrl.reg	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956) OMF2
+c200	92	spi_nor_flash.c	spi_flash_read_id	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+a2f2	156	usb_uvc_stream.c	usb_ep_event	usb_uvc_stream.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+a726	144	hdmi_rx_phy.c	_hdmi_reg_read	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+c9d5	82	dwc3_gadget.c	_dwc3_gadget_start_config	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+a2af	10	usb_device_ctrl.c	L?0148	usb_device_ctrl.reg	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956) OMF2
+cb14	78	dwc3_devt_dispatch.c	dwc3_gadget_interrupt	-	CODE SMALL OPTIMIZE(8,SPEED)
+d0f6	70	hdmi_tx_ddc.c	_hd_tx_shell_set_audio_mode	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+d13c	70	dwc3_gadget.c	___dwc3_gadget_ep_disable	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+d294	67	ep_num_fracpll.c	_ep_usb_number	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+d31a	65	ep_num_fracpll.c	fracpll_pulse_on	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+d39c	65	hdmi_rx_phy.c	_clock_settle_wait	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+db7f	53	hdmi_input.c	video_path_stop	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+310b	3	hdmi_input.c	L?0465	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+310e	8	hdmi_input.c	L?0467	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3214	10	hdmi_input.c	L?0503	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+339d	12	hdmi_input.c	L?0567	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+33a9	12	hdmi_input.c	L?0568	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3404	10	hdmi_input.c	L?0580	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3d4f	689	hdmi_input.c	usb_desc_stage	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+5ac1	431	hdmi_input.c	scaler_window_apply	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+32a9	10	hdmi_input.c	L?0532	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+304a	3	hdmi_input.c	L?0437	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+4501	14	scaler_input_stage.c	L?0039	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+8478	239	hdmi_tx_ddc.c	_serm_pll_program	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+d68b	6	scaler_input_stage.c	L?0038	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+d654	61	scaler_input_stage.c	Com001A	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+95a5	185	hdmi_tx_ddc.c	_hdmi_mode_apply	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+cfd8	64	hdmi_rx_eq.c	rx_eq_defaults	-	CODE SMALL OPTIMIZE(9,SPEED)
+d902	16	scaler_size.c	L?0026	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+d59c	62	hdmi_rx_phy.c	_hdmi_reg_update	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+daa7	54	hdmi_rx_phy.c	_hdmi_rx_get_mdt_interrupt_status	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+dbb4	52	reg32_port.c	_read32	-	CODE LARGE OPTIMIZE(9,SPEED)
+e654	36	dwc3_gadget.c	_dwc3_gadget_ep_get_transfer_index	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+e8b5	31	paged_word_window.c	L?0009	-	CODE LARGE OPTIMIZE(9,SPEED)
+d71b	30	paged_word_window.c	L?0008	-	CODE LARGE OPTIMIZE(9,SPEED)
+8680	26	spi_master.c	L?0075	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+a63f	26	reg32_port.c	L?0030	-	CODE LARGE OPTIMIZE(9,SPEED)
+ed26	20	hdmi_tx_ddc.c	hd_tx_shell_audio_mute_enable	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+a686	11	reg32_port.c	L?0036	-	CODE LARGE OPTIMIZE(9,SPEED)
+8721	11	spi_master.c	L?0092	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+8e42	11	spi_nor_flash.c	L?0080	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+a634	11	reg32_port.c	L?0029	-	CODE LARGE OPTIMIZE(9,SPEED)
+a962	10	usb_ep0_control.c	L?0225	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+be2d	10	dwc3_core.c	L?0036	-	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956)
+6e1e	9	usb_uvc_stream.c	L?0105	usb_uvc_stream.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+be22	9	dwc3_core.c	L?0034	-	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956)
+8e26	8	spi_nor_flash.c	L?0075	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+940a	8	mjpeg_encoder.c	L?0025	-	CODE SMALL OPTIMIZE(9,SPEED) OMF2
+9fb0	7	video_out_timing.c	L?0035	-	CODE LARGE OPTIMIZE(9,SPEED)
+a257	5	usb_device_ctrl.c	L?0135	usb_device_ctrl.reg	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956) OMF2
+a2dd	7	usb_device_ctrl.c	L?0157	usb_device_ctrl.reg	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956) OMF2
+a4d5	7	pixel_clock_pll.c	L?0065	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+a65b	7	reg32_port.c	L?0032	-	CODE LARGE OPTIMIZE(9,SPEED)
+d395	7	i2c_bitbang.c	L?0080	-	CODE LARGE OPTIMIZE(9,SPEED)
+d70d	5	paged_word_window.c	L?0006	-	CODE LARGE OPTIMIZE(9,SPEED)
+8e32	7	spi_nor_flash.c	L?0077	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+a4d0	5	pixel_clock_pll.c	L?0064	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+a4df	12	pixel_clock_pll.c	L?0067	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+a52f	8	pixel_clock_pll.c	L?0078	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+717a	12	hdmi_tx_ddc.c	L?0416	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+5268	12	sfr_reg_window.c	L?0051	-	CODE LARGE OPTIMIZE(9,SPEED)
+3ce5	8	hdmi_tx_ddc.c	L?0413	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+31b9	7	hdmi_input.c	L?0483	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3c46	8	hdmi_tx_ddc.c	L?0392	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+3d06	10	hdmi_tx_ddc.c	L?0423	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+492d	7	vendor_cmd_channel.c	L?0223	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+c63b	76	output_recycle.c	L?0002	-	CODE SMALL OPTIMIZE(9,SPEED)
+b65a	17	dwc3_core.c	L?0032	-	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956)
+9f1e	13	dwc3_gadget.c	L?0473	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+69f5	11	usb_uvc_stream.c	L?0115	usb_uvc_stream.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+afed	8	hdmi_rx_setup.c	L?0006	-	CODE LARGE OPTIMIZE(9,SPEED)
+3221	11	hdmi_input.c	L?0506	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+31e6	7	hdmi_input.c	L?0492	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+d739	14	paged_word_window.c	L?0010	-	CODE LARGE OPTIMIZE(9,SPEED)
+30d1	10	hdmi_input.c	L?0456	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+ed5a	8	audio_serial_port.c	L?0013	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+38f6	7	hdmi_rx_phy.c	L?0347	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2885	7	dwc3_gadget.c	L?0463	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+a67a	12	reg32_port.c	L?0035	-	CODE LARGE OPTIMIZE(9,SPEED)
+a606	12	reg32_port.c	L?0024	-	CODE LARGE OPTIMIZE(9,SPEED)
+37c4	13	hdmi_rx_phy.c	L?0296	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+6f1c	7	usb_uvc_stream.c	L?0135	usb_uvc_stream.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+9fc6	11	video_out_timing.c	L?0040	-	CODE LARGE OPTIMIZE(9,SPEED)
+3a5e	10	hdmi_rx_phy.c	L?0414	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+9f9b	18	video_out_timing.c	L?0033	-	CODE LARGE OPTIMIZE(9,SPEED)
+275a	7	dwc3_gadget.c	L?0420	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+25e8	9	dwc3_gadget.c	L?0356	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+6e11	8	usb_uvc_stream.c	L?0102	usb_uvc_stream.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+6e97	12	usb_uvc_stream.c	L?0117	usb_uvc_stream.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+6e7f	24	usb_uvc_stream.c	L?0116	usb_uvc_stream.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+8e0b	12	spi_nor_flash.c	L?0069	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+a98b	9	usb_ep0_control.c	L?0230	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+388d	9	hdmi_rx_phy.c	L?0325	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+4827	7	vendor_cmd_channel.c	L?0191	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+397d	7	hdmi_rx_phy.c	L?0377	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+25a1	7	dwc3_gadget.c	L?0348	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+9421	11	mjpeg_encoder.c	L?0027	-	CODE SMALL OPTIMIZE(9,SPEED) OMF2
+ee53	12	audio_rate_shadow.c	L?0007	-	CODE LARGE OPTIMIZE(9,SPEED)
+6dfa	13	usb_uvc_stream.c	L?0098	usb_uvc_stream.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+8e58	9	spi_nor_flash.c	L?0085	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+8e68	7	spi_nor_flash.c	L?0087	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+39e9	7	hdmi_rx_phy.c	L?0396	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+29df	11	dwc3_gadget.c	L?0511	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+c5da	87	dwc3_core.c	usb_ctx_init	-	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956)
+e8d4	31	hdmi_rx_phy.c	pdec_get_video_format	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+257c	9	dwc3_gadget.c	L?0345	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+259a	7	dwc3_gadget.c	L?0347	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+262e	7	dwc3_gadget.c	L?0365	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2681	17	dwc3_gadget.c	L?0380	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+26a1	21	dwc3_gadget.c	L?0384	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+26c4	9	dwc3_gadget.c	L?0388	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+26ff	9	dwc3_gadget.c	L?0403	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+273d	8	dwc3_gadget.c	L?0415	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2761	15	dwc3_gadget.c	L?0421	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+27e3	6	dwc3_gadget.c	L?0439	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+27e9	9	dwc3_gadget.c	L?0440	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+29ea	10	dwc3_gadget.c	L?0512	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2f81	10	hdmi_input.c	L?0410	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+302e	9	hdmi_input.c	L?0433	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+33fd	7	hdmi_input.c	L?0579	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3824	11	hdmi_rx_phy.c	L?0308	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+395e	6	hdmi_rx_phy.c	L?0370	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+39fa	7	hdmi_rx_phy.c	L?0401	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3a85	17	hdmi_tx_ddc.c	L?0326	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+3cb6	12	hdmi_tx_ddc.c	L?0406	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+47c3	20	vendor_cmd_channel.c	L?0176	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+47f2	6	vendor_cmd_channel.c	L?0182	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+47f8	14	vendor_cmd_channel.c	L?0183	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+4831	19	vendor_cmd_channel.c	L?0193	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+4844	9	vendor_cmd_channel.c	L?0194	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+484d	12	vendor_cmd_channel.c	L?0195	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+4859	9	vendor_cmd_channel.c	L?0196	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+4864	9	vendor_cmd_channel.c	L?0198	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+488f	8	vendor_cmd_channel.c	L?0202	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+48a0	10	vendor_cmd_channel.c	L?0204	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+48ad	9	vendor_cmd_channel.c	L?0206	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+48f1	17	vendor_cmd_channel.c	L?0216	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+490e	15	vendor_cmd_channel.c	L?0220	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+491d	15	vendor_cmd_channel.c	L?0221	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+4941	12	vendor_cmd_channel.c	L?0225	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+494d	8	vendor_cmd_channel.c	L?0226	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+4dc5	17	dwc3_gadget.c	L?0447	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+5320	9	sfr_reg_window.c	L?0065	-	CODE LARGE OPTIMIZE(9,SPEED)
+5331	7	sfr_reg_window.c	L?0068	-	CODE LARGE OPTIMIZE(9,SPEED)
+535c	8	sfr_reg_window.c	L?0077	-	CODE LARGE OPTIMIZE(9,SPEED)
+6e2f	14	usb_uvc_stream.c	L?0107	usb_uvc_stream.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+6e48	21	usb_uvc_stream.c	L?0111	usb_uvc_stream.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+6eaa	19	usb_uvc_stream.c	L?0121	usb_uvc_stream.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+6ece	17	usb_uvc_stream.c	L?0123	usb_uvc_stream.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+6eff	15	usb_uvc_stream.c	L?0131	usb_uvc_stream.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+8644	12	dwc3_gadget.c	L?0452	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+86f8	7	spi_master.c	L?0086	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+8e39	9	spi_nor_flash.c	L?0079	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+8ec9	10	spi_nor_flash.c	L?0103	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+9119	16	vendor_cmd_channel.c	L?0219	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+a28d	21	usb_device_ctrl.c	L?0145	usb_device_ctrl.reg	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956) OMF2
+a612	11	reg32_port.c	L?0025	-	CODE LARGE OPTIMIZE(9,SPEED)
+a66e	12	reg32_port.c	L?0034	-	CODE LARGE OPTIMIZE(9,SPEED)
+a96c	11	usb_ep0_control.c	L?0226	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+bc31	23	spi_nor_flash.c	L?0078	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+be07	7	dwc3_core.c	L?0026	-	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956)
+d018	8	hdmi_rx_eq.c	L?0009	-	CODE SMALL OPTIMIZE(9,SPEED)
+d675	14	scaler_input_stage.c	L?0033	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+d6a2	16	uvc_vs_probe.c	L?0041	-	CODE SMALL OPTIMIZE(9,SPEED) OMF2
+d6c3	11	uvc_vs_probe.c	L?0044	-	CODE SMALL OPTIMIZE(9,SPEED) OMF2
+d8f6	6	scaler_size.c	L?0024	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+2f8d	7	hdmi_input.c	L?0412	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2ffb	8	hdmi_input.c	L?0425	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3119	10	hdmi_input.c	L?0469	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3152	14	hdmi_input.c	L?0474	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3167	14	hdmi_input.c	L?0476	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+31ff	5	hdmi_input.c	L?0498	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3234	5	hdmi_input.c	L?0510	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+324c	7	hdmi_input.c	L?0516	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+325c	7	hdmi_input.c	L?0519	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+33d5	10	hdmi_input.c	L?0573	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3418	7	hdmi_input.c	L?0582	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+8ed3	201	hdmi_input.c	_ram_block_digits	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+c029	95	hdmi_input.c	_pixclk_set_divider	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2569	8	dwc3_gadget.c	L?0341	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+25ae	12	dwc3_gadget.c	L?0350	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+25de	10	dwc3_gadget.c	L?0355	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2604	7	dwc3_gadget.c	L?0359	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+267a	7	dwc3_gadget.c	L?0379	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2692	15	dwc3_gadget.c	L?0383	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+26cd	7	dwc3_gadget.c	L?0389	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2745	6	dwc3_gadget.c	L?0416	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+27b3	7	dwc3_gadget.c	L?0431	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2869	7	dwc3_gadget.c	L?0459	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+25bd	15	dwc3_gadget.c	L?0352	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+25cf	15	dwc3_gadget.c	L?0354	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2616	15	dwc3_gadget.c	L?0361	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+26f3	6	dwc3_gadget.c	L?0401	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+272a	5	dwc3_gadget.c	L?0409	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2735	8	dwc3_gadget.c	L?0412	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2786	9	dwc3_gadget.c	L?0426	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+27cc	15	dwc3_gadget.c	L?0435	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+27dc	7	dwc3_gadget.c	L?0438	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+27f2	5	dwc3_gadget.c	L?0441	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+28d2	6	dwc3_gadget.c	L?0477	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+28ed	9	dwc3_gadget.c	L?0482	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+299b	8	dwc3_gadget.c	L?0501	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2a35	7	dwc3_gadget.c	L?0521	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3007	5	hdmi_input.c	L?0429	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+300c	10	hdmi_input.c	L?0430	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+321e	3	hdmi_input.c	L?0505	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3850	9	hdmi_rx_phy.c	L?0314	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3880	13	hdmi_rx_phy.c	L?0323	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+38a3	6	hdmi_rx_phy.c	L?0330	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+38e4	15	hdmi_rx_phy.c	L?0344	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+39c5	4	hdmi_rx_phy.c	L?0387	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3b7d	6	hdmi_tx_ddc.c	L?0354	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+3d43	6	hdmi_tx_ddc.c	L?0432	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+3d49	6	hdmi_tx_ddc.c	L?0434	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+47d7	3	vendor_cmd_channel.c	L?0177	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+4806	9	vendor_cmd_channel.c	L?0184	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+480f	9	vendor_cmd_channel.c	L?0185	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+4821	5	vendor_cmd_channel.c	L?0188	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+48b6	13	vendor_cmd_channel.c	L?0207	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+48d7	3	vendor_cmd_channel.c	L?0210	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+4fd4	11	usb_uvc_stream.c	L?0114	usb_uvc_stream.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+4fdf	11	usb_uvc_stream.c	L?0124	usb_uvc_stream.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+52ab	12	sfr_reg_window.c	L?0055	-	CODE LARGE OPTIMIZE(9,SPEED)
+52fe	15	sfr_reg_window.c	L?0062	-	CODE LARGE OPTIMIZE(9,SPEED)
+532e	3	sfr_reg_window.c	L?0067	-	CODE LARGE OPTIMIZE(9,SPEED)
+533c	7	sfr_reg_window.c	L?0071	-	CODE LARGE OPTIMIZE(9,SPEED)
+5343	12	sfr_reg_window.c	L?0072	-	CODE LARGE OPTIMIZE(9,SPEED)
+6e1a	4	usb_uvc_stream.c	L?0104	usb_uvc_stream.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+6e3d	3	usb_uvc_stream.c	L?0109	usb_uvc_stream.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+8e1b	7	spi_nor_flash.c	L?0071	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+9596	15	spi_nor_flash.c	L?0084	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+9fad	3	video_out_timing.c	L?0034	-	CODE LARGE OPTIMIZE(9,SPEED)
+b338	15	spi_nor_flash.c	L?0089	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+be15	7	dwc3_core.c	L?0030	-	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956)
+d665	5	scaler_input_stage.c	L?0030	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+d683	7	scaler_input_stage.c	L?0035	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+d8e7	3	scaler_size.c	L?0021	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+d8fc	6	scaler_size.c	L?0025	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+37b0	20	hdmi_rx_phy.c	L?0295	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+37d1	8	hdmi_rx_phy.c	L?0297	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+37e0	7	hdmi_rx_phy.c	L?0300	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3809	21	hdmi_rx_phy.c	L?0305	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+385b	6	hdmi_rx_phy.c	L?0316	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3866	7	hdmi_rx_phy.c	L?0319	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3896	10	hdmi_rx_phy.c	L?0327	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+38a0	3	hdmi_rx_phy.c	L?0329	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+38b3	18	hdmi_rx_phy.c	L?0334	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+38c7	9	hdmi_rx_phy.c	L?0337	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+38d0	4	hdmi_rx_phy.c	L?0338	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+38d4	5	hdmi_rx_phy.c	L?0339	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+38fd	9	hdmi_rx_phy.c	L?0348	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3906	4	hdmi_rx_phy.c	L?0350	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+390a	7	hdmi_rx_phy.c	L?0352	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3913	10	hdmi_rx_phy.c	L?0355	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+392e	11	hdmi_rx_phy.c	L?0360	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+393f	5	hdmi_rx_phy.c	L?0363	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+399c	15	hdmi_rx_phy.c	L?0383	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+39ab	15	hdmi_rx_phy.c	L?0384	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+39c9	7	hdmi_rx_phy.c	L?0388	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3a68	7	hdmi_rx_phy.c	L?0415	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+9c97	173	hdmi_rx_phy.c	_errdet_counter	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+ce19	75	hdmi_rx_phy.c	hdmi_rx_get_tmds_clk	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3a96	8	hdmi_tx_ddc.c	L?0329	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+3abb	12	hdmi_tx_ddc.c	L?0334	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+3b0b	9	hdmi_tx_ddc.c	L?0339	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+3b27	12	hdmi_tx_ddc.c	L?0342	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+3b57	8	hdmi_tx_ddc.c	L?0346	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+3b73	8	hdmi_tx_ddc.c	L?0351	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+3bab	8	hdmi_tx_ddc.c	L?0363	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+3bcd	14	hdmi_tx_ddc.c	L?0368	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+3bf2	8	hdmi_tx_ddc.c	L?0375	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+3bfa	7	hdmi_tx_ddc.c	L?0377	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+3c37	6	hdmi_tx_ddc.c	L?0388	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+3d26	9	hdmi_tx_ddc.c	L?0429	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+3d2f	10	hdmi_tx_ddc.c	L?0430	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+3d39	10	hdmi_tx_ddc.c	L?0431	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+d3dd	65	hdmi_tx_ddc.c	_hdmi_vic_scan	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+4754	111	vendor_cmd_channel.c	L?0174	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+47dd	5	vendor_cmd_channel.c	L?0179	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+47e2	7	vendor_cmd_channel.c	L?0180	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+47e9	9	vendor_cmd_channel.c	L?0181	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+48e1	3	vendor_cmd_channel.c	L?0212	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+4902	4	vendor_cmd_channel.c	L?0217	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+4906	8	vendor_cmd_channel.c	L?0218	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+4934	13	vendor_cmd_channel.c	L?0224	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+4960	10	vendor_cmd_channel.c	L?0229	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+92ad	193	vendor_cmd_channel.c	flash_write_stream	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+6e07	7	usb_uvc_stream.c	L?0099	usb_uvc_stream.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+6e0e	3	usb_uvc_stream.c	L?0101	usb_uvc_stream.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+6ebd	17	usb_uvc_stream.c	L?0122	usb_uvc_stream.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+6ee9	7	usb_uvc_stream.c	L?0127	usb_uvc_stream.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+6f0e	14	usb_uvc_stream.c	L?0132	usb_uvc_stream.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+3843	5	hdmi_rx_phy.c	L?0311	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3a9e	15	hdmi_tx_ddc.c	L?0330	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+3aad	6	hdmi_tx_ddc.c	L?0332	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+3b93	4	hdmi_tx_ddc.c	L?0357	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+3b9a	7	hdmi_tx_ddc.c	L?0359	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+3bdb	7	hdmi_tx_ddc.c	L?0369	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+3be2	9	hdmi_tx_ddc.c	L?0370	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+3bec	6	hdmi_tx_ddc.c	L?0374	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+3c8d	14	hdmi_tx_ddc.c	L?0400	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+3caf	7	hdmi_tx_ddc.c	L?0404	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+5fa9	11	hdmi_tx_ddc.c	L?0418	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+2f94	33	hdmi_input.c	L?0413	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2fc9	7	hdmi_input.c	L?0415	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2fd0	17	hdmi_input.c	L?0416	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2fe3	3	hdmi_input.c	L?0419	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+303f	4	hdmi_input.c	L?0435	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3068	23	hdmi_input.c	L?0440	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3086	13	hdmi_input.c	L?0444	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+30a3	8	hdmi_input.c	L?0449	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+30ab	12	hdmi_input.c	L?0451	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+30b7	13	hdmi_input.c	L?0453	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+30c4	5	hdmi_input.c	L?0454	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3136	19	hdmi_input.c	L?0472	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3149	9	hdmi_input.c	L?0473	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3160	7	hdmi_input.c	L?0475	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3175	10	hdmi_input.c	L?0477	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+31c8	8	hdmi_input.c	L?0487	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3204	8	hdmi_input.c	L?0499	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+322d	7	hdmi_input.c	L?0509	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3239	7	hdmi_input.c	L?0511	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3249	3	hdmi_input.c	L?0515	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3263	9	hdmi_input.c	L?0521	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+326c	7	hdmi_input.c	L?0523	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3273	19	hdmi_input.c	L?0525	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3291	17	hdmi_input.c	L?0529	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+32e0	7	hdmi_input.c	L?0542	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+32e7	5	hdmi_input.c	L?0543	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+32ec	7	hdmi_input.c	L?0544	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3302	13	hdmi_input.c	L?0547	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3318	14	hdmi_input.c	L?0550	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+332f	9	hdmi_input.c	L?0553	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+33df	11	hdmi_input.c	L?0574	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+33eb	7	hdmi_input.c	L?0576	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+341f	7	hdmi_input.c	L?0584	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3426	7	hdmi_input.c	L?0586	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3441	10	hdmi_input.c	L?0590	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+1fbd	30	hdmi_input.c	L?0450	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+1fdb	17	hdmi_input.c	L?0497	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+202f	10	hdmi_input.c	L?0591	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+25fc	8	dwc3_gadget.c	L?0358	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+304d	20	hdmi_input.c	L?0438	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3061	7	hdmi_input.c	L?0439	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+396e	7	hdmi_rx_phy.c	L?0374	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+52fb	3	sfr_reg_window.c	L?0060	-	CODE LARGE OPTIMIZE(9,SPEED)
+703b	15	hdmi_input.c	L?0546	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+8e17	4	spi_nor_flash.c	L?0070	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+a25f	8	usb_device_ctrl.c	L?0137	usb_device_ctrl.reg	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956) OMF2
+bde1	8	dwc3_core.c	L?0021	-	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956)
+d66d	8	scaler_input_stage.c	L?0032	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+dd67	5	audio_clock.c	L?0040	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+dd6c	7	audio_clock.c	L?0041	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+dd76	8	audio_clock.c	L?0043	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+ed51	8	audio_serial_port.c	L?0011	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+2561	4	dwc3_gadget.c	L?0338	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2643	6	dwc3_gadget.c	L?0368	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+26f9	6	dwc3_gadget.c	L?0402	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+52c0	12	sfr_reg_window.c	L?0057	-	CODE LARGE OPTIMIZE(9,SPEED)
+a26a	11	usb_device_ctrl.c	L?0140	usb_device_ctrl.reg	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956) OMF2
+a980	11	usb_ep0_control.c	L?0229	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+a99d	6	usb_ep0_control.c	L?0235	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+5e0b	9	hdmi_rx_phy.c	L?0393	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+38ab	8	hdmi_rx_phy.c	L?0333	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+320c	8	hdmi_input.c	L?0500	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3b4f	8	hdmi_tx_ddc.c	L?0345	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+3ba1	8	hdmi_tx_ddc.c	L?0360	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+3cce	8	hdmi_tx_ddc.c	L?0408	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+3cde	7	hdmi_tx_ddc.c	L?0412	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+8ea1	8	spi_nor_flash.c	L?0097	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+2571	9	dwc3_gadget.c	L?0342	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+52b7	9	sfr_reg_window.c	L?0056	-	CODE LARGE OPTIMIZE(9,SPEED)
+a62b	9	reg32_port.c	L?0028	-	CODE LARGE OPTIMIZE(9,SPEED)
+bdea	9	dwc3_core.c	L?0023	-	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956)
+be37	10	dwc3_core.c	L?0037	-	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956)
+a2cc	6	usb_device_ctrl.c	L?0154	usb_device_ctrl.reg	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956) OMF2
+a2d2	8	usb_device_ctrl.c	L?0155	usb_device_ctrl.reg	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956) OMF2
+a2da	3	usb_device_ctrl.c	L?0156	usb_device_ctrl.reg	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956) OMF2
+a2e4	7	usb_device_ctrl.c	L?0158	usb_device_ctrl.reg	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956) OMF2
+8eb0	9	spi_nor_flash.c	L?0100	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+a4c6	7	pixel_clock_pll.c	L?0062	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+a4ff	5	pixel_clock_pll.c	L?0070	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+a51d	7	pixel_clock_pll.c	L?0075	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+a537	8	pixel_clock_pll.c	L?0080	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+6a00	11	usb_uvc_stream.c	L?0134	usb_uvc_stream.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+aade	8	usb_uvc_stream.c	L?0133	usb_uvc_stream.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+31dc	10	hdmi_input.c	L?0491	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+254b	14	dwc3_gadget.c	L?0334	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+89cd	16	hdmi_rx_phy.c	L?0382	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+d51e	56	i2c_bitbang.c	_i2c_write_reg	-	CODE LARGE OPTIMIZE(9,SPEED)
+3a22	12	hdmi_rx_phy.c	L?0405	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+8eb9	7	spi_nor_flash.c	L?0101	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+3964	8	hdmi_rx_phy.c	L?0371	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3861	4	hdmi_rx_phy.c	L?0317	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+5329	5	sfr_reg_window.c	L?0066	-	CODE LARGE OPTIMIZE(9,SPEED)
+5355	7	sfr_reg_window.c	L?0075	-	CODE LARGE OPTIMIZE(9,SPEED)
+5381	5	sfr_reg_window.c	L?0083	-	CODE LARGE OPTIMIZE(9,SPEED)
+538e	5	sfr_reg_window.c	L?0086	-	CODE LARGE OPTIMIZE(9,SPEED)
+dd4d	3	audio_clock.c	Com0023	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+dd50	20	audio_clock.c	L?0037	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+d691	17	uvc_vs_probe.c	L?0039	-	CODE SMALL OPTIMIZE(9,SPEED) OMF2
+a25c	3	usb_device_ctrl.c	L?0136	usb_device_ctrl.reg	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956) OMF2
+bdde	3	dwc3_core.c	L?0020	-	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956)
+d556	7	i2c_bitbang.c	L?0086	-	CODE LARGE OPTIMIZE(9,SPEED)
+2566	3	dwc3_gadget.c	L?0340	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3b1d	10	hdmi_tx_ddc.c	L?0341	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+3b60	16	hdmi_tx_ddc.c	L?0348	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+be1c	6	dwc3_core.c	L?0033	-	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956)
+3437	10	hdmi_input.c	L?0589	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+ae7b	129	usb_device_ctrl.c	_dwc3_ep0_handle_device	usb_device_ctrl.reg	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956) OMF2
+e7f3	33	hdmi_rx_phy.c	pdec_get_audio_bits	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+936e	34	mjpeg_encoder.c	L?0014	-	CODE SMALL OPTIMIZE(9,SPEED) OMF2
+9390	23	mjpeg_encoder.c	L?0015	-	CODE SMALL OPTIMIZE(9,SPEED) OMF2
+93a7	20	mjpeg_encoder.c	L?0016	-	CODE SMALL OPTIMIZE(9,SPEED) OMF2
+93bb	3	mjpeg_encoder.c	L?0017	-	CODE SMALL OPTIMIZE(9,SPEED) OMF2
+93be	12	mjpeg_encoder.c	L?0018	-	CODE SMALL OPTIMIZE(9,SPEED) OMF2
+93ca	29	mjpeg_encoder.c	L?0019	-	CODE SMALL OPTIMIZE(9,SPEED) OMF2
+93e7	6	mjpeg_encoder.c	L?0020	-	CODE SMALL OPTIMIZE(9,SPEED) OMF2
+93ee	7	mjpeg_encoder.c	L?0022	-	CODE SMALL OPTIMIZE(9,SPEED) OMF2
+9406	4	mjpeg_encoder.c	L?0024	-	CODE SMALL OPTIMIZE(9,SPEED) OMF2
+9412	15	mjpeg_encoder.c	L?0026	-	CODE SMALL OPTIMIZE(9,SPEED) OMF2
+3c57	3	hdmi_tx_ddc.c	L?0395	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+7ca5	259	hdmi_tx_ddc.c	_hdmi_vsdb_parse	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+3b33	28	hdmi_tx_ddc.c	L?0343	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+3bc2	11	hdmi_tx_ddc.c	L?0366	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+9f6d	7	video_out_timing.c	L?0030	-	CODE LARGE OPTIMIZE(9,SPEED)
+e704	35	usb_device_ctrl.c	_dwc3_wIndex_to_dep	usb_device_ctrl.reg	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956) OMF2
+a277	6	usb_device_ctrl.c	L?0142	usb_device_ctrl.reg	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956) OMF2
+ceb1	3	uvc_uac_requests.c	L?0174	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+47da	3	vendor_cmd_channel.c	L?0178	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+6f23	280	hdmi_input.c	pixclk_monitor	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+8650	48	spi_master.c	L?0073	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+5240	17	sfr_reg_window.c	L?0047	-	CODE LARGE OPTIMIZE(9,SPEED)
+e3ba	17	cpu_clock.c	L?0024	-	CODE LARGE OPTIMIZE(9,SPEED)
+266e	9	dwc3_gadget.c	L?0375	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+26ea	9	dwc3_gadget.c	L?0399	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2723	7	dwc3_gadget.c	L?0408	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+27f9	7	dwc3_gadget.c	L?0443	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+9f60	3	video_out_timing.c	L?0027	-	CODE LARGE OPTIMIZE(9,SPEED)
+e548	7	fps_servo_timer1.c	L?0026	-	CODE LARGE OPTIMIZE(9,SPEED)
+defc	47	sfr_reg_window.c	_portb_read_block_fb	-	CODE LARGE OPTIMIZE(9,SPEED)
+dfb6	46	sfr_reg_window.c	_portb_read_block_0	-	CODE LARGE OPTIMIZE(9,SPEED)
+e54f	39	sfr_reg_window.c	_portb_write_block	-	CODE LARGE OPTIMIZE(9,SPEED)
+52cc	47	sfr_reg_window.c	L?0058	-	CODE LARGE OPTIMIZE(9,SPEED)
+530d	19	sfr_reg_window.c	L?0063	-	CODE LARGE OPTIMIZE(9,SPEED)
+5364	18	sfr_reg_window.c	L?0078	-	CODE LARGE OPTIMIZE(9,SPEED)
+37ad	3	hdmi_rx_phy.c	L?0294	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+8e4d	4	spi_nor_flash.c	L?0082	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+280d	10	dwc3_gadget.c	L?0450	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+9d44	165	hdmi_input.c	video_restart	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+bb0d	105	dwc3_gadget.c	dwc3_gadget_set_speed	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+baa4	105	hdmi_rx_phy.c	_phy_mode_step	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+9fd7	164	usb_device_ctrl.c	_dwc3_ep0_prepare_one_trb	usb_device_ctrl.reg	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956) OMF2
+b4a5	116	usb_device_ctrl.c	_dwc3_ep0_start_trans	usb_device_ctrl.reg	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956) OMF2
+bd17	100	hdmi_tx_ddc.c	_hdmi_send_audio_infoframe	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+6746	358	hdmi_tx_ddc.c	_hdmi_send_avi_infoframe	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+d6ce	61	spi_nor_flash.c	_flash_erase_chip	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+e500	40	pdec_get_4Kx2K_vic.c	pdec_get_4Kx2K_vic	-	CODE LARGE OPTIMIZE(8,SPEED) C51VER(956)
+c36d	91	dwc3_gadget.c	_dwc3_send_clear_stall_ep_cmd	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+a3ed	13	hdmi_rx_front.c	L?0019	-	CODE LARGE OPTIMIZE(9,SPEED)
+a267	3	usb_device_ctrl.c	L?0138	usb_device_ctrl.reg	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956) OMF2
+9de9	165	spi_master.c	_spi_flash_read	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+d45f	64	hdmi_rx_phy.c	pdec_get_colorimetry	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3848	8	hdmi_rx_phy.c	L?0313	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3958	6	hdmi_rx_phy.c	L?0369	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3037	8	hdmi_input.c	L?0434	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+ba3b	105	hdmi_rx_phy.c	_hdmi_rx_controller_pixel_clk_config	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+bf06	98	hdmi_rx_phy.c	_hdmi_rx_set_avmute_black_color	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3a4d	10	hdmi_rx_phy.c	L?0411	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+965e	168	hdmi_rx_phy.c	_phy_eq_preset_apply	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+5c70	411	hdmi_rx_phy.c	_hdmi_rx_get_input_timing	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+1b03	1068	hdmi_input.c	input_state_task	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+8f9c	199	hdmi_tx_ddc.c	_edid_max_mode	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+bb76	105	usb_ep_slot.c	_usb_ep_slot	-	CODE SMALL OPTIMIZE(8,SPEED)
+ebfc	7	cpu_clock.c	L?0026	-	CODE LARGE OPTIMIZE(9,SPEED)
+ec12	7	cpu_clock.c	L?0027	-	CODE LARGE OPTIMIZE(9,SPEED)
+3871	9	hdmi_rx_phy.c	L?0321	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+39bd	8	hdmi_rx_phy.c	L?0386	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+c6dd	86	usb_device_ctrl.c	_dwc3_ep0_handle_endpoint	usb_device_ctrl.reg	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956) OMF2
+86ad	49	spi_master.c	L?0079	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+86ff	14	spi_master.c	L?0087	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+8714	13	spi_master.c	L?0091	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+b3bc	117	hdmi_tx_ddc.c	_hdmi_send_vendor_infoframe	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+3ace	57	hdmi_tx_ddc.c	L?0337	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+3b07	4	hdmi_tx_ddc.c	L?0338	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+e391	41	hdmi_input.c	_hdcp_keys_set	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+344b	853	hdmi_input.c	_edid_patch_image	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3b97	3	hdmi_tx_ddc.c	L?0358	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+38e1	3	hdmi_rx_phy.c	L?0343	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+d020	72	sfr_reg_window.c	_reg_read32_b	-	CODE LARGE OPTIMIZE(9,SPEED)
+b071	124	dwc3_gadget.c	__dwc3_gadget_start	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+d7bf	60	audio_clock.c	_hdmirx_video_config	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+c888	84	usb_device_ctrl.c	_dwc3_ep0_start_control_status	usb_device_ctrl.reg	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956) OMF2
+c92f	83	hdmi_rx_phy.c	pdec_get_3D_structure	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2ff8	3	hdmi_input.c	L?0423	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3b70	3	hdmi_tx_ddc.c	L?0349	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+d66a	3	scaler_input_stage.c	L?0031	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+dd73	3	audio_clock.c	L?0042	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+ed4e	3	audio_serial_port.c	Com0009	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+37a1	3	hdmi_rx_phy.c	L?0292	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3a79	3	hdmi_tx_ddc.c	L?0323	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+d8ea	3	scaler_size.c	L?0022	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+7966	20	audio_serial_port.c	L?0008	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+7f81	39	hdmi_input.c	L?0427	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+8e08	3	spi_nor_flash.c	L?0067	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+a4cd	3	pixel_clock_pll.c	L?0063	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+dd64	3	audio_clock.c	L?0038	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+de04	12	hdmi_lane_reg2.c	L?0004	-	CODE LARGE OPTIMIZE(9,SPEED)
+df2b	47	usb_ep0_control.c	uac_get_max	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+eeab	8	f0a0_mode.c	Com0010	-	CODE SMALL OPTIMIZE(9,SPEED)
+adfa	129	dwc3_gadget.c	___dwc3_gadget_ep_set_halt	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3c1b	5	hdmi_tx_ddc.c	L?0382	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+39d9	9	hdmi_rx_phy.c	L?0391	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+ee4e	5	audio_rate_shadow.c	L?0005	-	CODE LARGE OPTIMIZE(9,SPEED)
+dc83	51	pixel_clock_pll.c	_pll_wait_lock	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+dcb6	51	dwc3_gadget.c	_dwc3_gadget_set_xfer_resource	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3cc2	12	hdmi_tx_ddc.c	L?0407	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+ed9c	19	hdmi_rx_front.c	rx_interlace_set	-	CODE LARGE OPTIMIZE(9,SPEED)
+aefc	125	dwc3_core.c	dwc3_event_buffers_setup	-	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956)
+e9ab	30	hdmi_rx_phy.c	hdmi_rx_controller_mdt_syncvalid	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+7626	291	pixel_clock_pll.c	_pixel_pll_program	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+eb42	24	hdmi_tx_ddc.c	_hd_tx_shell_set_audio_bits	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+ee9c	15	hdmi_tx_ddc.c	hd_tx_shell_hpd	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+efe8	12	spi_flash_probe.c	audio_mute_get	-	CODE SMALL OPTIMIZE(8,SPEED) OMF2
+7186	301	uvc_vs_probe.c	uvc_vs_probe_reply	-	CODE SMALL OPTIMIZE(9,SPEED) OMF2
+4989	560	hdmi_input.c	frame_rate_apply	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+4288	647	scaler_input_stage.c	_input_colour_format_apply	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+5fb4	415	hdmi_rx_phy.c	_phy_read	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+72b3	296	hdmi_rx_phy.c	_phy_reg_write	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+7055	305	hdmi_tx_ddc.c	_ddc_read_seg	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+7b9d	264	hdmi_tx_ddc.c	_ddc_read	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+7da8	256	hdmi_input.c	_hdmi_input_start	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+7fa8	252	mjpeg_encoder.c	mjpeg_encoder_setup	-	CODE SMALL OPTIMIZE(9,SPEED) OMF2
+8567	233	dwc3_gadget.c	_dwc3_gadget_run_stop	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+8901	204	hdmi_rx_phy.c	_hdmi_rx_controller_hdcp_init	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2039	1298	vendor_cmd_channel.c	vendor_cmd_exec	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+4000	648	usb_ep0_control.c	usb_get_descriptor	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+65d3	371	usb_uvc_stream.c	usb_config_desc_load	usb_uvc_stream.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+6ca2	327	hdmi_rx_phy.c	_phy_eq_train	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+8737	230	audio_clock.c	hdmirx_audio_config	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+6153	396	hdmi_rx_phy.c	_hdmi_rx_controller_get_input_config	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+6b5a	328	hdmi_input.c	edid_task	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+7749	270	hdmi_rx_phy.c	_hdmi_rx_audio_config	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+987b	177	hdmi_rx_phy.c	_rx_bringup	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+d068	71	scaler_size.c	_hscale_decim_set	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+d5da	61	scaler_size.c	_vscale_decim_set	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+b2d1	118	spi_nor_flash.c	_flash_erase_sector_checked	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+ec6a	22	hdmi_tx_ddc.c	hd_tx_shell_set_hd_out	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+dbe8	52	fracpll_enable.c	fracpll_enable	-	CODE SMALL OPTIMIZE(9,SPEED) OMF2
+be41	99	usb_device_ctrl.c	dwc3_ep0_inspect_setup	usb_device_ctrl.reg	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956) OMF2
+b7b6	109	spi_nor_flash.c	_flash_erase_block	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+8b91	214	dwc3_gadget.c	___dwc3_gadget_kick_transfer	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+a1b8	157	pixel_clock_pll.c	_clk_profile_apply	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+a53f	13	pixel_clock_pll.c	L?0081	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+a524	11	pixel_clock_pll.c	L?0076	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2a4f	10	dwc3_gadget.c	L?0525	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2807	6	dwc3_gadget.c	L?0449	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+5e14	416	hdmi_tx_ddc.c	_edid_read	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+8ab8	217	dwc3_gadget.c	_dwc3_stop_active_transfer	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+7a8c	273	hdmi_rx_config.c	hdmi_rx_config	-	CODE LARGE OPTIMIZE(9,SPEED) CODEPACK(4)
+27bd	15	dwc3_gadget.c	L?0434	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+27aa	9	dwc3_gadget.c	L?0430	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+28fc	12	dwc3_gadget.c	L?0485	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+29c8	8	dwc3_gadget.c	L?0506	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+28ad	9	dwc3_gadget.c	L?0469	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+318e	30	hdmi_input.c	L?0481	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3185	9	hdmi_input.c	L?0480	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+7b94	9	hdmi_rx_config.c	L?0002	-	CODE LARGE OPTIMIZE(9,SPEED) CODEPACK(4)
+881d	228	dwc3_gadget.c	dwc3_gadget_conndone_interrupt	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+9063	198	vendor_cmd_channel.c	hid_feature_in	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+9129	194	uvc_uac_requests.c	uvc_pu_set_cur	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+91eb	194	uvc_uac_requests.c	uvc_vc_get_cur	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+a38e	72	hdmi_rx_front.c	L?0014	-	CODE LARGE OPTIMIZE(9,SPEED)
+a3fa	24	hdmi_rx_front.c	L?0021	-	CODE LARGE OPTIMIZE(9,SPEED)
+9f33	23	video_out_timing.c	L?0024	-	CODE LARGE OPTIMIZE(9,SPEED)
+a3d6	23	hdmi_rx_front.c	L?0017	-	CODE LARGE OPTIMIZE(9,SPEED)
+a2c3	9	usb_device_ctrl.c	L?0153	usb_device_ctrl.reg	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956) OMF2
+d871	59	dwc3_gadget.c	_dwc3_gadget_ep_set_desc	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+dd7e	49	hdmi_tx_ddc.c	_hd_tx_shell_set_audio_channels	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+df5a	46	serial_master_fields.c	fd02_fields_apply	-	CODE SMALL OPTIMIZE(9,SPEED) OMF2
+e116	43	hdmi_tx_ddc.c	_hd_tx_shell_set_color_depth	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+e59c	37	hdmi_rx_audio_fifo_reset.c	hdmi_rx_audio_fifo_reset	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+ea38	27	hdmi_status_get_color_depth.c	hdmi_status_get_color_depth	-	CODE SMALL OPTIMIZE(9,SPEED) OMF2
+ede5	18	hdmi_rx_phy.c	hdmi_rx_video_fifo_reset	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+edf7	18	hdmi_rx_phy.c	ceavid_bit1_apply	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+ee5f	16	serial_master_fd01.c	hd_tx_shell_reset_enable	-	CODE SMALL OPTIMIZE(9,SPEED) OMF2
+0000	3	KEIL:LIB/STARTUP.A51	?C_STARTUP	-	GEN
+a7b6	12	KEIL:LIB/STARTUP.A51	STARTUP1	-	GEN
+a7c2	128	KEIL:LIB/INIT.A51	INITEND	-	GEN
+1528	1499	hdmi_input.c	_cta_block_filter	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+4bb9	541	dwc3_gadget.c	_dwc3_send_gadget_ep_cmd	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+992c	176	spi_master.c	_spi_flash_exchange	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+277b	11	dwc3_gadget.c	L?0425	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3994	8	hdmi_rx_phy.c	L?0380	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+e78e	34	hdmi_tx_ddc.c	_edid_block_checksum_ok	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+2708	18	dwc3_gadget.c	L?0404	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+28bf	11	dwc3_gadget.c	L?0474	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2a24	10	dwc3_gadget.c	L?0518	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+28b6	9	dwc3_gadget.c	L?0471	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3c29	8	hdmi_tx_ddc.c	L?0384	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+3cd6	8	hdmi_tx_ddc.c	L?0410	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+869a	19	spi_master.c	L?0077	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+ceed	13	uvc_uac_requests.c	L?0182	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+7501	293	dwc3_gadget.c	_dwc3_gadget_init_in_out_endpoint	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+b88f	108	dwc3_gadget.c	_dwc3_gadget_init_endpoint	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+574b	443	pixel_clock_pll.c	__pll_set_freq	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+94ea	187	spi_nor_flash.c	_flash_erase_block_checked	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+d8ac	59	usb_ep0_control.c	class_get_cur	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+557b	464	dwc3_gadget.c	___dwc3_prepare_one_trb	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+73db	294	hdmi_rx_phy.c	_audio_clk_div_config	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3beb	1	hdmi_tx_ddc.c	L?0372	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+2585	21	dwc3_gadget.c	L?0346	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2751	9	dwc3_gadget.c	L?0419	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+288c	16	dwc3_gadget.c	L?0464	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+28ca	8	dwc3_gadget.c	L?0476	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2948	9	dwc3_gadget.c	L?0492	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+295f	9	dwc3_gadget.c	L?0495	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2975	13	dwc3_gadget.c	L?0498	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+29a3	13	dwc3_gadget.c	L?0502	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+29b0	12	dwc3_gadget.c	L?0503	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+29bc	12	dwc3_gadget.c	L?0504	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2a3c	10	dwc3_gadget.c	L?0523	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3123	12	hdmi_input.c	L?0470	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+8c67	213	spi_nor_flash.c	_flash_write	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+819f	247	usb_ep0_control.c	usb_set_configuration	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+5274	47	sfr_reg_window.c	L?0052	-	CODE LARGE OPTIMIZE(9,SPEED)
+37e7	27	hdmi_rx_phy.c	L?0301	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2982	12	dwc3_gadget.c	L?0499	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2a10	10	dwc3_gadget.c	L?0516	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3c20	9	hdmi_tx_ddc.c	L?0383	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+d35b	9	i2c_bitbang.c	L?0067	-	CODE LARGE OPTIMIZE(9,SPEED)
+d364	14	i2c_bitbang.c	L?0069	-	CODE LARGE OPTIMIZE(9,SPEED)
+d372	12	i2c_bitbang.c	L?0071	-	CODE LARGE OPTIMIZE(9,SPEED)
+4fea	479	dwc3_gadget.c	_dwc3_gadget_set_ep_config	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+bc48	104	sfr_reg_window.c	_pb_write_desc	-	CODE LARGE OPTIMIZE(9,SPEED)
+9f74	21	video_out_timing.c	L?0031	-	CODE LARGE OPTIMIZE(9,SPEED)
+da70	55	usb_device_ctrl.c	_ep0_data_stage_submit	usb_device_ctrl.reg	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956) OMF2
+d182	23	main.c	L?0040	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+d1a5	10	main.c	L?0044	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+4dd6	532	usb_uvc_stream.c	_uvc_stream_start	usb_uvc_stream.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+5906	443	dwc3_gadget.c	___dwc3_gadget_ep_enable	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+6459	378	hdmi_tx_ddc.c	_cea_ext_parse	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+9714	180	hdmi_tx_ddc.c	_edid_read_extensions	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+382f	20	hdmi_rx_phy.c	L?0309	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3984	16	hdmi_rx_phy.c	L?0379	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3c62	15	hdmi_tx_ddc.c	L?0397	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+298e	13	dwc3_gadget.c	L?0500	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3a15	13	hdmi_rx_phy.c	L?0404	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+29f4	9	dwc3_gadget.c	L?0513	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2a07	9	dwc3_gadget.c	L?0515	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+cac5	79	dwc3_gadget.c	_dwc3_gadget_init_control_endpoint	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3ced	11	hdmi_tx_ddc.c	L?0417	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+62df	378	fps_servo_timer1.c	fps_lock_irq	-	CODE LARGE OPTIMIZE(9,SPEED)
+99dc	176	usb_device_ctrl.c	_dwc3_ep0_handle_status	usb_device_ctrl.reg	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956) OMF2
+33f2	11	hdmi_input.c	L?0577	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+28e0	13	dwc3_gadget.c	L?0480	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+ed62	20	usb_device_ctrl.c	_dwc3_ep0_handle_intf	usb_device_ctrl.reg	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956) OMF2
+d1b6	7	main.c	L?0048	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+c088	95	sfr_reg_window.c	_portb_read32	-	CODE LARGE OPTIMIZE(9,SPEED)
+391d	17	hdmi_rx_phy.c	L?0357	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2951	14	dwc3_gadget.c	L?0494	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+291f	11	dwc3_gadget.c	L?0489	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+e012	44	link_status_wait.c	pixclk_wait_ready	-	CODE SMALL OPTIMIZE(8,SPEED)
+3c08	19	hdmi_tx_ddc.c	L?0381	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+a662	12	reg32_port.c	L?0033	-	CODE LARGE OPTIMIZE(9,SPEED)
+6a0b	335	hdmi_tx_ddc.c	_edid_parse_descriptor	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+dce9	51	uvc_uac_requests.c	uac_get_cur	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+2968	13	dwc3_gadget.c	L?0497	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2939	15	dwc3_gadget.c	L?0491	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+278f	18	dwc3_gadget.c	L?0427	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+bdfe	9	dwc3_core.c	L?0025	-	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956)
+a5fa	12	reg32_port.c	L?0022	-	CODE LARGE OPTIMIZE(9,SPEED)
+e528	17	fps_servo_timer1.c	L?0024	-	CODE LARGE OPTIMIZE(9,SPEED)
+d37e	9	i2c_bitbang.c	L?0073	-	CODE LARGE OPTIMIZE(9,SPEED)
+53a3	472	main.c	main	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+27a1	6	dwc3_gadget.c	L?0428	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3003	4	hdmi_input.c	L?0428	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+31c1	7	hdmi_input.c	L?0486	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+32a2	7	hdmi_input.c	L?0530	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+386d	4	hdmi_rx_phy.c	L?0320	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3954	4	hdmi_rx_phy.c	L?0368	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+39d0	9	hdmi_rx_phy.c	L?0389	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3a0e	7	hdmi_rx_phy.c	L?0403	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3b83	6	hdmi_tx_ddc.c	L?0355	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+a4eb	4	pixel_clock_pll.c	L?0068	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+d38e	7	i2c_bitbang.c	L?0078	-	CODE LARGE OPTIMIZE(9,SPEED)
+5262	6	sfr_reg_window.c	L?0049	-	CODE LARGE OPTIMIZE(9,SPEED)
+9f5b	5	video_out_timing.c	L?0026	-	CODE LARGE OPTIMIZE(9,SPEED)
+f0e9	4	vendor_cmd_unknown.c	_cmd_unknown	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2559	4	dwc3_gadget.c	L?0335	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+26dc	6	dwc3_gadget.c	L?0397	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+29d8	7	dwc3_gadget.c	L?0510	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3043	7	hdmi_input.c	L?0436	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+312f	7	hdmi_input.c	L?0471	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+39f0	7	hdmi_rx_phy.c	L?0398	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+30a2	9	hdmi_input.c	L?0447	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3116	13	hdmi_input.c	L?0468	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+31c0	8	hdmi_input.c	L?0484	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+32de	9	hdmi_input.c	L?0541	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+33c1	9	hdmi_input.c	L?0570	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+38d9	8	hdmi_rx_phy.c	L?0340	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+38f3	10	hdmi_rx_phy.c	L?0345	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+38f4	9	hdmi_rx_phy.c	L?0346	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3944	8	hdmi_rx_phy.c	L?0364	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+396c	9	hdmi_rx_phy.c	L?0372	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+39f7	10	hdmi_rx_phy.c	L?0400	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3c3d	9	hdmi_tx_ddc.c	L?0390	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+3c4e	9	hdmi_tx_ddc.c	L?0393	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+4826	8	vendor_cmd_channel.c	L?0190	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+488c	11	vendor_cmd_channel.c	L?0201	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+48aa	12	vendor_cmd_channel.c	L?0205	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+492c	8	vendor_cmd_channel.c	L?0222	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+5338	2	sfr_reg_window.c	L?0069	-	CODE LARGE OPTIMIZE(9,SPEED)
+533a	2	sfr_reg_window.c	L?0070	-	CODE LARGE OPTIMIZE(9,SPEED)
+5376	2	sfr_reg_window.c	L?0080	-	CODE LARGE OPTIMIZE(9,SPEED)
+5378	2	sfr_reg_window.c	L?0081	-	CODE LARGE OPTIMIZE(9,SPEED)
+6e19	1	usb_uvc_stream.c	L?0103	usb_uvc_stream.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+86de	3	spi_master.c	L?0080	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+86f5	3	spi_master.c	L?0085	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+8e22	3	spi_nor_flash.c	L?0072	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+8e25	1	spi_nor_flash.c	L?0074	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+a255	2	usb_device_ctrl.c	L?0134	usb_device_ctrl.reg	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956) OMF2
+a275	2	usb_device_ctrl.c	L?0141	usb_device_ctrl.reg	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956) OMF2
+a27d	1	usb_device_ctrl.c	L?0143	usb_device_ctrl.reg	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956) OMF2
+a4dc	3	pixel_clock_pll.c	L?0066	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+a510	2	pixel_clock_pll.c	L?0072	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+a51a	3	pixel_clock_pll.c	L?0074	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+a961	1	usb_ep0_control.c	L?0223	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+a994	1	usb_ep0_control.c	L?0232	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+a995	1	usb_ep0_control.c	L?0233	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+ceb6	1	uvc_uac_requests.c	L?0176	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+ceb7	1	uvc_uac_requests.c	L?0177	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+255d	3	dwc3_gadget.c	L?0336	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2fe1	2	hdmi_input.c	L?0418	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2fe6	3	hdmi_input.c	L?0420	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+307f	20	hdmi_input.c	L?0442	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+ed59	1	audio_serial_port.c	L?0012	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+a659	2	reg32_port.c	L?0031	-	CODE LARGE OPTIMIZE(9,SPEED)
+ceaf	2	uvc_uac_requests.c	L?0173	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+ceb4	2	uvc_uac_requests.c	L?0175	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+d663	2	scaler_input_stage.c	L?0029	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+d68a	1	scaler_input_stage.c	L?0037	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+d912	14	scaler_size.c	L?0027	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+93ed	1	mjpeg_encoder.c	L?0021	-	CODE SMALL OPTIMIZE(9,SPEED) OMF2
+482e	3	vendor_cmd_channel.c	L?0192	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+4862	2	vendor_cmd_channel.c	L?0197	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+488b	1	vendor_cmd_channel.c	L?0200	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+bde9	1	dwc3_core.c	L?0022	-	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956)
+be0e	1	dwc3_core.c	L?0028	-	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956)
+be2b	2	dwc3_core.c	L?0035	-	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956)
+8e88	1	spi_nor_flash.c	L?0092	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+d70b	2	paged_word_window.c	L?0005	-	CODE LARGE OPTIMIZE(9,SPEED)
+2f65	1	hdmi_input.c	L?0408	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+322c	1	hdmi_input.c	L?0507	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+37a0	1	hdmi_rx_phy.c	L?0291	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+37d9	2	hdmi_rx_phy.c	L?0298	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3802	1	hdmi_rx_phy.c	L?0303	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+381e	3	hdmi_rx_phy.c	L?0306	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3821	3	hdmi_rx_phy.c	L?0307	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3859	2	hdmi_rx_phy.c	L?0315	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3865	1	hdmi_rx_phy.c	L?0318	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+38c5	2	hdmi_rx_phy.c	L?0336	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3911	2	hdmi_rx_phy.c	L?0353	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+3b14	9	hdmi_tx_ddc.c	L?0340	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+3b5f	1	hdmi_tx_ddc.c	L?0347	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+3b7b	2	hdmi_tx_ddc.c	L?0352	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+3ba9	2	hdmi_tx_ddc.c	L?0362	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+3bb3	2	hdmi_tx_ddc.c	L?0364	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+3c71	14	hdmi_tx_ddc.c	L?0398	hdmi_tx_ddc.reg	CODE LARGE OPTIMIZE(9,SPEED) OMF2
+2560	1	dwc3_gadget.c	L?0337	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2565	1	dwc3_gadget.c	L?0339	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+257a	2	dwc3_gadget.c	L?0344	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+25ba	3	dwc3_gadget.c	L?0351	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+25cc	3	dwc3_gadget.c	L?0353	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2625	1	dwc3_gadget.c	L?0362	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2649	1	dwc3_gadget.c	L?0369	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2660	14	dwc3_gadget.c	L?0372	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2677	1	dwc3_gadget.c	L?0376	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2678	2	dwc3_gadget.c	L?0378	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+26c1	3	dwc3_gadget.c	L?0387	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+26d4	1	dwc3_gadget.c	L?0392	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+26db	1	dwc3_gadget.c	L?0395	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+27a7	3	dwc3_gadget.c	L?0429	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+27ba	3	dwc3_gadget.c	L?0433	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+27db	1	dwc3_gadget.c	L?0436	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+27f7	2	dwc3_gadget.c	L?0442	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2800	1	dwc3_gadget.c	L?0444	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+284c	19	dwc3_gadget.c	L?0454	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+285f	1	dwc3_gadget.c	L?0456	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+2867	2	dwc3_gadget.c	L?0458	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+28d8	2	dwc3_gadget.c	L?0478	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+29d0	2	dwc3_gadget.c	L?0507	-	CODE LARGE OPTIMIZE(9,SPEED) OMF2 C51VER(956)
+a2eb	1	usb_device_ctrl.c	L?0160	usb_device_ctrl.reg	CODE LARGE OPTIMIZE(9,SPEED) C51VER(956) OMF2

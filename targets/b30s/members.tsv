@@ -1,0 +1,645 @@
+# Members of the objects of groups.txt in definition order (M3).
+object	n	addr	slot	jump	name	origin	oracle	inv	cc	tag	why
+L51_BANK.obj	0	C:00F1	-	-	L51_BANK	-	-	startup	-	MEASURED	target.py runtime extent
+L51_BANK.obj	1	C:0100	-	-	-	-	-	startup	-	MEASURED	target.py runtime extent
+L51_BANK.obj	2	C:010A	-	-	-	-	-	runtime	-	MEASURED	target.py runtime extent
+main.c	0	C:2395	-	-	_dev_cfg_defaults	new	-	modified	952	GUESS	first packed COMMON segment (F1 rule)
+main.c	1	C:27FD	-	-	-	new	-	s-only	952	GUESS	b30s COMMON unplaced member (M5/M6)
+main.c	2	C:2806	-	-	_dev_cfg_alt_set	new	-	s-only	952	GUESS	b30s dev_cfg_alt_set after _dev_cfg_defaults
+main.c	3	C:2863	-	-	-	new	-	s-only	952	GUESS	b30s COMMON unplaced member (M5/M6)
+main.c	4	C:2F95	-	-	-	new	-	s-only	952	GUESS	b30s COMMON unplaced member (M5/M6)
+main.c	5	C:2FB9	-	-	L?0329	new	-	same	952	GUESS	b30s COMMON unplaced member (M5/M6)
+main.c	6	C:2FF7	-	-	board_init	new	-	s-only	952	GUESS	b30s board_init (clock + reg init)
+main.c	7	C:3018	-	-	main	new	-	modified	952	GUESS	INIT C:002D LJMP main target
+main.c	8	C:329C	-	-	L?0037	new	-	same	952	GUESS	b30s COMMON unplaced member (M5/M6)
+main.c	9	C:37CC	-	-	L?0394	new	-	same	952	GUESS	b30s COMMON unplaced member (M5/M6)
+main.c	10	C:37DC	-	-	-	new	-	same	952	GUESS	b30s COMMON unplaced member (M5/M6)
+main.c	11	C:4555	-	-	L?0473	new	-	same	952	GUESS	b30s COMMON unplaced member (M5/M6)
+main.c	12	C:455A	-	-	-	new	-	s-only	952	GUESS	b30s COMMON unplaced member (M5/M6)
+main.c	13	C:4F9A	-	-	-	new	-	s-only	952	GUESS	b30s COMMON unplaced member (M5/M6)
+main.c	14	C:54EC	-	-	-	new	-	same	952	GUESS	b30s COMMON unplaced member (M5/M6)
+main.c	15	C:54F9	-	-	-	new	-	same	952	GUESS	b30s COMMON unplaced member (M5/M6)
+main.c	16	C:5505	-	-	-	new	-	s-only	952	GUESS	b30s COMMON unplaced member (M5/M6)
+main.c	17	C:5D10	-	-	L?0184	new	-	modified	952	GUESS	b30s COMMON unplaced member (M5/M6)
+main.c	18	C:607B	-	-	-	new	-	s-only	952	GUESS	b30s COMMON unplaced member (M5/M6)
+main.c	19	C:6263	-	-	-	new	-	s-only	952	GUESS	b30s COMMON unplaced member (M5/M6)
+main.c	20	C:693A	-	-	L?0119	new	-	same	952	GUESS	b30s COMMON unplaced member (M5/M6)
+main.c	21	C:7268	-	-	L?0366	new	-	modified	952	GUESS	b30s COMMON unplaced member (M5/M6)
+main.c	22	C:727F	-	-	-	new	-	s-only	952	GUESS	b30s COMMON unplaced member (M5/M6)
+main.c	23	C:728F	-	-	-	new	-	s-only	952	GUESS	b30s COMMON unplaced member (M5/M6)
+main.c	24	C:72AC	-	-	L?0407	new	-	modified	952	GUESS	b30s COMMON unplaced member (M5/M6)
+main.c	25	C:72B6	-	-	L?0025	new	-	modified	952	GUESS	b30s COMMON unplaced member (M5/M6)
+main.c	26	C:7340	-	-	-	new	-	s-only	952	GUESS	b30s COMMON unplaced member (M5/M6)
+main.c	27	C:7433	-	-	-	new	-	s-only	952	GUESS	b30s COMMON unplaced member (M5/M6)
+main.c	28	C:7447	-	-	-	new	-	s-only	952	GUESS	b30s COMMON unplaced member (M5/M6)
+main.c	29	C:74F1	-	-	-	new	-	s-only	952	GUESS	b30s COMMON unplaced member (M5/M6)
+main.c	30	C:753C	-	-	-	new	-	s-only	952	GUESS	b30s COMMON unplaced member (M5/M6)
+main.c	31	C:7592	-	-	-	new	-	s-only	952	GUESS	b30s COMMON unplaced member (M5/M6)
+main.c	32	C:75A4	-	-	-	new	-	s-only	952	GUESS	b30s COMMON unplaced member (M5/M6)
+main.c	33	C:761C	-	-	L?0514	new	-	modified	952	GUESS	b30s COMMON unplaced member (M5/M6)
+usb_app.c	0	C:37FD	-	-	stream_state_sync	new	-	rewritten	952	GUESS	stream_state_sync (owns usb_app.c records 9..12 at X:1027..102A)
+uvc_uac_requests.c	0	C:3005	-	-	hdcp_default_keys	uvc_uac_requests.c:hdcp_default_keys	CONST	s-only	952	GUESS	b30s-cal CONST uvc_uac_requests.c:hdcp_default_keys
+uvc_uac_requests.c	1	C:38C0	-	-	uvc_pu_set_cur	uvc_uac_requests.c:uvc_pu_set_cur	EXACT	same	952	GUESS	b30s-cal EXACT uvc_uac_requests.c:uvc_pu_set_cur
+uvc_uac_requests.c	2	C:3974	-	-	uvc_vc_get_cur	uvc_uac_requests.c:uvc_vc_get_cur	EXACT	same	952	GUESS	b30s-cal EXACT uvc_uac_requests.c:uvc_vc_get_cur
+uvc_uac_requests.c	3	C:3E6C	-	-	uac_get_cur	uvc_uac_requests.c:uac_get_cur	EXACT	same	952	GUESS	b30s-cal EXACT uvc_uac_requests.c:uac_get_cur
+uvc_uac_requests.c	4	C:3FF5	-	-	vc_get_min	uvc_uac_requests.c:vc_get_min	EXACT	same	952	GUESS	b30s-cal EXACT uvc_uac_requests.c:vc_get_min
+uvc_uac_requests.c	5	C:47EC	-	-	vc_get_res	uvc_uac_requests.c:vc_get_res	EXACT	same	952	GUESS	b30s-cal EXACT uvc_uac_requests.c:vc_get_res
+uvc_uac_requests.c	6	C:482F	-	-	uvc_vc_get_info	uvc_uac_requests.c:uvc_vc_get_info	EXACT	same	952	GUESS	b30s-cal EXACT uvc_uac_requests.c:uvc_vc_get_info
+uvc_uac_requests.c	7	C:4892	-	-	vc_get_len	uvc_uac_requests.c:vc_get_len	EXACT	same	952	GUESS	b30s-cal EXACT uvc_uac_requests.c:vc_get_len
+uvc_uac_requests.c	8	C:48E7	-	-	uvc_pu_get_def	uvc_uac_requests.c:uvc_pu_get_def	EXACT	same	952	GUESS	b30s-cal EXACT uvc_uac_requests.c:uvc_pu_get_def
+uvc_uac_requests.c	9	C:4975	-	-	uac_set_cur	uvc_uac_requests.c:uac_set_cur	EXACT	same	952	GUESS	b30s-cal EXACT uvc_uac_requests.c:uac_set_cur
+uvc_uac_requests.c	10	C:4FEA	-	-	ac_get_min	uvc_uac_requests.c:ac_get_min	EXACT	same	952	GUESS	b30s-cal EXACT uvc_uac_requests.c:ac_get_min
+uvc_uac_requests.c	11	C:5014	-	-	uac_get_res	uvc_uac_requests.c:uac_get_res	EXACT	same	952	GUESS	b30s-cal EXACT uvc_uac_requests.c:uac_get_res
+uvc_uac_requests.c	12	C:5041	-	-	uac_get_max	uvc_uac_requests.c:uac_get_max	EXACT	same	952	GUESS	b30s-cal EXACT uvc_uac_requests.c:uac_get_max
+uvc_uac_requests.c	13	C:71FC	-	-	-	new	-	modified	952	GUESS	vsb31s structural-strong C:7DD4 (uvc_uac_requests.c)
+dwc3_gadget.c	0	C:0011	-	-	nop_handler	dwc3_gadget.c:nop_handler	WEAK	startup	952	GUESS	b30s-cal WEAK dwc3_gadget.c:nop_handler
+dwc3_gadget.c	1	C:246F	-	-	-	new	-	s-only	952	GUESS	vsb31s masked-exact C:2941 (dwc3_gadget.c)
+dwc3_gadget.c	2	C:2486	-	-	___dwc3_gadget_ep_enable	dwc3_gadget.c:___dwc3_gadget_ep_enable	EXACT	same	952	GUESS	b30s-cal EXACT dwc3_gadget.c:___dwc3_gadget_ep_enable
+dwc3_gadget.c	3	C:263D	-	-	_dwc3_gadget_init_in_out_endpoint	dwc3_gadget.c:_dwc3_gadget_init_in_out_endpoint	EXACT	modified	952	GUESS	b30s-cal EXACT dwc3_gadget.c:_dwc3_gadget_init_in_out_endpoint
+dwc3_gadget.c	4	C:274D	-	-	_dwc3_gadget_init_control_endpoint	dwc3_gadget.c:_dwc3_gadget_init_control_endpoint	EXACT	same	952	GUESS	b30s-cal EXACT dwc3_gadget.c:_dwc3_gadget_init_control_endpoint
+dwc3_gadget.c	5	C:27C5	-	-	_dwc3_gadget_ep_get_transfer_index	dwc3_gadget.c:_dwc3_gadget_ep_get_transfer_index	EXACT	same	952	GUESS	b30s-cal EXACT dwc3_gadget.c:_dwc3_gadget_ep_get_transfer_index
+dwc3_gadget.c	6	C:3363	-	-	___dwc3_prepare_one_trb	dwc3_gadget.c:___dwc3_prepare_one_trb	EXACT	same	952	GUESS	b30s-cal EXACT dwc3_gadget.c:___dwc3_prepare_one_trb
+dwc3_gadget.c	7	C:3729	-	-	dwc3_gadget_set_speed	dwc3_gadget.c:dwc3_gadget_set_speed	EXACT	same	952	GUESS	b30s-cal EXACT dwc3_gadget.c:dwc3_gadget_set_speed
+dwc3_gadget.c	8	C:4284	-	-	___dwc3_gadget_ep_disable	dwc3_gadget.c:___dwc3_gadget_ep_disable	EXACT	modified	952	GUESS	b30s-cal EXACT dwc3_gadget.c:___dwc3_gadget_ep_disable
+dwc3_gadget.c	9	C:42D4	-	-	_dwc3_send_gadget_ep_cmd	dwc3_gadget.c:_dwc3_send_gadget_ep_cmd	EXACT	same	952	GUESS	b30s-cal EXACT dwc3_gadget.c:_dwc3_send_gadget_ep_cmd
+dwc3_gadget.c	10	C:4561	-	-	dwc3_gadget_conndone_interrupt	dwc3_gadget.c:dwc3_gadget_conndone_interrupt	EXACT	modified	952	GUESS	b30s-cal EXACT dwc3_gadget.c:dwc3_gadget_conndone_interrupt
+dwc3_gadget.c	11	C:468A	-	-	dwc3_gadget_reset_interrupt	dwc3_gadget.c:dwc3_gadget_reset_interrupt	EXACT	modified	952	GUESS	b30s-cal EXACT dwc3_gadget.c:dwc3_gadget_reset_interrupt
+dwc3_gadget.c	12	C:46FE	-	-	-	new	-	s-only	952	GUESS	vsb31s masked-exact C:4F35 (dwc3_gadget.c)
+dwc3_gadget.c	13	C:477A	-	-	_dwc3_gadget_dctl_write_safe	dwc3_gadget.c:_dwc3_gadget_dctl_write_safe	EXACT	same	952	GUESS	b30s-cal EXACT dwc3_gadget.c:_dwc3_gadget_dctl_write_safe
+dwc3_gadget.c	14	C:4C3D	-	-	-	new	-	s-only	952	GUESS	vsb31s structural-strong C:5522 (dwc3_gadget.c)
+dwc3_gadget.c	15	C:4DBB	-	-	_dwc3_gadget_run_stop	dwc3_gadget.c:_dwc3_gadget_run_stop	EXACT	modified	952	GUESS	b30s-cal EXACT dwc3_gadget.c:_dwc3_gadget_run_stop
+dwc3_gadget.c	16	C:4EA2	-	-	__dwc3_gadget_start	dwc3_gadget.c:__dwc3_gadget_start	EXACT	modified	952	GUESS	b30s-cal EXACT dwc3_gadget.c:__dwc3_gadget_start
+dwc3_gadget.c	17	C:4FD1	-	-	dwc3_gadget_enable_irq	dwc3_gadget.c:dwc3_gadget_enable_irq	EXACT	same	952	GUESS	b30s-cal EXACT dwc3_gadget.c:dwc3_gadget_enable_irq
+dwc3_gadget.c	18	C:515B	-	-	_trb_pool_base	dwc3_gadget.c:_trb_pool_base	EXACT	same	952	GUESS	b30s-cal EXACT dwc3_gadget.c:_trb_pool_base
+dwc3_gadget.c	19	C:51A8	-	-	dwc3_gadget_init	dwc3_gadget.c:dwc3_gadget_init	EXACT	same	952	GUESS	b30s-cal EXACT dwc3_gadget.c:dwc3_gadget_init
+dwc3_gadget.c	20	C:51DD	-	-	_dwc3_gadget_init_endpoints	dwc3_gadget.c:_dwc3_gadget_init_endpoints	EXACT	same	952	GUESS	b30s-cal EXACT dwc3_gadget.c:_dwc3_gadget_init_endpoints
+dwc3_gadget.c	21	C:520C	-	-	_dwc3_gadget_init_endpoint	dwc3_gadget.c:_dwc3_gadget_init_endpoint	EXACT	same	952	GUESS	b30s-cal EXACT dwc3_gadget.c:_dwc3_gadget_init_endpoint
+dwc3_gadget.c	22	C:5292	-	-	-	new	-	s-only	952	GUESS	vsb31s exact C:62E4 (dwc3_gadget.c)
+dwc3_gadget.c	23	C:5295	-	-	-	new	-	modified	952	GUESS	vsb31s masked-exact C:62E7 (dwc3_gadget.c)
+dwc3_gadget.c	24	C:529B	-	-	_dwc3_gadget_ep_set_desc	dwc3_gadget.c:_dwc3_gadget_ep_set_desc	EXACT	same	952	GUESS	b30s-cal EXACT dwc3_gadget.c:_dwc3_gadget_ep_set_desc
+dwc3_gadget.c	25	C:52E2	-	-	-	new	-	s-only	952	GUESS	vsb31s masked-exact C:5E82 (dwc3_gadget.c)
+dwc3_gadget.c	26	C:531C	-	-	_dwc3_gadget_set_ep_config	dwc3_gadget.c:_dwc3_gadget_set_ep_config	EXACT	same	952	GUESS	b30s-cal EXACT dwc3_gadget.c:_dwc3_gadget_set_ep_config
+dwc3_gadget.c	27	C:5520	-	-	-	new	-	modified	952	GUESS	vsb31s exact C:4695 (dwc3_gadget.c)
+dwc3_gadget.c	28	C:5526	-	-	_dwc3_stop_active_transfer	dwc3_gadget.c:_dwc3_stop_active_transfer	EXACT	same	952	GUESS	b30s-cal EXACT dwc3_gadget.c:_dwc3_stop_active_transfer
+dwc3_gadget.c	29	C:55EA	-	-	-	new	-	same	952	GUESS	vsb31s structural-weak C:69DB (dwc3_gadget.c)
+dwc3_gadget.c	30	C:567F	-	-	___dwc3_gadget_ep_set_halt	dwc3_gadget.c:___dwc3_gadget_ep_set_halt	EXACT	same	952	GUESS	b30s-cal EXACT dwc3_gadget.c:___dwc3_gadget_ep_set_halt
+dwc3_gadget.c	31	C:56F1	-	-	_dwc3_send_clear_stall_ep_cmd	dwc3_gadget.c:_dwc3_send_clear_stall_ep_cmd	EXACT	same	952	GUESS	b30s-cal EXACT dwc3_gadget.c:_dwc3_send_clear_stall_ep_cmd
+dwc3_gadget.c	32	C:5745	-	-	-	new	-	s-only	952	GUESS	vsb31s masked-exact C:2941 (dwc3_gadget.c)
+dwc3_gadget.c	33	C:575F	-	-	dwc3_clear_stall_all_ep	dwc3_gadget.c:dwc3_clear_stall_all_ep	EXACT	same	952	GUESS	b30s-cal EXACT dwc3_gadget.c:dwc3_clear_stall_all_ep
+dwc3_gadget.c	34	C:57F0	-	-	_ep_usb_number	dwc3_gadget.c:_ep_usb_number	EXACT	same	952	GUESS	b30s-cal EXACT dwc3_gadget.c:_ep_usb_number
+dwc3_gadget.c	35	C:5833	-	-	_dwc3_gadget_set_xfer_resource	dwc3_gadget.c:_dwc3_gadget_set_xfer_resource	EXACT	same	952	GUESS	b30s-cal EXACT dwc3_gadget.c:_dwc3_gadget_set_xfer_resource
+dwc3_gadget.c	36	C:5868	-	-	_dwc3_gadget_start_config	dwc3_gadget.c:_dwc3_gadget_start_config	EXACT	same	952	GUESS	b30s-cal EXACT dwc3_gadget.c:_dwc3_gadget_start_config
+dwc3_gadget.c	37	C:58B5	-	-	-	new	-	s-only	952	GUESS	vsb31s masked-exact C:6C66 (dwc3_gadget.c)
+dwc3_gadget.c	38	C:58BF	-	-	___dwc3_gadget_kick_transfer	dwc3_gadget.c:___dwc3_gadget_kick_transfer	EXACT	same	952	GUESS	b30s-cal EXACT dwc3_gadget.c:___dwc3_gadget_kick_transfer
+dwc3_gadget.c	39	C:5B16	-	-	-	new	-	s-only	952	GUESS	vsb31s masked-exact C:37A7 (dwc3_gadget.c)
+dwc3_gadget.c	40	C:5FBA	-	-	-	new	-	s-only	952	GUESS	vsb31s masked-exact C:7DC8 (dwc3_gadget.c)
+dwc3_gadget.c	41	C:6B1F	-	-	_streamer_sfr_mode	dwc3_gadget.c:_streamer_sfr_mode	EXACT	modified	952	GUESS	b30s-cal EXACT dwc3_gadget.c:_streamer_sfr_mode
+dwc3_gadget.c	42	C:6B76	-	-	_ep_stop_active_transfer	dwc3_gadget.c:_ep_stop_active_transfer	EXACT	same	952	GUESS	b30s-cal EXACT dwc3_gadget.c:_ep_stop_active_transfer
+dwc3_gadget.c	43	C:6BBA	-	-	dwc3_gadget_interrupt	dwc3_gadget.c:dwc3_gadget_interrupt	EXACT	same	952	GUESS	b30s-cal EXACT dwc3_gadget.c:dwc3_gadget_interrupt
+dwc3_gadget.c	44	C:7300	-	-	-	new	-	same	952	GUESS	vsb31s structural-weak C:7FBB (dwc3_gadget.c)
+dwc3_gadget.c	45	C:73B8	-	-	-	new	-	modified	952	GUESS	vsb31s masked-exact C:688F (dwc3_gadget.c)
+usb_device_ctrl.c	0	C:4705	-	-	_dwc3_gadget_set_test_mode	usb_device_ctrl.c:_dwc3_gadget_set_test_mode	EXACT	same	952	GUESS	b30s-cal EXACT usb_device_ctrl.c:_dwc3_gadget_set_test_mode
+usb_device_ctrl.c	1	C:5E63	-	-	dwc3_ep0_interrupt	usb_device_ctrl.c:dwc3_ep0_interrupt	EXACT	same	952	GUESS	b30s-cal EXACT usb_device_ctrl.c:dwc3_ep0_interrupt
+usb_device_ctrl.c	2	C:5E97	-	-	dwc3_ep0_xfernotready	usb_device_ctrl.c:dwc3_ep0_xfernotready	EXACT	same	952	GUESS	b30s-cal EXACT usb_device_ctrl.c:dwc3_ep0_xfernotready
+usb_device_ctrl.c	3	C:5EA6	-	-	dwc3_ep0_xfer_complete	usb_device_ctrl.c:dwc3_ep0_xfer_complete	EXACT	modified	952	GUESS	b30s-cal EXACT usb_device_ctrl.c:dwc3_ep0_xfer_complete
+usb_device_ctrl.c	4	C:5ED8	-	-	dwc3_ep0_complete_data	usb_device_ctrl.c:dwc3_ep0_complete_data	EXACT	s-only	952	GUESS	b30s-cal EXACT usb_device_ctrl.c:dwc3_ep0_complete_data
+usb_device_ctrl.c	5	C:5EF3	-	-	dwc3_ep0_complete_status	usb_device_ctrl.c:dwc3_ep0_complete_status	EXACT	modified	952	GUESS	b30s-cal EXACT usb_device_ctrl.c:dwc3_ep0_complete_status
+usb_device_ctrl.c	6	C:5F24	-	-	dwc3_ep0_out_start	usb_device_ctrl.c:dwc3_ep0_out_start	EXACT	modified	952	GUESS	b30s-cal EXACT usb_device_ctrl.c:dwc3_ep0_out_start
+usb_device_ctrl.c	7	C:5F4A	-	-	-	new	-	modified	952	GUESS	vsb31s structural-strong C:646F (usb_device_ctrl.c)
+usb_device_ctrl.c	8	C:5F51	-	-	_dwc3_ep0_start_trans	usb_device_ctrl.c:_dwc3_ep0_start_trans	EXACT	s-only	952	GUESS	b30s-cal EXACT usb_device_ctrl.c:_dwc3_ep0_start_trans
+usb_device_ctrl.c	9	C:5FBD	-	-	-	new	-	modified	952	GUESS	vsb31s exact C:7DCB (usb_device_ctrl.c)
+usb_device_ctrl.c	10	C:5FEE	-	-	_dwc3_ep0_prepare_one_trb	usb_device_ctrl.c:_dwc3_ep0_prepare_one_trb	EXACT	same	952	GUESS	b30s-cal EXACT usb_device_ctrl.c:_dwc3_ep0_prepare_one_trb
+usb_device_ctrl.c	11	C:6088	-	-	-	new	-	s-only	952	GUESS	vsb31s masked-exact C:7EA2 (usb_device_ctrl.c)
+usb_device_ctrl.c	12	C:609C	-	-	_dwc3_ep0_start_control_status	usb_device_ctrl.c:_dwc3_ep0_start_control_status	EXACT	modified	952	GUESS	b30s-cal EXACT usb_device_ctrl.c:_dwc3_ep0_start_control_status
+usb_device_ctrl.c	13	C:60E3	-	-	_ep0_data_stage_submit	usb_device_ctrl.c:_ep0_data_stage_submit	EXACT	modified	952	GUESS	b30s-cal EXACT usb_device_ctrl.c:_ep0_data_stage_submit
+usb_device_ctrl.c	14	C:610F	-	-	ep0_vendor_mode_request	usb_device_ctrl.c:ep0_vendor_mode_request	EXACT	modified	952	GUESS	b30s-cal EXACT usb_device_ctrl.c:ep0_vendor_mode_request
+usb_device_ctrl.c	15	C:61BE	-	-	-	new	-	same	952	GUESS	vsb31s masked-exact C:64E0 (usb_device_ctrl.c)
+usb_device_ctrl.c	16	C:61C7	-	-	dwc3_ep0_inspect_setup	usb_device_ctrl.c:dwc3_ep0_inspect_setup	EXACT	same	952	GUESS	b30s-cal EXACT usb_device_ctrl.c:dwc3_ep0_inspect_setup
+usb_device_ctrl.c	17	C:622D	-	-	dwc3_ep0_stall_and_restart	usb_device_ctrl.c:dwc3_ep0_stall_and_restart	EXACT	same	952	GUESS	b30s-cal EXACT usb_device_ctrl.c:dwc3_ep0_stall_and_restart
+usb_device_ctrl.c	18	C:626B	-	-	usb_setup_fetch	usb_device_ctrl.c:usb_setup_fetch	EXACT	same	952	GUESS	b30s-cal EXACT usb_device_ctrl.c:usb_setup_fetch
+usb_device_ctrl.c	19	C:62B6	-	-	_usb_ep_slot	usb_device_ctrl.c:_usb_ep_slot	EXACT	same	952	GUESS	b30s-cal EXACT usb_device_ctrl.c:_usb_ep_slot
+usb_device_ctrl.c	20	C:631F	-	-	_dwc3_ep0_handle_endpoint	usb_device_ctrl.c:_dwc3_ep0_handle_endpoint	EXACT	same	952	GUESS	b30s-cal EXACT usb_device_ctrl.c:_dwc3_ep0_handle_endpoint
+usb_device_ctrl.c	21	C:6387	-	-	_dwc3_ep0_handle_status	usb_device_ctrl.c:_dwc3_ep0_handle_status	EXACT	same	952	GUESS	b30s-cal EXACT usb_device_ctrl.c:_dwc3_ep0_handle_status
+usb_device_ctrl.c	22	C:642F	-	-	_dwc3_wIndex_to_dep	usb_device_ctrl.c:_dwc3_wIndex_to_dep	EXACT	same	952	GUESS	b30s-cal EXACT usb_device_ctrl.c:_dwc3_wIndex_to_dep
+usb_device_ctrl.c	23	C:644D	-	-	_dwc3_ep0_handle_feature	usb_device_ctrl.c:_dwc3_ep0_handle_feature	EXACT	same	952	GUESS	b30s-cal EXACT usb_device_ctrl.c:_dwc3_ep0_handle_feature
+usb_device_ctrl.c	24	C:64A3	-	-	_dwc3_ep0_handle_device	usb_device_ctrl.c:_dwc3_ep0_handle_device	EXACT	same	952	GUESS	b30s-cal EXACT usb_device_ctrl.c:_dwc3_ep0_handle_device
+usb_device_ctrl.c	25	C:652A	-	-	_dwc3_ep0_handle_intf	usb_device_ctrl.c:_dwc3_ep0_handle_intf	EXACT	same	952	GUESS	b30s-cal EXACT usb_device_ctrl.c:_dwc3_ep0_handle_intf
+usb_device_ctrl.c	26	C:653A	-	-	_dwc3_ep0_handle_u1	usb_device_ctrl.c:_dwc3_ep0_handle_u1	EXACT	same	952	GUESS	b30s-cal EXACT usb_device_ctrl.c:_dwc3_ep0_handle_u1
+usb_device_ctrl.c	27	C:6569	-	-	_dwc3_ep0_handle_u2	usb_device_ctrl.c:_dwc3_ep0_handle_u2	EXACT	same	952	GUESS	b30s-cal EXACT usb_device_ctrl.c:_dwc3_ep0_handle_u2
+usb_device_ctrl.c	28	C:6598	-	-	_dwc3_ep0_handle_test	usb_device_ctrl.c:_dwc3_ep0_handle_test	EXACT	same	952	GUESS	b30s-cal EXACT usb_device_ctrl.c:_dwc3_ep0_handle_test
+vendor_cmd_channel.c	0	C:294B	-	-	-	new	-	modified	952	GUESS	vsb31s masked-exact C:2EBE (vendor_cmd_channel.c)
+vendor_cmd_channel.c	1	C:29DD	-	-	vendor_cmd_exec	new	-	modified	952	GUESS	vsb31s structural-strong C:493F (vendor_cmd_channel.c)
+vendor_cmd_channel.c	2	C:2F20	-	-	_hw_store_b	vendor_cmd_channel.c:_hw_store_b	EXACT	modified	952	GUESS	b30s-cal EXACT vendor_cmd_channel.c:_hw_store_b
+vendor_cmd_channel.c	3	C:2F51	-	-	-	new	-	modified	952	GUESS	vsb31s exact C:4E3E (vendor_cmd_channel.c)
+vendor_cmd_channel.c	4	C:3300	-	-	-	new	-	rewritten	952	GUESS	vsb31s masked-exact C:3BD8 (vendor_cmd_channel.c)
+vendor_cmd_channel.c	5	C:3E9E	-	-	hid_feature_in	vendor_cmd_channel.c:hid_feature_in	EXACT	rewritten	952	GUESS	b30s-cal EXACT vendor_cmd_channel.c:hid_feature_in
+vendor_cmd_channel.c	6	C:49E5	-	-	_portb_write_block_4000	vendor_cmd_channel.c:_portb_write_block_4000	EXACT	modified	952	GUESS	b30s-cal EXACT vendor_cmd_channel.c:_portb_write_block_4000
+vendor_cmd_channel.c	7	C:4A06	-	-	_portb_read_block_0	vendor_cmd_channel.c:_portb_read_block_0	EXACT	modified	952	GUESS	b30s-cal EXACT vendor_cmd_channel.c:_portb_read_block_0
+vendor_cmd_channel.c	8	C:4A27	-	-	hid_feature_out	vendor_cmd_channel.c:hid_feature_out	EXACT	rewritten	952	GUESS	b30s-cal EXACT vendor_cmd_channel.c:hid_feature_out
+vendor_cmd_channel.c	9	C:4B2A	-	-	_sdram_write	vendor_cmd_channel.c:_sdram_write	EXACT	s-only	952	GUESS	b30s-cal EXACT vendor_cmd_channel.c:_sdram_write
+vendor_cmd_channel.c	10	C:4B8C	-	-	_sdram_read	vendor_cmd_channel.c:_sdram_read	EXACT	s-only	952	GUESS	b30s-cal EXACT vendor_cmd_channel.c:_sdram_read
+vendor_cmd_channel.c	11	C:5B4A	-	-	flash_read_stream	vendor_cmd_channel.c:flash_read_stream	EXACT	same	952	GUESS	b30s-cal EXACT vendor_cmd_channel.c:flash_read_stream
+vendor_cmd_channel.c	12	C:5BF1	-	-	flash_write_stream	vendor_cmd_channel.c:flash_write_stream	EXACT	same	952	GUESS	b30s-cal EXACT vendor_cmd_channel.c:flash_write_stream
+vendor_cmd_channel.c	13	C:6C73	-	-	host_sfr_write	vendor_cmd_channel.c:host_sfr_write	EXACT	modified	952	GUESS	b30s-cal EXACT vendor_cmd_channel.c:host_sfr_write
+vendor_cmd_channel.c	14	C:6D82	-	-	host_sfr_read	vendor_cmd_channel.c:host_sfr_read	EXACT	modified	952	GUESS	b30s-cal EXACT vendor_cmd_channel.c:host_sfr_read
+vendor_cmd_channel.c	15	C:6ED6	-	-	ep0_send_status	vendor_cmd_channel.c:ep0_send_status	EXACT	s-only	952	GUESS	b30s-cal EXACT vendor_cmd_channel.c:ep0_send_status
+vendor_cmd_channel.c	16	C:71D4	-	-	-	new	-	s-only	952	GUESS	vsb31s structural-strong C:5506 (vendor_cmd_channel.c)
+usb_ep0_control.c	0	C:000A	-	-	cmd_ignore	usb_ep0_control.c:cmd_ignore	WEAK	startup	952	GUESS	b30s-cal WEAK usb_ep0_control.c:cmd_ignore
+usb_ep0_control.c	1	C:286B	-	-	usb_set_interface	new	-	rewritten	952	GUESS	vsb31s structural-strong C:6C99 (usb_ep0_control.c)
+usb_ep0_control.c	2	C:334F	-	-	-	new	-	same	952	GUESS	vsb31s masked-exact C:3C27 (usb_ep0_control.c)
+usb_ep0_control.c	3	C:3BE5	-	-	usb_get_descriptor	usb_ep0_control.c:usb_get_descriptor	EXACT	modified	952	GUESS	b30s-cal EXACT usb_ep0_control.c:usb_get_descriptor
+usb_ep0_control.c	4	C:4043	-	-	vc_get_max	usb_ep0_control.c:vc_get_max	EXACT	modified	952	GUESS	b30s-cal EXACT usb_ep0_control.c:vc_get_max
+usb_ep0_control.c	5	C:4091	-	-	class_get_max_route	usb_ep0_control.c:class_get_max_route	EXACT	same	952	GUESS	b30s-cal EXACT usb_ep0_control.c:class_get_max_route
+usb_ep0_control.c	6	C:40AE	-	-	ac_get_max	usb_ep0_control.c:ac_get_max	EXACT	modified	952	GUESS	b30s-cal EXACT usb_ep0_control.c:ac_get_max
+usb_ep0_control.c	7	C:40D4	-	-	usb_setup	usb_ep0_control.c:usb_setup	EXACT	rewritten	952	GUESS	b30s-cal EXACT usb_ep0_control.c:usb_setup
+usb_ep0_control.c	8	C:41A4	-	-	usb_set_configuration	usb_ep0_control.c:usb_set_configuration	EXACT	s-only	952	GUESS	b30s-cal EXACT usb_ep0_control.c:usb_set_configuration
+usb_ep0_control.c	9	C:4631	-	-	req_set_address	usb_ep0_control.c:req_set_address	EXACT	same	952	GUESS	b30s-cal EXACT usb_ep0_control.c:req_set_address
+usb_ep0_control.c	10	C:4888	-	-	class_get_info_route	usb_ep0_control.c:class_get_info_route	EXACT	s-only	952	GUESS	b30s-cal EXACT usb_ep0_control.c:class_get_info_route
+usb_ep0_control.c	11	C:48DD	-	-	class_get_len_route	usb_ep0_control.c:class_get_len_route	EXACT	s-only	952	GUESS	b30s-cal EXACT usb_ep0_control.c:class_get_len_route
+usb_ep0_control.c	12	C:4935	-	-	class_get_def_route	usb_ep0_control.c:class_get_def_route	EXACT	s-only	952	GUESS	b30s-cal EXACT usb_ep0_control.c:class_get_def_route
+usb_ep0_control.c	13	C:4F88	-	-	vendor_cmd_receive	usb_ep0_control.c:vendor_cmd_receive	EXACT	modified	952	GUESS	b30s-cal EXACT usb_ep0_control.c:vendor_cmd_receive
+usb_ep0_control.c	14	C:4FBC	-	-	hid_class_req	usb_ep0_control.c:hid_class_req	EXACT	s-only	952	GUESS	b30s-cal EXACT usb_ep0_control.c:hid_class_req
+usb_ep0_control.c	15	C:5065	-	-	audio_fu_request	usb_ep0_control.c:audio_fu_request	EXACT	rewritten	952	GUESS	b30s-cal EXACT usb_ep0_control.c:audio_fu_request
+usb_ep0_control.c	16	C:5083	-	-	audio_fu_get_res	usb_ep0_control.c:audio_fu_get_res	EXACT	s-only	952	GUESS	b30s-cal EXACT usb_ep0_control.c:audio_fu_get_res
+usb_ep0_control.c	17	C:50A6	-	-	class_get_cur	usb_ep0_control.c:class_get_cur	EXACT	s-only	952	GUESS	b30s-cal EXACT usb_ep0_control.c:class_get_cur
+usb_ep0_control.c	18	C:50EB	-	-	class_get_res_route	usb_ep0_control.c:class_get_res_route	EXACT	s-only	952	GUESS	b30s-cal EXACT usb_ep0_control.c:class_get_res_route
+usb_ep0_control.c	19	C:50FF	-	-	audio_fu_get_min	usb_ep0_control.c:audio_fu_get_min	EXACT	same	952	GUESS	b30s-cal EXACT usb_ep0_control.c:audio_fu_get_min
+usb_ep0_control.c	20	C:5604	-	-	usb_clear_feature	usb_ep0_control.c:usb_clear_feature	EXACT	modified	952	GUESS	b30s-cal EXACT usb_ep0_control.c:usb_clear_feature
+usb_ep0_control.c	21	C:6449	-	-	usb_get_status	usb_ep0_control.c:usb_get_status	EXACT	s-only	952	GUESS	b30s-cal EXACT usb_ep0_control.c:usb_get_status
+usb_ep0_control.c	22	C:6517	-	-	usb_set_feature	usb_ep0_control.c:usb_set_feature	EXACT	s-only	952	GUESS	b30s-cal EXACT usb_ep0_control.c:usb_set_feature
+usb_ep0_control.c	23	C:6A32	-	-	ep0_setup	usb_ep0_control.c:ep0_setup	EXACT	rewritten	952	GUESS	b30s-cal EXACT usb_ep0_control.c:ep0_setup
+usb_ep0_control.c	24	C:6A79	-	-	ep0_finish	usb_ep0_control.c:ep0_finish	EXACT	same	952	GUESS	b30s-cal EXACT usb_ep0_control.c:ep0_finish
+usb_ep0_control.c	25	C:6C0B	-	-	video_path_stop	usb_ep0_control.c:video_path_stop	EXACT	rewritten	952	GUESS	b30s-cal EXACT usb_ep0_control.c:video_path_stop
+usb_ep0_control.c	26	C:6E9B	-	-	wvalue_high_store	usb_ep0_control.c:wvalue_high_store	EXACT	s-only	952	GUESS	b30s-cal EXACT usb_ep0_control.c:wvalue_high_store
+usb_ep0_control.c	27	C:6EA2	-	-	hid_class_request	usb_ep0_control.c:hid_class_request	EXACT	s-only	952	GUESS	b30s-cal EXACT usb_ep0_control.c:hid_class_request
+usb_ep0_control.c	28	C:6EE3	-	-	usb_get_configuration	usb_ep0_control.c:usb_get_configuration	EXACT	same	952	GUESS	b30s-cal EXACT usb_ep0_control.c:usb_get_configuration
+usb_ep0_control.c	29	C:6F14	-	-	usb_get_interface	usb_ep0_control.c:usb_get_interface	EXACT	modified	952	GUESS	b30s-cal EXACT usb_ep0_control.c:usb_get_interface
+usb_ep0_control.c	30	C:6F5E	-	-	class_get_cur_route	usb_ep0_control.c:class_get_cur_route	EXACT	same	952	GUESS	b30s-cal EXACT usb_ep0_control.c:class_get_cur_route
+usb_ep0_control.c	31	C:6F7D	-	-	class_get_min_route	usb_ep0_control.c:class_get_min_route	EXACT	same	952	GUESS	b30s-cal EXACT usb_ep0_control.c:class_get_min_route
+uvc_vs_probe.c	0	C:000E	-	-	set_sel_data_thunk	uvc_vs_probe.c:set_sel_data_thunk	WEAK	startup	952	GUESS	b30s-cal WEAK uvc_vs_probe.c:set_sel_data_thunk
+uvc_vs_probe.c	1	C:3A2B	-	-	uvc_vs_probe_reply	uvc_vs_probe.c:uvc_vs_probe_reply	EXACT	rewritten	952	GUESS	b30s-cal EXACT uvc_vs_probe.c:uvc_vs_probe_reply
+uvc_vs_probe.c	2	C:4948	-	-	uvc_vs_get	uvc_vs_probe.c:uvc_vs_get	EXACT	same	952	GUESS	b30s-cal EXACT uvc_vs_probe.c:uvc_vs_get
+uvc_vs_probe.c	3	C:4F8F	-	-	set_sel_data_drop	uvc_vs_probe.c:set_sel_data_drop	EXACT	s-only	952	GUESS	b30s-cal EXACT uvc_vs_probe.c:set_sel_data_drop
+uvc_vs_probe.c	4	C:5D1C	-	-	usb_stream_packet_size_update	uvc_vs_probe.c:usb_stream_packet_size_update	EXACT	modified	952	GUESS	b30s-cal EXACT uvc_vs_probe.c:usb_stream_packet_size_update
+uvc_vs_probe.c	5	C:6976	-	-	uvc_vs_probe_set	uvc_vs_probe.c:uvc_vs_probe_set	EXACT	same	952	GUESS	b30s-cal EXACT uvc_vs_probe.c:uvc_vs_probe_set
+uvc_vs_probe.c	6	C:6A14	-	-	class_set_cur_route	uvc_vs_probe.c:class_set_cur_route	EXACT	same	952	GUESS	b30s-cal EXACT uvc_vs_probe.c:class_set_cur_route
+uvc_vs_probe.c	7	C:6AA5	-	-	fps_apply	uvc_vs_probe.c:fps_apply	EXACT	s-only	952	GUESS	b30s-cal EXACT uvc_vs_probe.c:fps_apply
+uvc_vs_probe.c	8	C:6EC9	-	-	hid_get_idle	uvc_vs_probe.c:hid_get_idle	EXACT	s-only	952	GUESS	b30s-cal EXACT uvc_vs_probe.c:hid_get_idle
+usb_uvc_stream.c	0	C:3530	-	-	_uvc_stream_start	usb_uvc_stream.c:_uvc_stream_start	EXACT	modified	952	GUESS	b30s-cal EXACT usb_uvc_stream.c:_uvc_stream_start
+usb_uvc_stream.c	1	C:3783	-	-	-	new	-	modified	952	GUESS	vsb31s masked-exact C:3440 (usb_uvc_stream.c)
+usb_uvc_stream.c	2	C:59A1	-	-	_uvc_ep_program	usb_uvc_stream.c:_uvc_ep_program	EXACT	modified	952	GUESS	b30s-cal EXACT usb_uvc_stream.c:_uvc_ep_program
+usb_uvc_stream.c	3	C:5AFE	-	-	-	new	-	modified	952	GUESS	vsb31s exact C:3791 (usb_uvc_stream.c)
+usb_uvc_stream.c	4	C:5D34	-	-	int_ep_arm	usb_uvc_stream.c:int_ep_arm	EXACT	same	952	GUESS	b30s-cal EXACT usb_uvc_stream.c:int_ep_arm
+usb_uvc_stream.c	5	C:5D50	-	-	usb_ep_event	usb_uvc_stream.c:usb_ep_event	EXACT	rewritten	952	GUESS	b30s-cal EXACT usb_uvc_stream.c:usb_ep_event
+usb_uvc_stream.c	6	C:5DD4	-	-	usb_stream_arm	usb_uvc_stream.c:usb_stream_arm	EXACT	s-only	952	GUESS	b30s-cal EXACT usb_uvc_stream.c:usb_stream_arm
+usb_uvc_stream.c	7	C:66FE	-	-	usb_f2_init	usb_uvc_stream.c:usb_f2_init	EXACT	same	952	GUESS	b30s-cal EXACT usb_uvc_stream.c:usb_f2_init
+usb_uvc_stream.c	8	C:6763	-	-	_usb_ram_init	usb_uvc_stream.c:_usb_ram_init	EXACT	modified	952	GUESS	b30s-cal EXACT usb_uvc_stream.c:_usb_ram_init
+usb_uvc_stream.c	9	C:67BC	-	-	usb_config_desc_load	usb_uvc_stream.c:usb_config_desc_load	EXACT	modified	952	GUESS	b30s-cal EXACT usb_uvc_stream.c:usb_config_desc_load
+usb_uvc_stream.c	10	C:6941	-	-	-	new	-	same	952	GUESS	vsb31s masked-exact C:71E0 (usb_uvc_stream.c)
+usb_uvc_stream.c	11	C:6B7D	-	-	ep_xfer_not_ready	usb_uvc_stream.c:ep_xfer_not_ready	EXACT	same	952	GUESS	b30s-cal EXACT usb_uvc_stream.c:ep_xfer_not_ready
+dwc3_core.c	0	C:2F6B	-	-	dwc3_set_prtcap_device	dwc3_core.c:dwc3_set_prtcap_device	EXACT	same	952	GUESS	b30s-cal EXACT dwc3_core.c:dwc3_set_prtcap_device
+dwc3_core.c	1	C:2F9C	-	-	dwc3_gusb3pipectl_suspend	dwc3_core.c:dwc3_gusb3pipectl_suspend	EXACT	modified	952	GUESS	b30s-cal EXACT dwc3_core.c:dwc3_gusb3pipectl_suspend
+dwc3_core.c	2	C:324A	-	-	dwc3_core_soft_reset	dwc3_core.c:dwc3_core_soft_reset	EXACT	same	952	GUESS	b30s-cal EXACT dwc3_core.c:dwc3_core_soft_reset
+dwc3_core.c	3	C:37EB	-	-	-	new	-	s-only	952	GUESS	vsb31s masked-exact C:5B1C (dwc3_core.c)
+dwc3_core.c	4	C:4C8C	-	-	dwc3_core_init	dwc3_core.c:dwc3_core_init	EXACT	modified	952	GUESS	b30s-cal EXACT dwc3_core.c:dwc3_core_init
+dwc3_core.c	5	C:4D0F	-	-	-	new	-	modified	952	GUESS	vsb31s exact C:5A91 (dwc3_core.c)
+dwc3_core.c	6	C:4D42	-	-	dwc3_event_buffers_setup	dwc3_core.c:dwc3_event_buffers_setup	EXACT	same	952	GUESS	b30s-cal EXACT dwc3_core.c:dwc3_event_buffers_setup
+dwc3_core.c	7	C:4F09	-	-	usb_core_init	dwc3_core.c:usb_core_init	EXACT	same	952	GUESS	b30s-cal EXACT dwc3_core.c:usb_core_init
+dwc3_core.c	8	C:4F3F	-	-	usb_ctx_init	dwc3_core.c:usb_ctx_init	EXACT	modified	952	GUESS	b30s-cal EXACT dwc3_core.c:usb_ctx_init
+dwc3_core.c	9	C:5129	-	-	dwc3_cache_hwparams	dwc3_core.c:dwc3_cache_hwparams	EXACT	same	952	GUESS	b30s-cal EXACT dwc3_core.c:dwc3_cache_hwparams
+dwc3_core.c	10	C:5149	-	-	_init_pair	dwc3_core.c:_init_pair	EXACT	same	952	GUESS	b30s-cal EXACT dwc3_core.c:_init_pair
+dwc3_core.c	11	C:72F9	-	-	-	new	-	s-only	952	GUESS	vsb31s masked-exact C:7F03 (dwc3_core.c)
+usb_isr.c	0	C:0003	-	-	-	-	-	startup	952	READ	interrupt vector C:0003 -> C:6F9C (usb_isr.c)
+usb_isr.c	1	C:6F9C	-	-	usb_isr	new	-	same	952	GUESS	IE0 vector C:0003 target
+housekeeping_and_timer0.c	0	C:000B	-	-	-	-	-	startup	952	READ	interrupt vector C:000B -> C:6FD7 (housekeeping_and_timer0.c)
+housekeeping_and_timer0.c	1	C:0013	-	-	-	-	-	startup	952	READ	interrupt vector C:0013 -> C:702F (housekeeping_and_timer0.c)
+housekeeping_and_timer0.c	2	C:0016	-	-	irq_enable	housekeeping_and_timer0.c:irq_enable	EXACT	startup	952	GUESS	b30s-cal EXACT housekeeping_and_timer0.c:irq_enable
+housekeeping_and_timer0.c	3	C:001B	-	-	-	-	-	startup	952	READ	interrupt vector C:001B -> C:709B (housekeeping_and_timer0.c)
+housekeeping_and_timer0.c	4	C:322A	-	-	usb_reenumerate	housekeeping_and_timer0.c:usb_reenumerate	EXACT	same	952	GUESS	b30s-cal EXACT housekeeping_and_timer0.c:usb_reenumerate
+housekeeping_and_timer0.c	5	C:37D2	-	-	soft_disconnect	housekeeping_and_timer0.c:soft_disconnect	EXACT	s-only	952	GUESS	b30s-cal EXACT housekeeping_and_timer0.c:soft_disconnect
+housekeeping_and_timer0.c	6	C:5E59	-	-	usb_event_dispatch	housekeeping_and_timer0.c:usb_event_dispatch	EXACT	same	952	GUESS	b30s-cal EXACT housekeeping_and_timer0.c:usb_event_dispatch
+housekeeping_and_timer0.c	7	C:669F	-	-	usb_event	housekeeping_and_timer0.c:usb_event	EXACT	same	952	GUESS	b30s-cal EXACT housekeeping_and_timer0.c:usb_event
+housekeeping_and_timer0.c	8	C:6719	-	-	usb_start	housekeeping_and_timer0.c:usb_start	EXACT	modified	952	GUESS	b30s-cal EXACT housekeeping_and_timer0.c:usb_start
+housekeeping_and_timer0.c	9	C:6748	-	-	usb_state_reload	housekeeping_and_timer0.c:usb_state_reload	EXACT	rewritten	952	GUESS	b30s-cal EXACT housekeeping_and_timer0.c:usb_state_reload
+housekeeping_and_timer0.c	10	C:679C	-	-	usb_state_reset	housekeeping_and_timer0.c:usb_state_reset	EXACT	modified	952	GUESS	b30s-cal EXACT housekeeping_and_timer0.c:usb_state_reset
+housekeeping_and_timer0.c	11	C:6FD7	-	-	timer0_isr	new	-	same	952	GUESS	TF0 vector C:000B target
+housekeeping_and_timer0.c	12	C:702F	-	-	int1_isr	new	-	same	952	GUESS	IE1 vector C:0013 target
+housekeeping_and_timer0.c	13	C:709B	-	-	fps_lock_irq	housekeeping_and_timer0.c:fps_lock_irq	EXACT	s-only	952	GUESS	b30s-cal EXACT housekeeping_and_timer0.c:fps_lock_irq
+housekeeping_and_timer0.c	14	C:70B5	-	-	timer0_start	housekeeping_and_timer0.c:timer0_start	EXACT	same	952	GUESS	b30s-cal EXACT housekeeping_and_timer0.c:timer0_start
+housekeeping_and_timer0.c	15	C:70E7	-	-	timer1_start	housekeeping_and_timer0.c:timer1_start	EXACT	same	952	GUESS	b30s-cal EXACT housekeeping_and_timer0.c:timer1_start
+sfr_reg_window.c	0	C:2EA1	-	-	_pb_write_desc	sfr_reg_window.c:_pb_write_desc	EXACT	rewritten	952	GUESS	b30s-cal EXACT sfr_reg_window.c:_pb_write_desc
+sfr_reg_window.c	1	C:32AA	-	-	_reg_read32	sfr_reg_window.c:_reg_read32	EXACT	modified	952	GUESS	b30s-cal EXACT sfr_reg_window.c:_reg_read32
+sfr_reg_window.c	2	C:3BB8	-	-	_portb_write_block	sfr_reg_window.c:_portb_write_block	EXACT	same	952	GUESS	b30s-cal EXACT sfr_reg_window.c:_portb_write_block
+sfr_reg_window.c	3	C:44B7	-	-	_reg_write32_b	sfr_reg_window.c:_reg_write32_b	EXACT	same	952	GUESS	b30s-cal EXACT sfr_reg_window.c:_reg_write32_b
+sfr_reg_window.c	4	C:44F6	-	-	_reg_read32_b	sfr_reg_window.c:_reg_read32_b	EXACT	modified	952	GUESS	b30s-cal EXACT sfr_reg_window.c:_reg_read32_b
+sfr_reg_window.c	5	C:49A4	-	-	_portb_read_block_fb	sfr_reg_window.c:_portb_read_block_fb	EXACT	same	952	GUESS	b30s-cal EXACT sfr_reg_window.c:_portb_read_block_fb
+sfr_reg_window.c	6	C:4D13	-	-	_reg_write32	sfr_reg_window.c:_reg_write32	EXACT	modified	952	GUESS	b30s-cal EXACT sfr_reg_window.c:_reg_write32
+sfr_reg_window.c	7	C:6618	-	-	_portb_read32	sfr_reg_window.c:_portb_read32	EXACT	same	952	GUESS	b30s-cal EXACT sfr_reg_window.c:_portb_read32
+sfr_reg_window.c	8	C:6697	-	-	-	new	-	same	952	GUESS	vsb31s exact C:7E5F (sfr_reg_window.c)
+cpu_clock.c	0	C:31CA	-	-	-	new	-	modified	952	GUESS	vsb31s masked-exact C:331C (cpu_clock.c)
+cpu_clock.c	1	C:31DE	-	-	_spin2	cpu_clock.c:_spin2	EXACT	s-only	952	GUESS	b30s-cal EXACT cpu_clock.c:_spin2
+cpu_clock.c	2	C:31ED	-	-	_delay_units	cpu_clock.c:_delay_units	EXACT	same	952	GUESS	src/ms2130s row cpu_clock.c (work/link/b30s/00-place.tsv, EXACT)
+vendor_cmd_unknown.c	0	C:0006	-	C:11CC	_cmd_unknown	vendor_cmd_unknown.c:_cmd_unknown	-	startup	952	GUESS	MS2131S vendor_cmd_unknown.c:_cmd_unknown (3 B LJMP ?C?CLDPTR)
+lut_pad_spi_init.c	0	C:7393	-	-	spi_flash_master_init	lut_pad_spi_init.c:spi_flash_master_init	EXACT	same	952	GUESS	b30s-cal EXACT lut_pad_spi_init.c:spi_flash_master_init
+removed_callers.c	0	-	-	-	dead_errdet_wrong_status	removed_callers.c:dead_errdet_wrong_status	-	s-only	952	GUESS	D13 slot 4 outside caller in COMMON
+STARTUP.obj	0	C:0000	-	-	-	-	-	startup	-	MEASURED	target.py runtime extent
+STARTUP.obj	1	C:001E	-	-	STARTUP	-	-	startup	-	MEASURED	target.py runtime extent
+ms7200_drv_hdmi_rx.c	0	B0:8277	0	-	hdmi_rx_controller_hdcp_data_enable	ms7200_drv_hdmi_rx.c:hdmi_rx_controller_hdcp_data_enable	EXACT	same	952	READ	slot 0; b30s-cal EXACT ms7200_drv_hdmi_rx.c:hdmi_rx_controller_hdcp_data_enable
+ms7200_drv_hdmi_rx.c	1	B0:9758	1	-	_hdmi_rx_edid_config	ms7200_drv_hdmi_rx.c:_hdmi_rx_edid_config	EXACT	same	952	READ	slot 1; b30s-cal EXACT ms7200_drv_hdmi_rx.c:_hdmi_rx_edid_config
+ms7200_drv_hdmi_rx.c	2	B0:8D40	2	-	_phy_read	ms7200_drv_hdmi_rx.c:_phy_read	EXACT	same	952	READ	slot 2; b30s-cal EXACT ms7200_drv_hdmi_rx.c:_phy_read
+ms7200_drv_hdmi_rx.c	3	B0:8F15	3	-	_phy_reg_write	ms7200_drv_hdmi_rx.c:_phy_reg_write	EXACT	same	952	READ	slot 3; b30s-cal EXACT ms7200_drv_hdmi_rx.c:_phy_reg_write
+ms7200_drv_hdmi_rx.c	4	B0:8C70	4	-	_errdet_wrong_status	ms7200_drv_hdmi_rx.c:_errdet_wrong_status	EXACT	same	952	READ	slot 4; b30s-cal EXACT ms7200_drv_hdmi_rx.c:_errdet_wrong_status
+ms7200_drv_hdmi_rx.c	5	B0:8C63	5	-	hdmi_rx_controller_hdcp_get_status	ms7200_drv_hdmi_rx.c:hdmi_rx_controller_hdcp_get_status	EXACT	same	952	READ	slot 5; b30s-cal EXACT ms7200_drv_hdmi_rx.c:hdmi_rx_controller_hdcp_get_status
+ms7200_drv_hdmi_rx.c	6	B0:9950	6	-	pdec_asp_err_get	ms7200_drv_hdmi_rx.c:pdec_asp_err_get	EXACT	same	952	READ	slot 6; b30s-cal EXACT ms7200_drv_hdmi_rx.c:pdec_asp_err_get
+ms7200_drv_hdmi_rx.c	7	B0:9261	7	-	_hdmi_rx_get_mdt_interrupt_status	ms7200_drv_hdmi_rx.c:_hdmi_rx_get_mdt_interrupt_status	EXACT	same	952	READ	slot 7; b30s-cal EXACT ms7200_drv_hdmi_rx.c:_hdmi_rx_get_mdt_interrupt_status
+ms7200_drv_hdmi_rx.c	8	B0:85CA	8	-	_hdmi_rx_controller_reset	ms7200_drv_hdmi_rx.c:_hdmi_rx_controller_reset	EXACT	modified	952	READ	slot 8; b30s-cal EXACT ms7200_drv_hdmi_rx.c:_hdmi_rx_controller_reset
+ms7200_drv_hdmi_rx.c	9	B0:88BC	9	-	hdmi_rx_controller_get_gcp_avmute	ms7200_drv_hdmi_rx.c:hdmi_rx_controller_get_gcp_avmute	EXACT	same	952	READ	slot 9; b30s-cal EXACT ms7200_drv_hdmi_rx.c:hdmi_rx_controller_get_gcp_avmute
+ms7200_drv_hdmi_rx.c	10	B0:91BE	10	-	_hdmi_rx_hdmi_interrupt_get_status	ms7200_drv_hdmi_rx.c:_hdmi_rx_hdmi_interrupt_get_status	EXACT	same	952	READ	slot 10; b30s-cal EXACT ms7200_drv_hdmi_rx.c:_hdmi_rx_hdmi_interrupt_get_status
+ms7200_drv_hdmi_rx.c	11	B0:8678	11	-	_hdmi_rx_hdmi_interrupt_get_status_ext	ms7200_drv_hdmi_rx.c:_hdmi_rx_hdmi_interrupt_get_status_ext	EXACT	same	952	READ	slot 11; b30s-cal EXACT ms7200_drv_hdmi_rx.c:_hdmi_rx_hdmi_interrupt_get_status_ext
+ms7200_drv_hdmi_rx.c	12	B0:85E9	12	-	_rx_bringup	ms7200_drv_hdmi_rx.c:_rx_bringup	EXACT	modified	952	READ	slot 12; b30s-cal EXACT ms7200_drv_hdmi_rx.c:_rx_bringup
+ms7200_drv_hdmi_rx.c	13	B0:859A	13	-	rx_phy_default	ms7200_drv_hdmi_rx.c:rx_phy_default	EXACT	same	952	READ	slot 13; b30s-cal EXACT ms7200_drv_hdmi_rx.c:rx_phy_default
+ms7200_drv_hdmi_rx.c	14	B0:8CED	14	-	_phy_mode_step	ms7200_drv_hdmi_rx.c:_phy_mode_step	EXACT	modified	952	READ	slot 14; b30s-cal EXACT ms7200_drv_hdmi_rx.c:_phy_mode_step
+ms7200_drv_hdmi_rx.c	15	B0:91AF	15	-	ceavid_bit1_apply	ms7200_drv_hdmi_rx.c:ceavid_bit1_apply	EXACT	slot-block	952	READ	slot 15; b30s-cal EXACT ms7200_drv_hdmi_rx.c:ceavid_bit1_apply
+ms7200_drv_hdmi_rx.c	16	B0:8000	-	-	hdmi_rx_config	ms7200_drv_hdmi_rx.c:hdmi_rx_config	EXACT	modified	952	READ	b30s-cal EXACT ms7200_drv_hdmi_rx.c:hdmi_rx_config
+ms7200_drv_hdmi_rx.c	17	B0:8113	-	-	_hdmi_reg_write	ms7200_drv_hdmi_rx.c:_hdmi_reg_write	EXACT	same	952	READ	b30s-cal EXACT ms7200_drv_hdmi_rx.c:_hdmi_reg_write
+ms7200_drv_hdmi_rx.c	18	B0:8191	-	-	hdmi_phy_preset_write	ms7200_drv_hdmi_rx.c:hdmi_phy_preset_write	EXACT	same	952	READ	b30s-cal EXACT ms7200_drv_hdmi_rx.c:hdmi_phy_preset_write
+ms7200_drv_hdmi_rx.c	19	B0:81D0	-	-	_clock_rate_apply	ms7200_drv_hdmi_rx.c:_clock_rate_apply	EXACT	modified	952	READ	b30s-cal EXACT ms7200_drv_hdmi_rx.c:_clock_rate_apply
+ms7200_drv_hdmi_rx.c	20	B0:829D	-	-	_hdmi_reg_update	ms7200_drv_hdmi_rx.c:_hdmi_reg_update	EXACT	same	952	READ	b30s-cal EXACT ms7200_drv_hdmi_rx.c:_hdmi_reg_update
+ms7200_drv_hdmi_rx.c	21	B0:82D9	-	-	L?0356	new	-	modified	952	READ	b30s BANK0 unplaced member (M5/M6)
+ms7200_drv_hdmi_rx.c	22	B0:82F8	-	-	_hdmi_rx_set_avmute_black_color	ms7200_drv_hdmi_rx.c:_hdmi_rx_set_avmute_black_color	EXACT	same	952	READ	b30s-cal EXACT ms7200_drv_hdmi_rx.c:_hdmi_rx_set_avmute_black_color
+ms7200_drv_hdmi_rx.c	23	B0:8348	-	-	_ireg_write_triple	ms7200_drv_hdmi_rx.c:_ireg_write_triple	EXACT	same	952	READ	b30s-cal EXACT ms7200_drv_hdmi_rx.c:_ireg_write_triple
+ms7200_drv_hdmi_rx.c	24	B0:8370	-	-	_phy_eq_preset_apply	ms7200_drv_hdmi_rx.c:_phy_eq_preset_apply	EXACT	modified	952	READ	b30s-cal EXACT ms7200_drv_hdmi_rx.c:_phy_eq_preset_apply
+ms7200_drv_hdmi_rx.c	25	B0:83FC	-	-	errdet_clr	ms7200_drv_hdmi_rx.c:errdet_clr	EXACT	same	952	READ	b30s-cal EXACT ms7200_drv_hdmi_rx.c:errdet_clr
+ms7200_drv_hdmi_rx.c	26	B0:8423	-	-	_phy_eq_train	ms7200_drv_hdmi_rx.c:_phy_eq_train	EXACT	same	952	READ	b30s-cal EXACT ms7200_drv_hdmi_rx.c:_phy_eq_train
+ms7200_drv_hdmi_rx.c	27	B0:8533	-	-	_clock_settle_wait	ms7200_drv_hdmi_rx.c:_clock_settle_wait	EXACT	same	952	READ	b30s-cal EXACT ms7200_drv_hdmi_rx.c:_clock_settle_wait
+ms7200_drv_hdmi_rx.c	28	B0:856B	-	-	phy_eq_default	ms7200_drv_hdmi_rx.c:phy_eq_default	EXACT	s-only	952	READ	b30s-cal EXACT ms7200_drv_hdmi_rx.c:phy_eq_default
+ms7200_drv_hdmi_rx.c	29	B0:8579	-	-	phy_eqctrl1_write	ms7200_drv_hdmi_rx.c:phy_eqctrl1_write	EXACT	same	952	READ	b30s-cal EXACT ms7200_drv_hdmi_rx.c:phy_eqctrl1_write
+ms7200_drv_hdmi_rx.c	30	B0:86A8	-	-	_hdmi_rx_controller_get_input_config	ms7200_drv_hdmi_rx.c:_hdmi_rx_controller_get_input_config	EXACT	same	952	READ	b30s-cal EXACT ms7200_drv_hdmi_rx.c:_hdmi_rx_controller_get_input_config
+ms7200_drv_hdmi_rx.c	31	B0:8878	-	-	pdec_get_audio_speaker_locations	ms7200_drv_hdmi_rx.c:pdec_get_audio_speaker_locations	EXACT	same	952	READ	b30s-cal EXACT ms7200_drv_hdmi_rx.c:pdec_get_audio_speaker_locations
+ms7200_drv_hdmi_rx.c	32	B0:887F	-	-	pdec_get_audio_channels	ms7200_drv_hdmi_rx.c:pdec_get_audio_channels	EXACT	same	952	READ	b30s-cal EXACT ms7200_drv_hdmi_rx.c:pdec_get_audio_channels
+ms7200_drv_hdmi_rx.c	33	B0:8887	-	-	pdec_get_audio_bits	ms7200_drv_hdmi_rx.c:pdec_get_audio_bits	EXACT	same	952	READ	b30s-cal EXACT ms7200_drv_hdmi_rx.c:pdec_get_audio_bits
+ms7200_drv_hdmi_rx.c	34	B0:88A6	-	-	-	new	-	rewritten	952	READ	vsb31s masked-exact B0:AFDF (ms7200_drv_hdmi_rx.c)
+ms7200_drv_hdmi_rx.c	35	B0:88B4	-	-	pdec_get_scan_info	ms7200_drv_hdmi_rx.c:pdec_get_scan_info	EXACT	same	952	READ	b30s-cal EXACT ms7200_drv_hdmi_rx.c:pdec_get_scan_info
+ms7200_drv_hdmi_rx.c	36	B0:88C7	-	-	_hdmi_rx_get_input_timing	ms7200_drv_hdmi_rx.c:_hdmi_rx_get_input_timing	EXACT	same	952	READ	b30s-cal EXACT ms7200_drv_hdmi_rx.c:_hdmi_rx_get_input_timing
+ms7200_drv_hdmi_rx.c	37	B0:8A69	-	-	_measure_into	ms7200_drv_hdmi_rx.c:_measure_into	EXACT	same	952	READ	b30s-cal EXACT ms7200_drv_hdmi_rx.c:_measure_into
+ms7200_drv_hdmi_rx.c	38	B0:8B02	-	-	hdmi_rx_controller_mdt_syncvalid	ms7200_drv_hdmi_rx.c:hdmi_rx_controller_mdt_syncvalid	EXACT	same	952	READ	b30s-cal EXACT ms7200_drv_hdmi_rx.c:hdmi_rx_controller_mdt_syncvalid
+ms7200_drv_hdmi_rx.c	39	B0:8B1B	-	-	mdt_get_hfreq	ms7200_drv_hdmi_rx.c:mdt_get_hfreq	EXACT	same	952	READ	b30s-cal EXACT ms7200_drv_hdmi_rx.c:mdt_get_hfreq
+ms7200_drv_hdmi_rx.c	40	B0:8B39	-	-	-	new	-	s-only	952	READ	b30s BANK0 unplaced member (M5/M6)
+ms7200_drv_hdmi_rx.c	41	B0:8B41	-	-	_errdet_counter	ms7200_drv_hdmi_rx.c:_errdet_counter	EXACT	same	952	READ	b30s-cal EXACT ms7200_drv_hdmi_rx.c:_errdet_counter
+ms7200_drv_hdmi_rx.c	42	B0:8BE1	-	-	-	new	-	modified	952	READ	vsb31s exact B0:A60E (ms7200_drv_hdmi_rx.c)
+ms7200_drv_hdmi_rx.c	43	B0:8BE9	-	-	mdt_get_sync_polarity	ms7200_drv_hdmi_rx.c:mdt_get_sync_polarity	EXACT	same	952	READ	b30s-cal EXACT ms7200_drv_hdmi_rx.c:mdt_get_sync_polarity
+ms7200_drv_hdmi_rx.c	44	B0:8C19	-	-	hdmi_rx_get_tmds_clk	ms7200_drv_hdmi_rx.c:hdmi_rx_get_tmds_clk	EXACT	same	952	READ	b30s-cal EXACT ms7200_drv_hdmi_rx.c:hdmi_rx_get_tmds_clk
+ms7200_drv_hdmi_rx.c	45	B0:8C6C	-	-	-	new	-	modified	952	READ	vsb31s exact B0:A616 (ms7200_drv_hdmi_rx.c)
+ms7200_drv_hdmi_rx.c	46	B0:8EC4	-	-	L?0094	new	-	same	952	READ	b30s BANK0 unplaced member (M5/M6)
+ms7200_drv_hdmi_rx.c	47	B0:9033	-	-	hdmi_rx_audio_output_enable	ms7200_drv_hdmi_rx.c:hdmi_rx_audio_output_enable	EXACT	same	952	READ	b30s-cal EXACT ms7200_drv_hdmi_rx.c:hdmi_rx_audio_output_enable
+ms7200_drv_hdmi_rx.c	48	B0:9049	-	-	_hdmi_reg_read	ms7200_drv_hdmi_rx.c:_hdmi_reg_read	EXACT	same	952	READ	b30s-cal EXACT ms7200_drv_hdmi_rx.c:_hdmi_reg_read
+ms7200_drv_hdmi_rx.c	49	B0:90C2	-	-	_hdmi_rx_controller_pixel_clk_config	ms7200_drv_hdmi_rx.c:_hdmi_rx_controller_pixel_clk_config	EXACT	same	952	READ	b30s-cal EXACT ms7200_drv_hdmi_rx.c:_hdmi_rx_controller_pixel_clk_config
+ms7200_drv_hdmi_rx.c	50	B0:9120	-	-	-	new	-	same	952	READ	vsb31s masked-exact B0:9F95 (ms7200_drv_hdmi_rx.c)
+ms7200_drv_hdmi_rx.c	51	B0:9128	-	-	-	new	-	same	952	READ	b30s BANK0 unplaced member (M5/M6)
+ms7200_drv_hdmi_rx.c	52	B0:9131	-	-	-	new	-	s-only	952	READ	vsb31s masked-exact B0:9F4A (ms7200_drv_hdmi_rx.c)
+ms7200_drv_hdmi_rx.c	53	B0:917D	-	-	hdmi_rx_video_fifo_reset	ms7200_drv_hdmi_rx.c:hdmi_rx_video_fifo_reset	EXACT	same	952	READ	b30s-cal EXACT ms7200_drv_hdmi_rx.c:hdmi_rx_video_fifo_reset
+ms7200_drv_hdmi_rx.c	54	B0:929C	-	-	_audio_fifo_interrupt_get_status	ms7200_drv_hdmi_rx.c:_audio_fifo_interrupt_get_status	EXACT	same	952	READ	b30s-cal EXACT ms7200_drv_hdmi_rx.c:_audio_fifo_interrupt_get_status
+ms7200_drv_hdmi_rx.c	55	B0:92CF	-	-	_hdmi_rx_pdec_interrupt_get_status	ms7200_drv_hdmi_rx.c:_hdmi_rx_pdec_interrupt_get_status	EXACT	modified	952	READ	b30s-cal EXACT ms7200_drv_hdmi_rx.c:_hdmi_rx_pdec_interrupt_get_status
+ms7200_drv_hdmi_rx.c	56	B0:9319	-	-	_audio_fifo_interrupt_get_status_ext	ms7200_drv_hdmi_rx.c:_audio_fifo_interrupt_get_status_ext	EXACT	same	952	READ	b30s-cal EXACT ms7200_drv_hdmi_rx.c:_audio_fifo_interrupt_get_status_ext
+ms7200_drv_hdmi_rx.c	57	B0:932A	-	-	_hdmi_rx_pdec_interrupt_get_status_ext	ms7200_drv_hdmi_rx.c:_hdmi_rx_pdec_interrupt_get_status_ext	EXACT	same	952	READ	b30s-cal EXACT ms7200_drv_hdmi_rx.c:_hdmi_rx_pdec_interrupt_get_status_ext
+ms7200_drv_hdmi_rx.c	58	B0:9353	-	-	_hdmi_rx_get_mdt_interrupt_status_ext	ms7200_drv_hdmi_rx.c:_hdmi_rx_get_mdt_interrupt_status_ext	EXACT	same	952	READ	b30s-cal EXACT ms7200_drv_hdmi_rx.c:_hdmi_rx_get_mdt_interrupt_status_ext
+ms7200_drv_hdmi_rx.c	59	B0:9386	-	-	hdmi_rx_controller_dvidet	ms7200_drv_hdmi_rx.c:hdmi_rx_controller_dvidet	EXACT	s-only	952	READ	b30s-cal EXACT ms7200_drv_hdmi_rx.c:hdmi_rx_controller_dvidet
+ms7200_drv_hdmi_rx.c	60	B0:938F	-	-	avi_it_content	ms7200_drv_hdmi_rx.c:avi_it_content	EXACT	same	952	READ	b30s-cal EXACT ms7200_drv_hdmi_rx.c:avi_it_content
+ms7200_drv_hdmi_rx.c	61	B0:93B2	-	-	_hdmi_rx_audio_config	ms7200_drv_hdmi_rx.c:_hdmi_rx_audio_config	EXACT	same	952	READ	b30s-cal EXACT ms7200_drv_hdmi_rx.c:_hdmi_rx_audio_config
+ms7200_drv_hdmi_rx.c	62	B0:94BD	-	-	-	new	-	same	952	READ	b30s BANK0 unplaced member (M5/M6)
+ms7200_drv_hdmi_rx.c	63	B0:95C2	-	-	hdmi_rx_audio_fifo_reset	ms7200_drv_hdmi_rx.c:hdmi_rx_audio_fifo_reset	EXACT	same	952	READ	b30s-cal EXACT ms7200_drv_hdmi_rx.c:hdmi_rx_audio_fifo_reset
+ms7200_drv_hdmi_rx.c	64	B0:95E7	-	-	-	new	-	s-only	952	READ	b30s BANK0 unplaced member (M5/M6)
+ms7200_drv_hdmi_rx.c	65	B0:95ED	-	-	_audio_clk_div_config	ms7200_drv_hdmi_rx.c:_audio_clk_div_config	EXACT	modified	952	READ	b30s-cal EXACT ms7200_drv_hdmi_rx.c:_audio_clk_div_config
+ms7200_drv_hdmi_rx.c	66	B0:97A3	-	-	errdet_read_enable	ms7200_drv_hdmi_rx.c:errdet_read_enable	EXACT	same	952	READ	b30s-cal EXACT ms7200_drv_hdmi_rx.c:errdet_read_enable
+ms7200_drv_hdmi_rx.c	67	B0:97DA	-	-	errdet_clr_swsel	ms7200_drv_hdmi_rx.c:errdet_clr_swsel	EXACT	same	952	READ	b30s-cal EXACT ms7200_drv_hdmi_rx.c:errdet_clr_swsel
+ms7200_drv_hdmi_rx.c	68	B0:97F8	-	-	hdmi_rx_controller_hpd_set	ms7200_drv_hdmi_rx.c:hdmi_rx_controller_hpd_set	EXACT	same	952	READ	b30s-cal EXACT ms7200_drv_hdmi_rx.c:hdmi_rx_controller_hpd_set
+ms7200_drv_hdmi_rx.c	69	B0:9816	-	-	hdmi_rx_controller_hpd_get	new	-	modified	952	READ	b30s hdmi_rx_controller_hpd_get
+ms7200_drv_hdmi_rx.c	70	B0:983A	-	-	_hdmi_rx_controller_hdcp_init	ms7200_drv_hdmi_rx.c:_hdmi_rx_controller_hdcp_init	EXACT	same	952	READ	b30s-cal EXACT ms7200_drv_hdmi_rx.c:_hdmi_rx_controller_hdcp_init
+ms7200_drv_hdmi_rx.c	71	B0:9963	-	-	pdec_get_vic	ms7200_drv_hdmi_rx.c:pdec_get_vic	EXACT	s-only	952	READ	b30s-cal EXACT ms7200_drv_hdmi_rx.c:pdec_get_vic
+ms7200_drv_hdmi_rx.c	72	B0:996A	-	-	pdec_get_clk_rpt	ms7200_drv_hdmi_rx.c:pdec_get_clk_rpt	EXACT	same	952	READ	b30s-cal EXACT ms7200_drv_hdmi_rx.c:pdec_get_clk_rpt
+ms7200_drv_hdmi_rx.c	73	B0:9979	-	-	pdec_get_aspect_ratio	ms7200_drv_hdmi_rx.c:pdec_get_aspect_ratio	EXACT	same	952	READ	b30s-cal EXACT ms7200_drv_hdmi_rx.c:pdec_get_aspect_ratio
+ms7200_drv_hdmi_rx.c	74	B0:9985	-	-	pdec_get_color_space	ms7200_drv_hdmi_rx.c:pdec_get_color_space	EXACT	same	952	READ	b30s-cal EXACT ms7200_drv_hdmi_rx.c:pdec_get_color_space
+ms7200_drv_hdmi_rx.c	75	B0:9991	-	-	hdmi_status_get_color_depth	ms7200_drv_hdmi_rx.c:hdmi_status_get_color_depth	EXACT	same	952	READ	b30s-cal EXACT ms7200_drv_hdmi_rx.c:hdmi_status_get_color_depth
+ms7200_drv_hdmi_rx.c	76	B0:99A6	-	-	pdec_get_colorimetry	ms7200_drv_hdmi_rx.c:pdec_get_colorimetry	EXACT	same	952	READ	b30s-cal EXACT ms7200_drv_hdmi_rx.c:pdec_get_colorimetry
+ms7200_drv_hdmi_rx.c	77	B0:99DA	-	-	pdec_get_video_format	ms7200_drv_hdmi_rx.c:pdec_get_video_format	EXACT	same	952	READ	b30s-cal EXACT ms7200_drv_hdmi_rx.c:pdec_get_video_format
+ms7200_drv_hdmi_rx.c	78	B0:99FD	-	-	pdec_get_4Kx2K_vic	ms7200_drv_hdmi_rx.c:pdec_get_4Kx2K_vic	EXACT	same	952	READ	b30s-cal EXACT ms7200_drv_hdmi_rx.c:pdec_get_4Kx2K_vic
+ms7200_drv_hdmi_rx.c	79	B0:9A2C	-	-	pdec_get_3D_structure	ms7200_drv_hdmi_rx.c:pdec_get_3D_structure	EXACT	same	952	READ	b30s-cal EXACT ms7200_drv_hdmi_rx.c:pdec_get_3D_structure
+ms7200_drv_hdmi_rx.c	80	B0:9A7A	-	-	_pdec_get_audio_sample_packet	ms7200_drv_hdmi_rx.c:_pdec_get_audio_sample_packet	EXACT	same	952	READ	b30s-cal EXACT ms7200_drv_hdmi_rx.c:_pdec_get_audio_sample_packet
+ms7200_drv_hdmi_rx.c	81	B0:9AB7	-	-	stream_start	hdmi_tx_ddc.c:stream_start	EXACT	same	952	READ	b30s-cal EXACT hdmi_tx_ddc.c:stream_start
+ms7200_drv_hdmi_rx.c	82	B0:9AF0	-	-	_mode_search	ms7200_drv_hdmi_rx.c:_mode_search	EXACT	modified	952	READ	b30s-cal EXACT ms7200_drv_hdmi_rx.c:_mode_search
+ms7200_drv_hdmi_rx.c	83	B0:9BE7	-	-	-	new	-	modified	952	READ	vsb31s exact B0:AFD4 (ms7200_drv_hdmi_rx.c)
+ms7200_drv_hdmi_rx.c	84	B0:9C2D	-	-	-	new	-	s-only	952	READ	b30s BANK0 unplaced member (M5/M6)
+ms7200_drv_hdmi_rx.c	85	B0:9C49	-	-	-	new	-	s-only	952	READ	vsb31s masked-exact B0:A7B2 (ms7200_drv_hdmi_rx.c)
+ms7200_drv_hdmi_rx.c	86	B0:9C85	-	-	-	new	-	s-only	952	READ	vsb31s masked-exact B0:A879 (ms7200_drv_hdmi_rx.c)
+ms7200_drv_hdmi_rx.c	87	B0:9957	-	-	hdmi_rx_get_audio_fifo_status	ms7200.c:hdmi_rx_get_audio_fifo_status	EXACT	same	952	READ	b30s-cal EXACT ms7200.c:hdmi_rx_get_audio_fifo_status
+ms7200.c	0	B0:9141	16	-	_hdmirx_init	ms7200.c:_hdmirx_init	EXACT	modified	952	READ	slot 16; b30s-cal EXACT ms7200.c:_hdmirx_init
+ms7200.c	1	B0:9935	17	-	_hdmirx_hdcp_init	ms7200.c:_hdmirx_hdcp_init	EXACT	same	952	READ	slot 17; b30s-cal EXACT ms7200.c:_hdmirx_hdcp_init
+ms7200.c	2	B0:91F0	18	-	_hdmirx_interrupt_get_and_clear	ms7200.c:_hdmirx_interrupt_get_and_clear	EXACT	same	952	READ	slot 18; b30s-cal EXACT ms7200.c:_hdmirx_interrupt_get_and_clear
+ms7200.c	3	B0:9752	19	-	src_detected	ms7200.c:src_detected	EXACT	same	952	READ	slot 19; b30s-cal EXACT ms7200.c:src_detected
+ms7200.c	4	B0:8C5A	20	B0:8C19	hdmirx_input_clk_get	new	-	slot-block	952	READ	slot 20 owner by b30s interbank slot table
+ms7200.c	5	B0:8B00	21	B0:88C7	_hdmirx_input_timing_get	new	-	slot-block	952	READ	slot 21 owner by b30s interbank slot table
+ms7200.c	6	B0:9BAB	22	B0:86A8	_hdmirx_input_infoframe_get	new	-	same	952	READ	slot 22 owner by b30s interbank slot table
+ms7200.c	7	B0:99FB	23	B0:9957	hdmirx_audio_fifo_status_get	new	-	same	952	READ	slot 23 owner by b30s interbank slot table
+ms7200.c	8	B0:971B	24	-	hdmirx_hpd_config	new	-	rewritten	952	READ	slot 24 owner by b30s interbank slot table
+ms7200.c	9	B0:9161	25	-	_hdmirx_video_config	ms7200.c:_hdmirx_video_config	EXACT	same	952	READ	slot 25; b30s-cal EXACT ms7200.c:_hdmirx_video_config
+ms7200.c	10	B0:918C	26	-	_link_reapply	ms7200.c:_link_reapply	EXACT	same	952	READ	slot 26; b30s-cal EXACT ms7200.c:_link_reapply
+ms7200.c	11	B0:94C6	27	-	hdmirx_audio_config	ms7200.c:hdmirx_audio_config	EXACT	modified	952	READ	slot 27; b30s-cal EXACT ms7200.c:hdmirx_audio_config
+ms7200.c	12	B0:9713	-	-	src_detect_bit	ms7200.c:src_detect_bit	EXACT	same	952	READ	b30s-cal EXACT ms7200.c:src_detect_bit
+ms7200.c	13	B0:9825	-	-	hdmi_rx_hdcp_encryption_enable	ms7200.c:hdmi_rx_hdcp_encryption_enable	EXACT	s-only	952	READ	b30s-cal EXACT ms7200.c:hdmi_rx_hdcp_encryption_enable
+ram_1e8c.c	0	B1:9AA1	-	-	_out_timing_apply	ram_1e8c.c:_out_timing_apply	EXACT	s-only	952	GUESS	b30s-cal EXACT ram_1e8c.c:_out_timing_apply
+video_out_timing.c	0	B1:9FF4	-	-	_saturation_apply	video_out_timing.c:_saturation_apply	EXACT	modified	952	GUESS	b30s-cal EXACT video_out_timing.c:_saturation_apply
+video_out_timing.c	1	B1:A03E	-	-	_hue_apply	video_out_timing.c:_hue_apply	EXACT	modified	952	GUESS	b30s-cal EXACT video_out_timing.c:_hue_apply
+video_out_timing.c	2	B1:A071	-	-	_brightness_apply	video_out_timing.c:_brightness_apply	EXACT	rewritten	952	GUESS	b30s-cal EXACT video_out_timing.c:_brightness_apply
+video_out_timing.c	3	B1:A0D4	-	-	_contrast_apply	video_out_timing.c:_contrast_apply	EXACT	modified	952	GUESS	b30s-cal EXACT video_out_timing.c:_contrast_apply
+hdmi_rx_eq.c	0	B1:8A26	-	-	f5ed_f5cf_enable	hdmi_rx_eq.c:f5ed_f5cf_enable	EXACT	same	952	GUESS	b30s-cal EXACT hdmi_rx_eq.c:f5ed_f5cf_enable
+hdmi_rx_eq.c	1	B1:C0BF	-	-	rx_eq_train	hdmi_rx_eq.c:rx_eq_train	EXACT	same	952	GUESS	b30s-cal EXACT hdmi_rx_eq.c:rx_eq_train
+hdmi_rx_eq.c	2	B1:C178	-	-	rx_reset_pulse	hdmi_rx_eq.c:rx_reset_pulse	EXACT	s-only	952	GUESS	b30s-cal EXACT hdmi_rx_eq.c:rx_reset_pulse
+hdmi_rx_eq.c	3	B1:C18A	-	-	reg_f5c0_bit0	hdmi_rx_eq.c:reg_f5c0_bit0	EXACT	s-only	952	GUESS	b30s-cal EXACT hdmi_rx_eq.c:reg_f5c0_bit0
+hdmi_rx_eq.c	4	B1:C197	-	-	source_scan	hdmi_rx_eq.c:source_scan	EXACT	rewritten	952	GUESS	b30s-cal EXACT hdmi_rx_eq.c:source_scan
+hdmi_rx_eq.c	5	B1:C201	-	-	rx_eq_defaults	hdmi_rx_eq.c:rx_eq_defaults	EXACT	same	952	GUESS	b30s-cal EXACT hdmi_rx_eq.c:rx_eq_defaults
+hdmi_rx_eq.c	6	B1:C23D	-	-	_rx_eq_set	hdmi_rx_eq.c:_rx_eq_set	EXACT	same	952	GUESS	b30s-cal EXACT hdmi_rx_eq.c:_rx_eq_set
+hdmi_rx_eq.c	7	B1:C259	-	-	f5e0_probe	hdmi_rx_eq.c:f5e0_probe	EXACT	same	952	GUESS	b30s-cal EXACT hdmi_rx_eq.c:f5e0_probe
+hdmi_rx_eq.c	8	B1:C291	-	-	_hdmi_rx_setup	hdmi_rx_eq.c:_hdmi_rx_setup	EXACT	same	952	GUESS	b30s-cal EXACT hdmi_rx_eq.c:_hdmi_rx_setup
+mjpeg_encoder.c	0	B1:A15C	-	-	mjpeg_encoder_setup	new	-	s-only	952	GUESS	vsb31s structural-strong B1:C230 (mjpeg_encoder.c)
+mjpeg_encoder.c	1	B1:A164	-	-	_mjpeg_encoder_init	mjpeg_encoder.c:_mjpeg_encoder_init	EXACT	same	952	GUESS	b30s _mjpeg_encoder_init
+mjpeg_encoder.c	2	B1:A764	-	-	mjpeg_head_clear	mjpeg_encoder.c:mjpeg_head_clear	EXACT	modified	952	GUESS	b30s-cal EXACT mjpeg_encoder.c:mjpeg_head_clear
+mjpeg_encoder.c	3	B1:C46D	-	-	_mjpeg_slice_config	mjpeg_encoder.c:_mjpeg_slice_config	EXACT	s-only	952	GUESS	b30s-cal EXACT mjpeg_encoder.c:_mjpeg_slice_config
+new_b1ab12.c	0	B1:BE0D	28	-	_audio_in_rate_set	new_b1ab12.c:_audio_in_rate_set	EXACT	rewritten	952	GUESS	slot 28; b30s-cal EXACT new_b1ab12.c:_audio_in_rate_set
+new_b1ab12.c	1	B1:8721	29	-	audio_mute_set	new_b1ab12.c:audio_mute_set	EXACT	same	952	GUESS	slot 29; b30s-cal EXACT new_b1ab12.c:audio_mute_set
+new_b1ab12.c	2	B1:BF57	30	-	audio_mute_clear	new_b1ab12.c:audio_mute_clear	EXACT	same	952	GUESS	slot 30; b30s-cal EXACT new_b1ab12.c:audio_mute_clear
+new_b1ab12.c	3	B1:BF61	31	-	audio_mute_get	new_b1ab12.c:audio_mute_get	EXACT	same	952	GUESS	slot 31; b30s-cal EXACT new_b1ab12.c:audio_mute_get
+new_b1ab12.c	4	B1:BF12	32	-	_audio_in_enable	new_b1ab12.c:_audio_in_enable	EXACT	rewritten	952	GUESS	slot 32; b30s-cal EXACT new_b1ab12.c:_audio_in_enable
+new_b1ab12.c	5	B1:BF2A	33	-	_audio_in_format_set	new_b1ab12.c:_audio_in_format_set	EXACT	s-only	952	GUESS	slot 33; b30s-cal EXACT new_b1ab12.c:_audio_in_format_set
+new_b1ab12.c	6	B1:A839	-	-	sharpness_set	new_b1ab12.c:sharpness_set	EXACT	s-only	952	GUESS	b30s-cal EXACT new_b1ab12.c:sharpness_set
+paged_word_window.c	0	B1:C3BB	34	-	_winWordRead	paged_word_window.c:_winWordRead	EXACT	same	952	GUESS	slot 34; b30s-cal EXACT paged_word_window.c:_winWordRead
+paged_word_window.c	1	B1:B74E	35	-	_winWordWrite	paged_word_window.c:_winWordWrite	EXACT	same	952	GUESS	slot 35; b30s-cal EXACT paged_word_window.c:_winWordWrite
+paged_word_window.c	2	B1:B7D2	-	-	_win_page_set	paged_word_window.c:_win_page_set	EXACT	s-only	952	GUESS	b30s-cal EXACT paged_word_window.c:_win_page_set
+lut_pad_spi_init_b1.c	0	B1:C5DF	36	-	spi_flash_size_bytes	lut_pad_spi_init_b1.c:spi_flash_size_bytes	EXACT	same	952	GUESS	slot 36; b30s-cal EXACT lut_pad_spi_init_b1.c:spi_flash_size_bytes
+lut_pad_spi_init_b1.c	1	B1:BD3B	-	-	spi_flash_init_api	lut_pad_spi_init_b1.c:spi_flash_init_api	WEAK	s-only	952	GUESS	b30s-cal WEAK lut_pad_spi_init_b1.c:spi_flash_init_api
+lut_pad_spi_init_b1.c	2	B1:C442	-	-	_lut128_load	lut_pad_spi_init_b1.c:_lut128_load	EXACT	modified	952	GUESS	b30s-cal EXACT lut_pad_spi_init_b1.c:_lut128_load
+spi_master.c	0	B1:AA7E	-	-	-	new	-	modified	952	GUESS	vsb31s structural-strong B1:B4F7 (spi_master.c)
+spi_master.c	1	B1:AA82	-	-	_spi_flash_exchange	spi_master.c:_spi_flash_exchange	EXACT	same	952	GUESS	b30s-cal EXACT spi_master.c:_spi_flash_exchange
+spi_master.c	2	B1:AB5A	-	-	_spi_flash_read	spi_master.c:_spi_flash_read	EXACT	same	952	GUESS	b30s-cal EXACT spi_master.c:_spi_flash_read
+spi_master.c	3	B1:C4EE	-	-	spi_read_byte	spi_master.c:spi_read_byte	EXACT	same	952	GUESS	b30s-cal EXACT spi_master.c:spi_read_byte
+spi_master.c	4	B1:C4FB	-	-	_spi_xfer_byte	spi_master.c:_spi_xfer_byte	EXACT	same	952	GUESS	b30s-cal EXACT spi_master.c:_spi_xfer_byte
+spi_master.c	5	B1:C505	-	-	_spi_flash_stream	spi_master.c:_spi_flash_stream	EXACT	same	952	GUESS	b30s-cal EXACT spi_master.c:_spi_flash_stream
+spi_nor_flash.c	0	B1:AD60	37	-	_flash_erase_sector_checked	spi_nor_flash.c:_flash_erase_sector_checked	EXACT	same	952	GUESS	slot 37; b30s-cal EXACT spi_nor_flash.c:_flash_erase_sector_checked
+spi_nor_flash.c	1	B1:AC71	38	-	_flash_erase_block_checked	spi_nor_flash.c:_flash_erase_block_checked	EXACT	same	952	GUESS	slot 38; b30s-cal EXACT spi_nor_flash.c:_flash_erase_block_checked
+spi_nor_flash.c	2	B1:AD14	39	-	flash_erase_chip_checked	spi_nor_flash.c:flash_erase_chip_checked	EXACT	same	952	GUESS	slot 39; b30s-cal EXACT spi_nor_flash.c:flash_erase_chip_checked
+spi_nor_flash.c	3	B1:BC45	40	-	_spi_read	spi_nor_flash.c:_spi_read	EXACT	same	952	GUESS	slot 40; b30s-cal EXACT spi_nor_flash.c:_spi_read
+spi_nor_flash.c	4	B1:BC75	41	-	_flash_write	spi_nor_flash.c:_flash_write	EXACT	same	952	GUESS	slot 41; b30s-cal EXACT spi_nor_flash.c:_flash_write
+spi_nor_flash.c	5	B1:C5B6	42	-	_flash_read_if_any	spi_nor_flash.c:_flash_read_if_any	EXACT	same	952	GUESS	slot 42; b30s-cal EXACT spi_nor_flash.c:_flash_read_if_any
+spi_nor_flash.c	6	B1:AC15	-	-	_flash_read	spi_nor_flash.c:_flash_read	EXACT	same	952	GUESS	b30s-cal EXACT spi_nor_flash.c:_flash_read
+spi_nor_flash.c	7	B1:ACF6	-	-	flash_write_enable	spi_nor_flash.c:flash_write_enable	EXACT	same	952	GUESS	b30s-cal EXACT spi_nor_flash.c:flash_write_enable
+spi_nor_flash.c	8	B1:ADB9	-	-	_flash_page_program	spi_nor_flash.c:_flash_page_program	EXACT	same	952	GUESS	b30s-cal EXACT spi_nor_flash.c:_flash_page_program
+spi_nor_flash.c	9	B1:AE27	-	-	-	new	-	rewritten	952	GUESS	vsb31s none B1:B67D (spi_nor_flash.c)
+spi_nor_flash.c	10	B1:AE4A	-	-	flash_cs_release	spi_nor_flash.c:flash_cs_release	EXACT	same	952	GUESS	b30s-cal EXACT spi_nor_flash.c:flash_cs_release
+spi_nor_flash.c	11	B1:AE4D	-	-	_flash_erase_block	spi_nor_flash.c:_flash_erase_block	EXACT	same	952	GUESS	b30s-cal EXACT spi_nor_flash.c:_flash_erase_block
+spi_nor_flash.c	12	B1:AE7C	-	-	spi_cs_low	spi_nor_flash.c:spi_cs_low	EXACT	s-only	952	GUESS	b30s-cal EXACT spi_nor_flash.c:spi_cs_low
+spi_nor_flash.c	13	B1:AE7F	-	-	_flash_erase_chip	spi_nor_flash.c:_flash_erase_chip	EXACT	same	952	GUESS	b30s-cal EXACT spi_nor_flash.c:_flash_erase_chip
+spi_nor_flash.c	14	B1:AEB3	-	-	_flash_read_status	spi_nor_flash.c:_flash_read_status	EXACT	same	952	GUESS	b30s-cal EXACT spi_nor_flash.c:_flash_read_status
+spi_nor_flash.c	15	B1:AEF7	-	-	_flash_erase_sector	spi_nor_flash.c:_flash_erase_sector	EXACT	rewritten	952	GUESS	b30s-cal EXACT spi_nor_flash.c:_flash_erase_sector
+spi_nor_flash.c	16	B1:AF19	-	-	spi_flash_read_id	spi_nor_flash.c:spi_flash_read_id	EXACT	same	952	GUESS	b30s-cal EXACT spi_nor_flash.c:spi_flash_read_id
+spi_nor_flash.c	17	B1:AF77	-	-	-	new	-	s-only	952	GUESS	vsb31s exact B1:B7D8 (spi_nor_flash.c)
+spi_nor_flash.c	18	B1:AF7B	-	-	-	new	-	s-only	952	GUESS	vsb31s masked-exact B1:B7DC (spi_nor_flash.c)
+spi_nor_flash.c	19	B1:C559	-	-	_flash_read_to_usbram	spi_nor_flash.c:_flash_read_to_usbram	EXACT	same	952	GUESS	b30s-cal EXACT spi_nor_flash.c:_flash_read_to_usbram
+pixel_clock_pll.c	0	B1:B730	43	-	_cpu_clock_set	pixel_clock_pll.c:_cpu_clock_set	EXACT	rewritten	952	GUESS	slot 43; b30s-cal EXACT pixel_clock_pll.c:_cpu_clock_set
+pixel_clock_pll.c	1	B1:9C18	-	-	_pixel_pll_program	pixel_clock_pll.c:_pixel_pll_program	EXACT	rewritten	952	GUESS	b30s-cal EXACT pixel_clock_pll.c:_pixel_pll_program
+pixel_clock_pll.c	2	B1:9DAC	-	-	_fracpll_enable	pixel_clock_pll.c:_fracpll_enable	EXACT	rewritten	952	GUESS	b30s-cal EXACT pixel_clock_pll.c:_fracpll_enable
+pixel_clock_pll.c	3	B1:9E16	-	-	_fracpll_band_set	pixel_clock_pll.c:_fracpll_band_set	EXACT	modified	952	GUESS	b30s-cal EXACT pixel_clock_pll.c:_fracpll_band_set
+pixel_clock_pll.c	4	B1:9EA2	-	-	_pll_fixed_program	pixel_clock_pll.c:_pll_fixed_program	EXACT	s-only	952	GUESS	b30s-cal EXACT pixel_clock_pll.c:_pll_fixed_program
+pixel_clock_pll.c	5	B1:A847	-	-	pixclk_wait_ready	pixel_clock_pll.c:pixclk_wait_ready	EXACT	modified	952	GUESS	b30s-cal EXACT pixel_clock_pll.c:pixclk_wait_ready
+hdmi_input.c	0	B1:8790	44	-	_hdmi_input_start	new	-	s-only	952	GUESS	slot 44 owner by b30s interbank slot table
+hdmi_input.c	1	B1:BE6D	45	-	_audio_path_apply	new	-	rewritten	952	GUESS	slot 45 owner by b30s interbank slot table
+hdmi_input.c	2	B1:B7F1	46	-	_usb_desc_stage	new	-	modified	952	GUESS	slot 46 owner by b30s interbank slot table
+hdmi_input.c	3	B1:C651	47	C:0016	intr_resume	hdmi_input.c:intr_resume	WEAK	s-only	952	GUESS	slot 47; b30s-cal WEAK hdmi_input.c:intr_resume
+hdmi_input.c	4	B1:C083	48	-	video_output_halt	new	-	rewritten	952	GUESS	slot 48 owner by b30s interbank slot table
+hdmi_input.c	5	B1:A6CC	49	-	video_output_resume	new	-	rewritten	952	GUESS	slot 49 owner by b30s interbank slot table
+hdmi_input.c	6	B1:C654	50	B1:8721	hook_state_off	hdmi_input.c:hook_state_off	WEAK	s-only	952	GUESS	slot 50; b30s-cal WEAK hdmi_input.c:hook_state_off
+hdmi_input.c	7	B1:BF5F	51	B1:BF57	hook_flag_on	hdmi_input.c:hook_flag_on	WEAK	same	952	GUESS	slot 51; b30s-cal WEAK hdmi_input.c:hook_flag_on
+hdmi_input.c	8	B1:96C3	52	-	frame_rate_apply	new	-	s-only	952	GUESS	slot 52 owner by b30s interbank slot table
+hdmi_input.c	9	B1:A999	53	-	_hdcp_keys_set	new	-	rewritten	952	GUESS	slot 53 owner by b30s interbank slot table
+hdmi_input.c	10	B1:C686	54	-	_edid_install	new	-	same	952	GUESS	slot 54 owner by b30s interbank slot table
+hdmi_input.c	11	B1:810F	55	-	pixclk_monitor	new	-	modified	952	GUESS	slot 55 owner by b30s interbank slot table
+hdmi_input.c	12	B1:8279	56	-	input_state_task	new	-	rewritten	952	GUESS	slot 56 owner by b30s interbank slot table
+hdmi_input.c	13	B1:8237	-	-	-	new	-	s-only	952	GUESS	b30s BANK1 unplaced member (M5/M6)
+hdmi_input.c	14	B1:86ED	-	-	video_mute_set	hdmi_input.c:video_mute_set	EXACT	s-only	952	GUESS	b30s-cal EXACT hdmi_input.c:video_mute_set
+hdmi_input.c	15	B1:8733	-	-	video_path_reapply	new	-	rewritten	952	GUESS	b30s video_path_reapply
+hdmi_input.c	16	B1:8834	-	-	win_path_bypass_init	hdmi_input.c:win_path_bypass_init	EXACT	s-only	952	GUESS	b30s-cal EXACT hdmi_input.c:win_path_bypass_init
+hdmi_input.c	17	B1:8843	-	-	f660_bit0_apply	hdmi_input.c:f660_bit0_apply	EXACT	s-only	952	GUESS	b30s-cal EXACT hdmi_input.c:f660_bit0_apply
+hdmi_input.c	18	B1:884C	-	-	win_b7_set	hdmi_input.c:win_b7_set	EXACT	s-only	952	GUESS	b30s-cal EXACT hdmi_input.c:win_b7_set
+hdmi_input.c	19	B1:885B	-	-	win_en_set	hdmi_input.c:win_en_set	EXACT	s-only	952	GUESS	b30s-cal EXACT hdmi_input.c:win_en_set
+hdmi_input.c	20	B1:8879	-	-	win_path_nv12_init	hdmi_input.c:win_path_nv12_init	CONST	s-only	952	GUESS	b30s-cal CONST hdmi_input.c:win_path_nv12_init
+hdmi_input.c	21	B1:89C3	-	-	-	new	-	s-only	952	GUESS	vsb31s structural-weak B1:99A4 (hdmi_input.c)
+hdmi_input.c	22	B1:89CC	-	-	win_interlace_set	hdmi_input.c:win_interlace_set	EXACT	s-only	952	GUESS	b30s-cal EXACT hdmi_input.c:win_interlace_set
+hdmi_input.c	23	B1:89F0	-	-	L?0106	new	-	same	952	GUESS	b30s BANK1 unplaced member (M5/M6)
+hdmi_input.c	24	B1:89F8	-	-	win_pll2_rearm	new	-	s-only	952	GUESS	vsb31s structural-strong B1:9A92 (hdmi_input.c)
+hdmi_input.c	25	B1:8A50	-	-	win_path_direct_mjpeg_init	hdmi_input.c:win_path_direct_mjpeg_init	EXACT	s-only	952	GUESS	b30s-cal EXACT hdmi_input.c:win_path_direct_mjpeg_init
+hdmi_input.c	26	B1:8C49	-	-	hdmi_rx_front_init	hdmi_input.c:hdmi_rx_front_init	EXACT	s-only	952	GUESS	b30s-cal EXACT hdmi_input.c:hdmi_rx_front_init
+hdmi_input.c	27	B1:8CF7	-	-	-	new	-	s-only	952	GUESS	vsb31s masked-exact B1:99FB (hdmi_input.c)
+hdmi_input.c	28	B1:8D84	-	-	win_path_slow_init	hdmi_input.c:win_path_slow_init	EXACT	s-only	952	GUESS	b30s-cal EXACT hdmi_input.c:win_path_slow_init
+hdmi_input.c	29	B1:8E09	-	-	win_path_scaler_init	hdmi_input.c:win_path_scaler_init	EXACT	s-only	952	GUESS	b30s-cal EXACT hdmi_input.c:win_path_scaler_init
+hdmi_input.c	30	B1:8EA4	-	-	-	new	-	s-only	952	GUESS	vsb31s masked-exact B1:CBDD (hdmi_input.c)
+hdmi_input.c	31	B1:8EC7	-	-	_frame_rate_mode	hdmi_input.c:_frame_rate_mode	EXACT	s-only	952	GUESS	b30s-cal EXACT hdmi_input.c:_frame_rate_mode
+hdmi_input.c	32	B1:8F81	-	-	scaler_window_apply	new	-	rewritten	952	GUESS	vsb31s structural-strong B1:9C8A (hdmi_input.c)
+hdmi_input.c	33	B1:91AD	-	-	otg_update_wait	hdmi_input.c:otg_update_wait	EXACT	modified	952	GUESS	b30s-cal EXACT hdmi_input.c:otg_update_wait
+hdmi_input.c	34	B1:91DD	-	-	_video_path_select	new	-	s-only	952	GUESS	vsb31s structural-strong B1:9F0A (hdmi_input.c)
+hdmi_input.c	35	B1:9594	-	-	-	new	-	modified	952	GUESS	vsb31s exact B1:82BE (hdmi_input.c)
+hdmi_input.c	36	B1:95A9	-	-	_timing_differs	hdmi_input.c:_timing_differs	EXACT	same	952	GUESS	b30s-cal EXACT hdmi_input.c:_timing_differs
+hdmi_input.c	37	B1:9F4B	-	-	-	new	-	modified	952	GUESS	b30s BANK1 unplaced member (M5/M6)
+hdmi_input.c	38	B1:A037	-	-	-	new	-	s-only	952	GUESS	vsb31s masked-exact B1:C8AA (hdmi_input.c)
+hdmi_input.c	39	B1:A139	-	-	_video_brightness_set	new	-	s-only	952	GUESS	b30s _video_brightness_set
+hdmi_input.c	40	B1:A13B	-	-	_video_contrast_set	new	-	s-only	952	GUESS	b30s _video_contrast_set
+hdmi_input.c	41	B1:A13D	-	-	_video_hue_set	new	-	s-only	952	GUESS	b30s _video_hue_set
+hdmi_input.c	42	B1:A543	-	-	-	new	-	s-only	952	GUESS	b30s BANK1 unplaced member (M5/M6)
+hdmi_input.c	43	B1:A544	-	-	-	new	-	s-only	952	GUESS	b30s BANK1 unplaced member (M5/M6)
+hdmi_input.c	44	B1:A54C	-	-	-	new	-	s-only	952	GUESS	vsb31s exact B1:C658 (hdmi_input.c)
+hdmi_input.c	45	B1:A550	-	-	-	new	-	s-only	952	GUESS	vsb31s exact B1:C65C (hdmi_input.c)
+hdmi_input.c	46	B1:A554	-	-	-	new	-	s-only	952	GUESS	vsb31s exact B1:C660 (hdmi_input.c)
+hdmi_input.c	47	B1:A558	-	-	-	new	-	s-only	952	GUESS	vsb31s exact B1:C664 (hdmi_input.c)
+hdmi_input.c	48	B1:A55C	-	-	-	new	-	s-only	952	GUESS	vsb31s masked-exact B1:C668 (hdmi_input.c)
+hdmi_input.c	49	B1:A565	-	-	-	new	-	s-only	952	GUESS	vsb31s masked-exact B1:C671 (hdmi_input.c)
+hdmi_input.c	50	B1:A571	-	-	-	new	-	s-only	952	GUESS	vsb31s exact B1:C67D (hdmi_input.c)
+hdmi_input.c	51	B1:A575	-	-	-	new	-	s-only	952	GUESS	vsb31s exact B1:C681 (hdmi_input.c)
+hdmi_input.c	52	B1:A579	-	-	-	new	-	s-only	952	GUESS	vsb31s exact B1:C685 (hdmi_input.c)
+hdmi_input.c	53	B1:A57D	-	-	-	new	-	s-only	952	GUESS	vsb31s exact B1:C689 (hdmi_input.c)
+hdmi_input.c	54	B1:A581	-	-	-	new	-	s-only	952	GUESS	b30s BANK1 unplaced member (M5/M6)
+hdmi_input.c	55	B1:A589	-	-	-	new	-	s-only	952	GUESS	vsb31s structural-weak B1:C6B6 (hdmi_input.c)
+hdmi_input.c	56	B1:A596	-	-	-	new	-	s-only	952	GUESS	b30s BANK1 unplaced member (M5/M6)
+hdmi_input.c	57	B1:A59F	-	-	-	new	-	s-only	952	GUESS	b30s BANK1 unplaced member (M5/M6)
+hdmi_input.c	58	B1:A5AF	-	-	-	new	-	s-only	952	GUESS	vsb31s masked-exact B1:C6CD (hdmi_input.c)
+hdmi_input.c	59	B1:A5B3	-	-	-	new	-	s-only	952	GUESS	vsb31s structural-weak B1:C6D1 (hdmi_input.c)
+hdmi_input.c	60	B1:A5C4	-	-	-	new	-	s-only	952	GUESS	b30s BANK1 unplaced member (M5/M6)
+hdmi_input.c	61	B1:A5CD	-	-	-	new	-	s-only	952	GUESS	vsb31s structural-weak B1:C6E1 (hdmi_input.c)
+hdmi_input.c	62	B1:A5E0	-	-	-	new	-	s-only	952	GUESS	vsb31s masked-exact B1:C7AE (hdmi_input.c)
+hdmi_input.c	63	B1:A5E9	-	-	capture_release	new	-	rewritten	952	GUESS	vsb31s structural-strong B1:C182 (hdmi_input.c)
+hdmi_input.c	64	B1:A69D	-	-	-	new	-	s-only	952	GUESS	b30s BANK1 unplaced member (M5/M6)
+hdmi_input.c	65	B1:A6B4	-	-	-	new	-	s-only	952	GUESS	b30s BANK1 unplaced member (M5/M6)
+hdmi_input.c	66	B1:A6C2	-	-	-	new	-	s-only	952	GUESS	b30s BANK1 unplaced member (M5/M6)
+hdmi_input.c	67	B1:A6EE	-	-	-	new	-	s-only	952	GUESS	b30s BANK1 unplaced member (M5/M6)
+hdmi_input.c	68	B1:A6FC	-	-	-	new	-	s-only	952	GUESS	b30s BANK1 unplaced member (M5/M6)
+hdmi_input.c	69	B1:A70A	-	-	-	new	-	s-only	952	GUESS	b30s BANK1 unplaced member (M5/M6)
+hdmi_input.c	70	B1:A784	-	-	hpd_poll	new	-	s-only	952	GUESS	b30s hpd_poll (replaces edid_task)
+hdmi_input.c	71	B1:A7B5	-	-	_win_in_stride_set	hdmi_input.c:_win_in_stride_set	EXACT	s-only	952	GUESS	b30s-cal EXACT hdmi_input.c:_win_in_stride_set
+hdmi_input.c	72	B1:A7F4	-	-	-	new	-	s-only	952	GUESS	b30s BANK1 unplaced member (M5/M6)
+hdmi_input.c	73	B1:A823	-	-	rx_interlace_set	hdmi_input.c:rx_interlace_set	EXACT	modified	952	GUESS	b30s rx_interlace_set
+hdmi_input.c	74	B1:A82B	-	-	fc85_bit1_apply	hdmi_input.c:fc85_bit1_apply	EXACT	same	952	GUESS	b30s fc85_bit1_apply
+hdmi_input.c	75	B1:A8D3	-	-	bandwidth_high_check	new	-	s-only	952	GUESS	vsb31s structural-strong B1:D6FD (hdmi_input.c)
+hdmi_input.c	76	B1:AA07	-	-	_input_colour_format_apply	hdmi_input.c:_input_colour_format_apply	EXACT	s-only	952	GUESS	b30s-cal EXACT hdmi_input.c:_input_colour_format_apply
+hdmi_input.c	77	B1:AA70	-	-	-	new	-	s-only	952	GUESS	b30s BANK1 unplaced member (M5/M6)
+hdmi_input.c	78	B1:ADA0	-	-	L?0072	new	-	rewritten	952	GUESS	b30s BANK1 unplaced member (M5/M6)
+hdmi_input.c	79	B1:AE46	-	-	-	new	-	s-only	952	GUESS	b30s BANK1 unplaced member (M5/M6)
+hdmi_input.c	80	B1:B02D	-	-	_scaler_ratio_set	hdmi_input.c:_scaler_ratio_set	EXACT	s-only	952	GUESS	b30s-cal EXACT hdmi_input.c:_scaler_ratio_set
+hdmi_input.c	81	B1:B17F	-	-	s2_h_scale_enable	hdmi_input.c:s2_h_scale_enable	EXACT	s-only	952	GUESS	b30s-cal EXACT hdmi_input.c:s2_h_scale_enable
+hdmi_input.c	82	B1:B19C	-	-	direct_mjpeg_vtotal_adjust	new	-	s-only	952	GUESS	vsb31s structural-strong B1:A9C2 (hdmi_input.c)
+hdmi_input.c	83	B1:B2DA	-	-	_f664_set	hdmi_input.c:_f664_set	EXACT	same	952	GUESS	b30s _f664_set
+hdmi_input.c	84	B1:B2FE	-	-	_s2_in_size_set	hdmi_input.c:_s2_in_size_set	EXACT	s-only	952	GUESS	b30s-cal EXACT hdmi_input.c:_s2_in_size_set
+hdmi_input.c	85	B1:B323	-	-	_s2_out_size_set	hdmi_input.c:_s2_out_size_set	EXACT	s-only	952	GUESS	b30s-cal EXACT hdmi_input.c:_s2_out_size_set
+hdmi_input.c	86	B1:B348	-	-	_s2_scale_ratio_set	hdmi_input.c:_s2_scale_ratio_set	EXACT	rewritten	952	GUESS	b30s-cal EXACT hdmi_input.c:_s2_scale_ratio_set
+hdmi_input.c	87	B1:B396	-	-	_scaler_set_size	hdmi_input.c:_scaler_set_size	EXACT	rewritten	952	GUESS	b30s-cal EXACT hdmi_input.c:_scaler_set_size
+hdmi_input.c	88	B1:B416	-	-	_scaler_decim_set	hdmi_input.c:_scaler_decim_set	EXACT	same	952	GUESS	b30s _scaler_decim_set
+hdmi_input.c	89	B1:B54D	-	-	scaler_differ_check	new	-	s-only	952	GUESS	vsb31s structural-strong B1:D7CD (hdmi_input.c)
+hdmi_input.c	90	B1:B5F6	-	-	s2_defaults	hdmi_input.c:s2_defaults	EXACT	rewritten	952	GUESS	b30s-cal EXACT hdmi_input.c:s2_defaults
+hdmi_input.c	91	B1:B608	-	-	s2_v_scale_enable	hdmi_input.c:s2_v_scale_enable	EXACT	s-only	952	GUESS	b30s-cal EXACT hdmi_input.c:s2_v_scale_enable
+hdmi_input.c	92	B1:B618	-	-	scaler_picture_defaults	new	-	s-only	952	GUESS	vsb31s masked-exact B1:BD55 (hdmi_input.c)
+hdmi_input.c	93	B1:B61D	-	-	_scaler_picture_init	hdmi_input.c:_scaler_picture_init	EXACT	same	952	GUESS	b30s _scaler_picture_init
+hdmi_input.c	94	B1:B62B	-	-	_fcba_low_set	hdmi_input.c:_fcba_low_set	EXACT	same	952	GUESS	b30s _fcba_low_set
+hdmi_input.c	95	B1:B644	-	-	picture_proc_defaults	hdmi_input.c:picture_proc_defaults	EXACT	s-only	952	GUESS	b30s-cal EXACT hdmi_input.c:picture_proc_defaults
+hdmi_input.c	96	B1:B658	-	-	chroma_stage4_enable	hdmi_input.c:chroma_stage4_enable	EXACT	s-only	952	GUESS	b30s-cal EXACT hdmi_input.c:chroma_stage4_enable
+hdmi_input.c	97	B1:B668	-	-	video_chroma_stage4_enable	new	-	s-only	952	GUESS	b30s video_chroma_stage4_enable
+hdmi_input.c	98	B1:B67F	-	-	out_fmt_bit2_set	hdmi_input.c:out_fmt_bit2_set	EXACT	modified	952	GUESS	b30s-cal EXACT hdmi_input.c:out_fmt_bit2_set
+hdmi_input.c	99	B1:B68D	-	-	out_fmt_bit1_clear	hdmi_input.c:out_fmt_bit1_clear	EXACT	modified	952	GUESS	b30s-cal EXACT hdmi_input.c:out_fmt_bit1_clear
+hdmi_input.c	100	B1:B69D	-	-	luma_stage0_enable	hdmi_input.c:luma_stage0_enable	EXACT	s-only	952	GUESS	b30s-cal EXACT hdmi_input.c:luma_stage0_enable
+hdmi_input.c	101	B1:B6AD	-	-	video_luma_stage0_enable	new	-	s-only	952	GUESS	b30s video_luma_stage0_enable
+hdmi_input.c	102	B1:B6B3	-	-	luma_stage4_enable	hdmi_input.c:luma_stage4_enable	EXACT	s-only	952	GUESS	b30s-cal EXACT hdmi_input.c:luma_stage4_enable
+hdmi_input.c	103	B1:B6C3	-	-	video_luma_stage4_enable	new	-	s-only	952	GUESS	b30s video_luma_stage4_enable
+hdmi_input.c	104	B1:B6C9	-	-	chroma_stage0_enable	hdmi_input.c:chroma_stage0_enable	EXACT	s-only	952	GUESS	b30s-cal EXACT hdmi_input.c:chroma_stage0_enable
+hdmi_input.c	105	B1:B6D9	-	-	video_chroma_stage0_enable	new	-	s-only	952	GUESS	b30s video_chroma_stage0_enable
+hdmi_input.c	106	B1:B6DF	-	-	_s2_sizes_mode_set	hdmi_input.c:_s2_sizes_mode_set	EXACT	s-only	952	GUESS	b30s-cal EXACT hdmi_input.c:_s2_sizes_mode_set
+hdmi_input.c	107	B1:BABB	-	-	_ram_block_digits	hdmi_input.c:_ram_block_digits	EXACT	same	952	GUESS	b30s-cal EXACT hdmi_input.c:_ram_block_digits
+hdmi_input.c	108	B1:BB8E	-	-	L?0548	new	-	same	952	GUESS	b30s BANK1 unplaced member (M5/M6)
+hdmi_input.c	109	B1:BB97	-	-	-	new	-	s-only	952	GUESS	vsb31s masked-exact B1:B22D (hdmi_input.c)
+hdmi_input.c	110	B1:BB9B	-	-	-	new	-	rewritten	952	GUESS	vsb31s masked-exact B1:B231 (hdmi_input.c)
+hdmi_input.c	111	B1:BD48	-	-	_win_out_stride_set	hdmi_input.c:_win_out_stride_set	EXACT	s-only	952	GUESS	b30s-cal EXACT hdmi_input.c:_win_out_stride_set
+hdmi_input.c	112	B1:BDE2	-	-	_otg_htotal_set	hdmi_input.c:_otg_htotal_set	EXACT	s-only	952	GUESS	b30s-cal EXACT hdmi_input.c:_otg_htotal_set
+hdmi_input.c	113	B1:BDEB	-	-	_otg_vtotal_set	hdmi_input.c:_otg_vtotal_set	EXACT	s-only	952	GUESS	b30s-cal EXACT hdmi_input.c:_otg_vtotal_set
+hdmi_input.c	114	B1:BDF4	-	-	audio_f025_init	hdmi_input.c:audio_f025_init	EXACT	s-only	952	GUESS	b30s-cal EXACT hdmi_input.c:audio_f025_init
+hdmi_input.c	115	B1:BE94	-	-	audio_clk_block_init	hdmi_input.c:audio_clk_block_init	EXACT	rewritten	952	GUESS	b30s-cal EXACT hdmi_input.c:audio_clk_block_init
+hdmi_input.c	116	B1:BF6D	-	-	_out_format_set	hdmi_input.c:_out_format_set	EXACT	rewritten	952	GUESS	b30s-cal EXACT hdmi_input.c:_out_format_set
+hdmi_input.c	117	B1:BFCE	-	-	_out_f637_low_set	hdmi_input.c:_out_f637_low_set	EXACT	s-only	952	GUESS	b30s-cal EXACT hdmi_input.c:_out_f637_low_set
+hdmi_input.c	118	B1:BFD9	-	-	_out_format_apply	hdmi_input.c:_out_format_apply	EXACT	rewritten	952	GUESS	b30s-cal EXACT hdmi_input.c:_out_format_apply
+hdmi_input.c	119	B1:C017	-	-	_otg_hsync_set	hdmi_input.c:_otg_hsync_set	EXACT	s-only	952	GUESS	b30s-cal EXACT hdmi_input.c:_otg_hsync_set
+hdmi_input.c	120	B1:C020	-	-	_otg_vsync_set	hdmi_input.c:_otg_vsync_set	EXACT	s-only	952	GUESS	b30s-cal EXACT hdmi_input.c:_otg_vsync_set
+hdmi_input.c	121	B1:C029	-	-	_otg_win2_hstart_set	hdmi_input.c:_otg_win2_hstart_set	EXACT	s-only	952	GUESS	b30s-cal EXACT hdmi_input.c:_otg_win2_hstart_set
+hdmi_input.c	122	B1:C032	-	-	_otg_win2_hend_set	hdmi_input.c:_otg_win2_hend_set	EXACT	s-only	952	GUESS	b30s-cal EXACT hdmi_input.c:_otg_win2_hend_set
+hdmi_input.c	123	B1:C03B	-	-	_otg_win2_vstart_set	hdmi_input.c:_otg_win2_vstart_set	EXACT	s-only	952	GUESS	b30s-cal EXACT hdmi_input.c:_otg_win2_vstart_set
+hdmi_input.c	124	B1:C044	-	-	_otg_win2_vend_set	hdmi_input.c:_otg_win2_vend_set	EXACT	s-only	952	GUESS	b30s-cal EXACT hdmi_input.c:_otg_win2_vend_set
+hdmi_input.c	125	B1:C04D	-	-	_otg_win1_hstart_set	hdmi_input.c:_otg_win1_hstart_set	EXACT	s-only	952	GUESS	b30s-cal EXACT hdmi_input.c:_otg_win1_hstart_set
+hdmi_input.c	126	B1:C056	-	-	_otg_win1_hend_set	hdmi_input.c:_otg_win1_hend_set	EXACT	s-only	952	GUESS	b30s-cal EXACT hdmi_input.c:_otg_win1_hend_set
+hdmi_input.c	127	B1:C05F	-	-	_otg_win1_vstart_set	hdmi_input.c:_otg_win1_vstart_set	EXACT	s-only	952	GUESS	b30s-cal EXACT hdmi_input.c:_otg_win1_vstart_set
+hdmi_input.c	128	B1:C068	-	-	_otg_win1_vend_set	hdmi_input.c:_otg_win1_vend_set	EXACT	s-only	952	GUESS	b30s-cal EXACT hdmi_input.c:_otg_win1_vend_set
+hdmi_input.c	129	B1:C071	-	-	video_status_get	hdmi_input.c:video_status_get	EXACT	modified	952	GUESS	b30s-cal EXACT hdmi_input.c:video_status_get
+hdmi_input.c	130	B1:C085	-	-	output_recycle	hdmi_input.c:output_recycle	EXACT	rewritten	952	GUESS	b30s-cal EXACT hdmi_input.c:output_recycle
+hdmi_input.c	131	B1:C285	-	-	video_output_mute	hdmi_input.c:video_output_mute	EXACT	same	952	GUESS	b30s video_output_mute
+hdmi_input.c	132	B1:C311	-	-	_win_buf_end_set	hdmi_input.c:_win_buf_end_set	EXACT	s-only	952	GUESS	b30s-cal EXACT hdmi_input.c:_win_buf_end_set
+hdmi_input.c	133	B1:C34D	-	-	-	new	-	s-only	952	GUESS	vsb31s structural-weak B1:CA34 (hdmi_input.c)
+hdmi_input.c	134	B1:C38B	-	-	_video_path_hw_init	hdmi_input.c:_video_path_hw_init	EXACT	rewritten	952	GUESS	b30s-cal EXACT hdmi_input.c:_video_path_hw_init
+hdmi_input.c	135	B1:C4C8	-	-	in_format_enable	hdmi_input.c:in_format_enable	EXACT	modified	952	GUESS	b30s-cal EXACT hdmi_input.c:in_format_enable
+hdmi_input.c	136	B1:C4E5	-	-	f600_bit0_set	hdmi_input.c:f600_bit0_set	EXACT	same	952	GUESS	b30s-cal EXACT hdmi_input.c:f600_bit0_set
+hdmi_input.c	137	B1:C657	-	-	sys_default_hdmi_video_config	new	-	same	952	GUESS	vsb31s structural-strong B1:D8A5 (hdmi_input.c)
+hdmi_input.c	138	B1:C673	-	-	sys_default_hdmi_vendor_specific_config	new	-	same	952	GUESS	vsb31s structural-weak B1:D8BB (hdmi_input.c)
+hdmi_input.c	139	B1:C679	-	-	sys_default_hdmi_audio_config	new	-	same	952	GUESS	b30s sys_default_hdmi_audio_config
+hdmi_input.c	140	B1:C69E	-	-	_video_mute_byte	hdmi_input.c:_video_mute_byte	EXACT	s-only	952	GUESS	b30s-cal EXACT hdmi_input.c:_video_mute_byte
+hdmi_input.c	141	B1:C888	-	-	-	new	-	modified	952	GUESS	vsb31s masked-exact B1:DCD0 (hdmi_input.c)
+housekeeping_and_timer0_b1.c	0	B1:A721	57	-	housekeeping_pass	housekeeping_and_timer0_b1.c:housekeeping_pass	EXACT	rewritten	952	GUESS	slot 57; b30s-cal EXACT housekeeping_and_timer0_b1.c:housekeeping_pass
+video_out_timing_api.c	0	B1:A13F	58	B1:A139	_uvc_set_brightness	new	-	s-only	952	GUESS	slot 58 owner by b30s interbank slot table
+video_out_timing_api.c	1	B1:A141	59	B1:A13B	_uvc_set_contrast	new	-	s-only	952	GUESS	slot 59 owner by b30s interbank slot table
+video_out_timing_api.c	2	B1:B7E7	60	B1:9FF4	_set_saturation	new	-	same	952	GUESS	slot 60 owner by b30s interbank slot table
+video_out_timing_api.c	3	B1:A143	61	B1:A13D	_set_hue	new	-	s-only	952	GUESS	slot 61 owner by b30s interbank slot table
+video_out_timing_api.c	4	B1:C6B4	62	C:669F	usb_event_api	new	-	same	952	GUESS	slot 62 owner by b30s interbank slot table
+video_out_timing_api.c	5	B1:C6B7	63	-	timers_start	lut_pad_spi_init_b1.c:timers_start	WEAK	s-only	952	GUESS	slot 63; b30s-cal WEAK lut_pad_spi_init_b1.c:timers_start
+video_out_timing_api.c	6	B1:BBC5	-	-	_pin_mux_select	video_out_timing_api.c:_pin_mux_select	EXACT	same	952	GUESS	b30s-cal EXACT video_out_timing_api.c:_pin_mux_select
+reg_modify.c	0	B1:959A	64	-	_regModify	reg_modify.c:_regModify	EXACT	same	952	GUESS	slot 64; b30s-cal EXACT reg_modify.c:_regModify
+reg_modify.c	1	B1:8872	65	-	_regSetBits	reg_modify.c:_regSetBits	EXACT	slot-block	952	GUESS	slot 65; b30s-cal EXACT reg_modify.c:_regSetBits
+reg_modify.c	2	B1:882F	66	-	_regClearBits	reg_modify.c:_regClearBits	WEAK	slot-block	952	GUESS	slot 66; b30s-cal WEAK reg_modify.c:_regClearBits
+reg_modify.c	3	B1:8810	67	-	_regModifyBool	reg_modify.c:_regModifyBool	EXACT	same	952	GUESS	slot 67; b30s-cal EXACT reg_modify.c:_regModifyBool
+reg_modify.c	4	B1:895E	-	-	-	new	-	rewritten	952	GUESS	vsb31s masked-exact B1:83AB (reg_modify.c)
+reg_modify.c	5	B1:8EA0	-	-	-	new	-	s-only	952	GUESS	vsb31s structural-weak B1:CBD8 (reg_modify.c)
+reg_modify.c	6	B1:C0B6	-	-	rx_f5c0_bit0_set	reg_modify.c:rx_f5c0_bit0_set	EXACT	same	952	GUESS	b30s-cal EXACT reg_modify.c:rx_f5c0_bit0_set
+reg_modify.c	7	B1:C439	-	-	rx_f500_bit0_set	reg_modify.c:rx_f500_bit0_set	EXACT	same	952	GUESS	b30s-cal EXACT reg_modify.c:rx_f500_bit0_set
+video_mode_table.c	0	B1:9F5B	-	-	_mode_lookup	new	-	modified	952	GUESS	vsb31s structural-strong B1:D91B (video_mode_table.c)
+video_mode_table.c	1	B1:A87D	-	-	_mode_not_in_table	new	-	rewritten	952	GUESS	vsb31s structural-strong B1:D990 (video_mode_table.c)
+reg32_port.c	0	B1:804B	68	-	_win_write	reg32_port.c:_win_write	EXACT	same	952	GUESS	slot 68; b30s-cal EXACT reg32_port.c:_win_write
+reg32_port.c	1	B1:8098	69	-	_reg_modify32	reg32_port.c:_reg_modify32	EXACT	same	952	GUESS	slot 69; b30s-cal EXACT reg32_port.c:_reg_modify32
+reg32_port.c	2	B1:80F0	70	-	_reg_set_bits32	reg32_port.c:_reg_set_bits32	EXACT	same	952	GUESS	slot 70; b30s-cal EXACT reg32_port.c:_reg_set_bits32
+reg32_port.c	3	B1:86BE	71	-	_reg_clear_bits32	reg32_port.c:_reg_clear_bits32	EXACT	same	952	GUESS	slot 71; b30s-cal EXACT reg32_port.c:_reg_clear_bits32
+reg32_port.c	4	B1:86A6	72	-	_reg_modify_bool32	reg32_port.c:_reg_modify_bool32	EXACT	modified	952	GUESS	slot 72; b30s-cal EXACT reg32_port.c:_reg_modify_bool32
+reg32_port.c	5	B1:823E	73	-	_read32	reg32_port.c:_read32	EXACT	same	952	GUESS	slot 73; b30s-cal EXACT reg32_port.c:_read32
+reg32_port.c	6	B1:8000	74	-	_write32	reg32_port.c:_write32	EXACT	rewritten	952	GUESS	slot 74; b30s-cal EXACT reg32_port.c:_write32
+reg32_port.c	7	B1:C6BD	-	-	_win_read	reg32_port.c:_win_read	EXACT	same	952	GUESS	b30s-cal EXACT reg32_port.c:_win_read
+INIT.obj	0	C:002D	-	-	INIT	-	-	startup	-	MEASURED	target.py runtime extent
+C51L.LIB	0	C:00AD	-	-	?C?SLDIV	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	1	C:00E3	-	-	-	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	2	C:1172	-	-	-	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	3	C:11A6	-	-	?C?COPY	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	4	C:11CC	-	-	?C?CLDPTR	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	5	C:11E5	-	-	?C?CLDOPTR	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	6	C:1212	-	-	?C?CSTPTR	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	7	C:1224	-	-	?C?CSTOPTR	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	8	C:1246	-	-	?C?IMUL	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	9	C:1258	-	-	?C?UIDIV	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	10	C:12AD	-	-	?C?IILDX	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	11	C:12C3	-	-	?C?ILDIX	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	12	C:12D9	-	-	?C?ILDPTR	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	13	C:1304	-	-	?C?ILDOPTR	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	14	C:133C	-	-	?C?IILDOPTR	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	15	C:1389	-	-	?C?ISTPTR	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	16	C:13A8	-	-	?C?ISTOPTR	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	17	C:13D5	-	-	?C?LMUL	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	18	C:1424	-	-	-	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	19	C:1460	-	-	?C?ULDIV	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	20	C:14F2	-	-	?C?LNOT	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	21	C:14FF	-	-	?C?SLCMP	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	22	C:1515	-	-	?C?ULCMP	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	23	C:1526	-	-	?C?ULSHR	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	24	C:1539	-	-	?C?LSHL	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	25	C:154C	-	-	?C?LLDPTR	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	26	C:156C	-	-	?C?LLDOPTR	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	27	C:159C	-	-	?C?LSTPTR	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	28	C:15B6	-	-	?C?LSTOPTR	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	29	C:15DA	-	-	?C?LLDIDATA	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	30	C:15E6	-	-	?C?LLDCODE	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	31	C:15F6	-	-	?C?LLDOPTR0	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	32	C:165B	-	-	?C?LSTIDATA	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	33	C:1667	-	-	?C?LSTXDATA	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	34	C:1673	-	-	?C?LSTKXDATA	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	35	C:168A	-	-	?C?LSTKMOVX	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	36	C:16A4	-	-	?C?LSTKPTR	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	37	C:16BE	-	-	?C?LSTKOPTR	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	38	C:16E2	-	-	?C?PLDPTR	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	39	C:1702	-	-	?C?PSTPTR	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	40	C:1751	-	-	?C?PLDOPTR	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	41	C:1781	-	-	?C?PSTOPTR	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	42	C:17DA	-	-	?C?CCASE	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	43	C:1800	-	-	?C?ICASE	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	44	C:182D	-	-	?C?LCASE	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	45	C:1867	-	-	?C?ICALL	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	46	C:186D	-	-	?C?LIMUL	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	47	C:189A	-	-	?C?MEMSET	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	48	C:18C6	-	-	?C?LLDXDATA	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	49	C:18D2	-	-	?C?LLDPDATA	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	50	C:18DE	-	-	?C?LLDIDATA0	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	51	C:18EB	-	-	?C?LLDXDATA0	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	52	C:18F7	-	-	?C?LLDPDATA0	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	53	C:1904	-	-	?C?LLDCODE0	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	54	C:1914	-	-	?C?LSTPDATA	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	55	C:1920	-	-	?C?LSTKIDATA	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	56	C:1939	-	-	?C?LSTKPDATA	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	57	C:1952	-	-	?C?PLDIDATA	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	58	C:195B	-	-	?C?PSTIDATA	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	59	C:1964	-	-	?C?PLDXDATA	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	60	C:196D	-	-	?C?PSTXDATA	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	61	C:1976	-	-	?C?PLDPDATA	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	62	C:197F	-	-	?C?PSTPDATA	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	63	C:1988	-	-	?C?PLDCODE	-	-	runtime	-	READ	00-library.tsv row
+C51L.LIB	64	C:1F12	-	-	_ABS	-	-	same	-	READ	00-library.tsv row

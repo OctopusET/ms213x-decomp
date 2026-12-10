@@ -1,0 +1,54 @@
+#!/bin/zsh
+# Headless Keil C51.exe wrapper.
+#
+# Runs a licensed Keil C51 install under Wine. Configure via WINEPREFIX, KEIL_ROOT,
+# or KEIL_BIN (defaults: WINEPREFIX=$HOME/.wine, KEIL_ROOT=$WINEPREFIX/drive_c/Keil_v5/C51,
+# KEIL_BIN=$KEIL_ROOT/BIN).
+#
+# Without DISPLAY cleared, crashing runs may spawn GUI dialogs. Clearing DISPLAY keeps
+# output on stdout/stderr.
+#
+# A manifest row may carry C51VER(952) or C51VER(956) naming the compiler build it
+# matches under (C51_952.exe / C51_956.exe installed alongside C51.exe in KEIL_BIN).
+args=()
+for a in "$@"; do
+  case "$a" in
+    C51VER\(952\))   KEIL_CC=C51_952.exe ;;
+    C51VER\(956\))   KEIL_CC=C51_956.exe ;;
+    C51VER\(*\))     ;;
+    *) args+=("$a") ;;
+  esac
+done
+set -- "${args[@]}"
+
+root=${0:a:h:h}
+export WINEDEBUG=-all
+export WINEDLLOVERRIDES='winemenubuilder.exe=d;mscoree=d;mshtml=d'
+export DISPLAY=
+export WINEPREFIX="${WINEPREFIX:-$HOME/.wine}"
+keil_root="${KEIL_ROOT:-$WINEPREFIX/drive_c/Keil_v5/C51}"
+keil_bin="${KEIL_BIN:-$keil_root/BIN}"
+
+# Keep wineserver resident across rapid compiles.
+wineserver -p >/dev/null 2>&1 </dev/null || true
+# A cold prefix starts services.exe and winedevice.exe from the first wine call, which can
+# hold stdout open if invoked under a pipe.
+pgrep -f 'system32.services.exe' >/dev/null || wine cmd /c exit </dev/null >/dev/null 2>&1
+
+# C51LOG=FILE appends a record per compile for licence-banner auditing.
+[[ -n $C51LOG ]] && { C51LOG=${C51LOG:a}; print -r -- "==== $PWD ${KEIL_CC:-C51.exe} $*" >> $C51LOG }
+cd "$keil_bin"
+
+mkdir -p "$root/build/tmp"
+out=$(mktemp -p "$root/build/tmp" c51.XXXXXX) || exit 1
+trap 'rm -f $out' EXIT
+for try in 1 2; do
+  wine "${KEIL_CC:-C51.exe}" "$@" >$out
+  rc=$?
+  [[ $try == 2 || $(<$out) == *'C51 COMPILER V'* ]] && break
+  { cat $out; print -r -- "---- tools/c51: no C51 COMPILER banner, wine exit $rc; run again" } |
+    tee -a ${C51LOG:-/dev/null} >&2
+done
+[[ -n $C51LOG ]] && cat $out >>$C51LOG
+cat $out
+exit $rc

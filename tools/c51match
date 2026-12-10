@@ -1,0 +1,410 @@
+#!/bin/zsh
+# Compile one function and compare it against the firmware, masking link fixups.
+#
+# A byte may differ only where the compiler emitted 0x00 inside an operand the LINKER
+# resolves. Those lines are flagged R (relocatable) or E (external) in the listing, but the
+# flag is per LINE, not per byte: C51 prints every operand it already knows and zeroes only
+# the ones it does not. Masking the whole line is therefore too wide, and the source's own
+# literal in MOV direct,#00H used to be masked with it. The mask is decided per operand now.
+# Everything else must be equal.
+#
+# usage: c51match <addr-hex> <file.c> <_func> [regfile] [c51 directives...]
+# prints: MATCH <addr> <hex> masked=.. evidence=<proven bytes> span=<bytes compared>
+#     or: MISS <addr> <want> <got> <first-bad-index>
+set -e
+addr="$1"; raw_src="$2"; func="$3"; reg="$4"; shift 4
+root=${0:a:h:h}
+# C51MATCH_TARGET (default ms2131) picks the image, manifest, tables and DEFINE of one build
+# of the tree; see tools/lib/target.py.
+eval "$(python3 $root/tools/lib/target.py ${C51MATCH_TARGET:-ms2131})"
+if [[ "$raw_src" == *KEIL:* ]]; then
+  src=$(realpath "$tgt_keil_root/${raw_src#*KEIL:}")
+else
+  src=$(realpath "$raw_src")
+fi
+img=${C51MATCH_IMG:-$tgt_img}   # override only for a negative control
+w() { printf 'Z:%s' "${1//\//\\}" }
+# The image is not all C. Keil's own STARTUP.A51 and INIT.A51 are in it at 0xA7B6, and no C51
+# setting reaches them. A row naming a .a51 source is judged by tools/a51match, which prints
+# this script's own MATCH and MISS lines. One oracle of record, three assemblers behind it.
+if [[ "${src:l}" == *.a51 ]]; then
+  exec $root/tools/a51match "$addr" "$src" "$func" "$reg" "$@"
+fi
+# A row built with OBJECTADVANCED cannot be judged from a listing: under that directive C51
+# stops choosing jump sizes and prints no byte column at all. Such a row is judged by a LINK,
+# through tools/c51pack, and the result is translated into this script's own MATCH and MISS
+# lines so that progress, merge-wip and every other caller stay unchanged. One oracle of
+# record, two ways of reading the compiler. See work/analysis/59.
+if [[ " $* " == *" OBJECTADVANCED "* ]]; then
+  mo=6; pargs=()
+  for x in "$@"; do
+    case "$x" in
+      PACK'('*')') mo=${x:5:-1} ;;
+      # c51pack adds OBJECTADVANCED to the PACK build itself, and only to it. Passing it
+      # through would also put it on the control build and on the stub compile, and a stub
+      # compiled with it has a blank listing, so no symbol can be read and nothing gets
+      # pinned. 0x7626 went from exact to 36 differences on that alone.
+      OBJECTADVANCED) ;;
+      *) pargs+=("$x") ;;
+    esac
+  done
+  $root/tools/c51pack "$addr" "$src" "$func" "${reg:--}" --minopt $mo "${pargs[@]}" 2>/dev/null |
+  python3 -c '
+import sys, json
+# An oracle must never die on its input. This used to let a json error out of the pack tool
+# escape, and merge-wip runs under set -e, so one row with a stray line on stdout killed the
+# whole merge silently: it printed nothing at all and no row entered the manifest.
+addr = sys.argv[1]
+try:
+    t = [x for x in sys.stdin.read().split(chr(10)) if x.strip().startswith("{")]
+    if not t:
+        print("MISS %s - - pack-oracle-no-output" % addr); raise SystemExit
+    j = json.loads(t[-1])
+    p = j.get("pack", {})
+    if "err" in p or "size" not in p:
+        print("MISS %s - - pack %s" % (addr, p.get("err", "no-build")[:60])); raise SystemExit
+    if p["nbad"]:
+        print("MISS %s pack want=- got=%s firstbad=%d" % (addr, p["hex"], p["bad"][0]))
+    else:
+        mi = p.get("maskidx")
+        if mi is None:
+            print("MISS %s - - pack-oracle-no-mask-indices" % addr); raise SystemExit
+        print("MATCH %s %s masked=%s evidence=%d span=%d pack=%d" %
+              (addr, p["hex"], ",".join(str(x) for x in mi) or "none",
+               p["size"] - len(mi), p["size"], j.get("minopt", 6)))
+except SystemExit:
+    pass
+except Exception as e:
+    print("MISS %s - - pack-oracle-error %s" % (addr, type(e).__name__))
+' "$addr"
+  exit 0
+fi
+mkdir -p "$root/build/tmp"
+tmp=$(mktemp -d -p "$root/build/tmp" c51m.XXXXXX); trap 'rm -f $tmp/*(N); rmdir $tmp' EXIT
+args=("$(w $src)" "OBJECT($(w $tmp)\\o.obj)" "PRINT($(w $tmp)\\o.lst)")
+[[ -d "$tgt_assets" ]] && args+=("INCDIR($(w $tgt_assets))")
+[[ -n "$reg" && "$reg" != "-" ]] && args+=("REGFILE($(w $(realpath $reg)))")
+$root/tools/c51 "${args[@]}" "$@" ${tgt_define:+$tgt_define} >/dev/null 2>&1 || true
+[[ -f $tmp/o.lst ]] || { print "MISS $addr - - compile-failed"; exit 0 }
+python3 - "$tmp/o.lst" "$func" "$img" "$addr" "$tgt_decomp/00-index.tsv" "$root" "${src#$root/src/ms2131/}" "$tgt_manifest" "$tgt_decomp/00-library.tsv" <<'PY'
+import sys, re, os
+sys.path.insert(0, os.path.join(sys.argv[6], 'tools/lib'))
+import c51mask
+from mcs51dis import LEN
+lst, func, img, addr = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4], 16)
+SRCFILE = sys.argv[7] if len(sys.argv) > 7 else ''
+
+# Symbol to firmware address, so a relocated CALL operand can be COMPARED instead of masked.
+# 65 percent of every byte this oracle masks is the address half of an LJMP or LCALL, and the
+# listing names the symbol at each one. If the manifest independently records that symbol at
+# 0xE4B0 on other rows' evidence, and the firmware holds 0xE4B0 at this call site, that is a
+# proof, and it is a proof of something worth having: that the reconstruction calls the right
+# function. Nothing here can turn a MISS into a MATCH, only the other way, so it is strictly
+# safer than masking. See work/analysis/56-the-tool-audit.md on what masking was hiding.
+_CAND, LABEL = {}, {}
+try:
+    for _ln in open(sys.argv[8]):
+        _f = _ln.rstrip('\n').split('\t')
+        if len(_f) < 6 or _f[0] in ('addr', '-'):
+            continue
+        _a = int(_f[0], 16)
+        if _f[3].startswith(('L?', '?C', 'Com')):
+            # A label is local to its translation unit, so it only resolves inside its own file.
+            LABEL.setdefault((_f[2], _f[3]), set()).add(_a)
+        else:
+            # Both spellings, because C51 prefixes an underscore for a register-parameter
+            # function and the listing prints the C51 symbol.
+            _CAND.setdefault(_f[3], set()).add(_a)
+            _CAND.setdefault(_f[3].lstrip('_'), set()).add(_a)
+    # NOT the library. MEASURED: the 12 byte ?C?LLDXDATA body occurs ELEVEN times in the
+    # image, and the copy 00-library.tsv names at 0x145A has ZERO call sites while the others
+    # carry 2 to 17 each. The vendor build did not link one shared runtime routine for this;
+    # every module lifted its own. So a ?C? symbol has no single address to resolve to, and
+    # resolving it to the table's guess turned 21 matching rows into misses. Those calls stay
+    # masked. See work/analysis/63.
+except IOError:
+    pass
+# A name that reaches two addresses proves nothing and must not be resolved. Stripping the
+# underscore collides _foo with foo, and that alone turned 26 matching rows into misses by
+# resolving a vendor callee to a library address.
+SYM = {k: next(iter(v)) for k, v in _CAND.items() if len(v) == 1}
+LABEL = {k: next(iter(v)) for k, v in LABEL.items() if len(v) == 1}
+
+
+# --- proving a call by what it POINTS AT, when its address cannot be known -----------------
+# 78 percent of relocated call sites name an L?nnnn lifted run or a ?C? runtime helper, and
+# neither has one address to resolve to: C51 cuts a run per module, and the runtime helper is
+# lifted per module too, with the 12 byte ?C?LLDXDATA body occurring ELEVEN times in this image
+# and the copy the library table names carrying zero callers. So resolve them the other way
+# round: read the address the FIRMWARE has at this site, and check that the bytes there are the
+# body this call is supposed to reach. That proves the call goes to the right code without ever
+# knowing where the linker would have put it.
+LIBBODY = {}
+LIBADDR = {}
+try:
+    _img = open(img, 'rb').read()
+    for _ln in open(sys.argv[9]):
+        _f = _ln.rstrip('\n').split('\t')
+        if len(_f) >= 3 and _f[0] != 'addr':
+            _a, _n = int(_f[0], 16), int(_f[2])
+            if 0 < _n <= 256:
+                LIBBODY[_f[1]] = _img[_a:_a + _n]
+                LIBADDR[_f[1]] = _a
+except (IOError, ValueError):
+    pass
+
+
+def run_bodies(text):
+    """label -> (bytes, mask) for every run the listing defines, from its own Com records."""
+    out = {}
+    for b in re.finditer(r'^\s*; FUNCTION (Com\S+) \(BEGIN\)\s*$(.*?)^\s*; FUNCTION \S+ \(END\)\s*$',
+                         text, re.S | re.M):
+        code, msk, at = bytearray(), [], {}
+        for line in b.group(2).splitlines():
+            lab = re.match(r'^([0-9A-F]{4})\s+(L\?\d+):', line)
+            if lab:
+                at.setdefault(lab.group(2), len(code))
+                continue
+            g = c51mask.LINE.match(line)
+            if not g:
+                continue
+            bs = bytes.fromhex(g.group(2))
+            lm, _ = c51mask.line_mask(line, bs, g.group(3) in ('R', 'E'))
+            code += bs
+            msk += list(lm)
+        at.setdefault(b.group(1), 0)
+        for nm, off in at.items():
+            # A run ends at its RET or its tail call; the record holds several back to back.
+            o = off
+            while o < len(code):
+                if code[o] == 0x22:
+                    o += 1
+                    break
+                if code[o] in (0x02, 0x73) or (code[o] & 0x1F) == 0x01:
+                    o += LEN[code[o]]
+                    break
+                o += LEN[code[o]]
+            out[nm] = (bytes(code[off:o]), msk[off:o])
+    return out
+
+
+def body_matches(tgt, body, bmask):
+    """True when the firmware at tgt holds this body, ignoring the body's own fixups."""
+    if not body or tgt + len(body) > len(IMG_ALL):
+        return False
+    fw = IMG_ALL[tgt:tgt + len(body)]
+    return all(bmask[i] or fw[i] == body[i] for i in range(len(body)))
+
+
+def resolve(line, bs):
+    """Expected bytes for a relocated operand whose target address is known.
+
+    A CALL or JMP (02, 12) to any symbol the manifest or this file places. Two more forms, and
+    only against SELF, the function's own labels, because there the address follows from the
+    function's own layout and nothing is read off the image: a DW entry of a ?C?xCASE switch
+    table, and MOV DPTR,#label for a jump table. 202 DW bytes were never proven before this.
+    """
+    if not bs:
+        return None
+    dw = len(bs) == 2 and re.search(r'\bDW\b', line) is not None
+    dptr = len(bs) == 3 and bs[0] == 0x90
+    call = len(bs) == 3 and bs[0] in (0x02, 0x12)
+    if not (dw or dptr or call):
+        return None
+    g = c51mask.operand_symbol(line)
+    if not g:
+        return None
+    name, bias, half = g
+    if half:
+        return None
+    if name in SELF:
+        # Inside this very function: the address is the row's address plus the offset.
+        _t = (addr + SELF[name] + bias) & 0xFFFF
+        return {0: _t >> 8, 1: _t & 0xFF} if dw else {1: _t >> 8, 2: _t & 0xFF}
+    if not call:
+        return None
+    a = LABEL.get((SRCFILE, name), SYM.get(name))
+    if a is None:
+        return None
+    a = (a + bias) & 0xFFFF
+    return {1: a >> 8, 2: a & 0xFF}
+# The target has to be sliced to a length that does not come from the build, or a build
+# that stops early compares against a truncated target and passes. The inventory holds the
+# real size of the function at this address.
+want_len, starts = None, set()
+try:
+    for line in open(sys.argv[5]):
+        f = line.rstrip('\n').split('\t')
+        if len(f) >= 3 and f[0] != 'addr':
+            a = int(f[0], 16)
+            starts.add(a)
+            if a == addr:
+                want_len = int(f[2])
+except (IOError, IndexError):
+    pass
+txt = open(lst, errors='replace').read()
+# Only the generated code section may be searched. The listing echoes the C source above it,
+# so a comment holding the text "FUNCTION name (BEGIN)" used to move the body start into the
+# comment and prepend every earlier function's bytes to the build. That forged a MATCH at the
+# wrong address. See 56-the-tool-audit.md.
+BANNER = 'ASSEMBLY LISTING OF GENERATED OBJECT CODE'
+if BANNER not in txt:
+    print("MISS %04x - - no-assembly-listing" % addr); sys.exit()
+txt = txt[txt.index(BANNER):]
+
+
+# A run C51 lifts out of a single function goes one of two ways. With no call in it, it
+# becomes a ComNNNN FUNCTION record, addressed here by name like any function. With a call
+# in it, it stays inside the enclosing function's segment behind an L?nnnn label, and there
+# is no FUNCTION record to name. Asking for the label finds the body that holds it and
+# starts from the label's own offset, which is the only way to compare one of those.
+# A run may also be addressed by ?Cnnnn, the compiler's own jump-target label. Those name real
+# offsets inside a function body exactly as L?nnnn does, and refusing them made rows
+# unrecordable whose bytes agree exactly: 0x386D emits F0 A3 EF F0 with only ?C0162 on it.
+# Labels defined inside the function under test. A ?Cnnnn or L?nnnn here sits at a known
+# offset from the row's own address, so a jump or call to one resolves with no table.
+SELF = {}
+body, skip, is_label = None, 0, func.startswith(('L?', '?C'))
+# Anchored: the marker is its own line, "             ; FUNCTION name (BEGIN)".
+BEG = r'^\s*; FUNCTION %s \(BEGIN\)\s*$'
+END = r'^\s*; FUNCTION \S+ \(END\)\s*$'
+if is_label:
+    lab = re.search(r'^([0-9A-F]{4})\s+%s:' % re.escape(func), txt, re.M)
+    # C51 common entry code: the shared setup of calls to one function is emitted as its own
+    # FUNCTION L?nnnn record, with no END, falling into the function it prefixes.
+    ent = re.search(BEG % re.escape(func) + r'(.*?)' + END, txt, re.S | re.M)
+    if not lab and ent:
+        body = ent.group(1)
+    elif not lab:
+        print("MISS %04x - - label-not-in-listing" % addr); sys.exit()
+    else:
+        for b in re.finditer(BEG % r'\S+' + r'(.*?)' + END, txt, re.S | re.M):
+            if b.start() < lab.start() < b.end():
+                body, skip = b.group(1), int(lab.group(1), 16)
+                break
+    if body is None:
+        print("MISS %04x - - label-outside-any-function" % addr); sys.exit()
+else:
+    m = re.search(BEG % re.escape(func) + r'(.*?)' + END, txt, re.S | re.M)
+    if not m:
+        print("MISS %04x - - function-not-in-listing" % addr); sys.exit()
+    body = m.group(1)
+built, mask, unknown, resolved, elsewhere, bycontent = [], [], 0, 0, 0, 0
+resolved_idx = []   # bytes proven by resolution, so the honest ledger can tell them from copies
+elsewhere_at = []
+RUNS = run_bodies(txt)
+_off = 0
+for _line in body.splitlines():
+    # the compiler's ?Cnnnn and L?nnnn, and a C goto label, which the listing prints the same way
+    _lab = re.match(r'^([0-9A-F]{4})\s+((?:L\?|\?C)\d+|[A-Za-z_]\w*):', _line)
+    if _lab:
+        SELF[_lab.group(2)] = _off
+        continue
+    _g = c51mask.LINE.match(_line)
+    if _g and int(_g.group(1), 16) >= skip:
+        _off += len(_g.group(2)) // 2
+IMG_ALL = open(img, 'rb').read()
+for line in body.splitlines():
+    g = c51mask.LINE.match(line)
+    if not g: continue
+    if int(g.group(1), 16) < skip: continue
+    # Truncate only when starting from a label: a run has no end marker, so the
+    # inventory size is the only bound. A named function keeps the overrun rule
+    # below, which lets one build span several adjacent inventory entries.
+    if is_label and want_len is not None and len(built) >= want_len: break
+    bs = bytes.fromhex(g.group(2))
+    reloc = g.group(3) in ('R', 'E')
+    lm, unk = c51mask.line_mask(line, bs, reloc)
+    unknown += 1 if unk else 0
+    # A resolved operand is COMPARED, but a disagreement must not fail the row: the byte sits
+    # in a position this oracle's contract masks, so the row still satisfies what it promised.
+    # It is simply not PROVEN, and it is worth saying out loud, because a call to a different
+    # address than the firmware's is a real difference that masking hides. Counting a
+    # disagreement as a miss cost 21 rows and gained nothing: the proven bytes it added were
+    # exactly the bytes those rows stopped contributing.
+    exp = resolve(line, bs) if reloc else None
+    here = addr + len(built)
+    want_here = IMG_ALL[here:here + len(bs)]
+    done_here = False
+    if exp:
+        ok = all(len(want_here) > i and want_here[i] == v for i, v in exp.items())
+        if ok:
+            bs = bytes(exp.get(i, v) for i, v in enumerate(bs))
+            lm = [False] * len(bs)
+            resolved += len(exp)
+            resolved_idx.extend(len(built) + i for i in exp)
+            done_here = True
+    # A name that resolves to the WRONG address still gets the content test. The two proofs
+    # answer different questions: the name says where the linker would put this symbol, the
+    # content says what the firmware's call actually reaches. A lifted run is cut per module,
+    # so the name is often the weaker of the two: L?0058 resolved to another file's copy and
+    # was called a miss while its body, ab07ebc3943222, sits at the firmware's target exactly.
+    if (not done_here and reloc and bs and bs[0] in (0x02, 0x12) and len(bs) == 3
+            and len(want_here) == 3):
+        # Cannot know the address; prove the call by what the firmware points AT.
+        g2 = c51mask.operand_symbol(line)
+        if g2 and not g2[2]:
+            nm = g2[0]
+            body, bmk = RUNS.get(nm, (None, None))
+            if body is None and nm in LIBBODY:
+                # A library routine is proven by ADDRESS, not by content. The long load body
+                # sits in the image eleven times, ten of them vendor copies a module lifted for
+                # itself, so "the target holds ?C?LLDXDATA's bytes" was true at 12 sites where the
+                # firmware calls a module's own copy and the source calls the library: 24 bytes
+                # of false proof (work/plan/r106/plan.md). The runtime block has one of each.
+                tgt0 = (want_here[1] << 8) | want_here[2]
+                if tgt0 == LIBADDR.get(nm):
+                    body, bmk = LIBBODY[nm], [False] * len(LIBBODY[nm])
+                else:
+                    # the operand stays masked, and the site is named as a wrong call
+                    elsewhere += 1
+                    elsewhere_at.append("%s@%04x->%04x" % (nm, addr + len(built), tgt0))
+            if body:
+                tgt = (want_here[1] << 8) | want_here[2]
+                if body_matches(tgt, body, bmk):
+                    bs = want_here
+                    lm = [False] * 3
+                    bycontent += 2
+                else:
+                    elsewhere += 1
+                    # Name the site so the 93 of these can be censused instead of only
+                    # counted. A call whose target the project can identify, aimed somewhere
+                    # other than where the firmware aims, is a defect of the same family as
+                    # work/analysis/68's merged xdata objects.
+                    elsewhere_at.append("%s@%04x->%04x" % (nm, addr + len(built), tgt))
+    built.extend(bs)
+    mask.extend(lm)
+# A build that stops early must not be compared against a target truncated to its own
+# length, or it passes on a prefix. A build that runs long is legitimate in one case only:
+# C51 emits one ComNNNN function per module holding every common block, while the inventory
+# splits that region into separate entries, so the build may span several adjacent ones. It
+# may not stop inside one.
+n = len(built)
+if want_len is not None:
+    if n < want_len:
+        print("MISS %04x short want=%d got=%d" % (addr, want_len, n)); sys.exit()
+    if n > want_len and starts and (addr + n) not in starts and addr + n < len(open(img,'rb').read()):
+        print("MISS %04x overruns want=%d got=%d, %04x is not a function start"
+              % (addr, want_len, n, addr + n)); sys.exit()
+want = open(img, 'rb').read()[addr:addr + n]
+if len(built) != len(want):
+    print("MISS %04x len want=%d got=%d" % (addr, len(want), len(built))); sys.exit()
+bad = [i for i in range(len(built)) if not mask[i] and built[i] != want[i]]
+if bad:
+    print("MISS %04x want=%s got=%s firstbad=%d" % (addr, want.hex(), bytes(built).hex(), bad[0]))
+else:
+    nm = sum(1 for x in mask if x)
+    # Unmasked bytes are the evidence. A three byte LJMP with both operand bytes masked
+    # carries one, and any tail call reproduces it, so the match is exact but says almost
+    # nothing. span is what the build actually covered, which is NOT the manifest size
+    # column: callers must dedupe on span or they double count the overrun rule.
+    print("MATCH %04x %s masked=%s evidence=%d span=%d resolved=%d%s" % (addr, want.hex(),
+          ",".join(str(i) for i in range(len(mask)) if mask[i]) or "none",
+          len(mask) - nm, n, resolved,
+          (" bycontent=%d" % bycontent if bycontent else "")
+          + (" calls-elsewhere=%d" % elsewhere if elsewhere else "")
+          + (" elsewhere-at=%s" % ",".join(elsewhere_at) if elsewhere_at else "")
+          + (" unknown-shapes=%d" % unknown if unknown else "")
+          + (" resolvedidx=%s" % ",".join(str(i) for i in resolved_idx) if resolved_idx else "")))
+PY
+

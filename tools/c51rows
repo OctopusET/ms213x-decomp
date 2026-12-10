@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+# Every manifest row's oracle line, as a tsv, so two states of the tree can be DIFFED.
+#
+# tools/progress reports totals. A rename that moves proof from one file to another can leave
+# the total unchanged, and a rename that takes proof away from a file nobody was looking at is
+# invisible in a total. This prints addr, file, func, verdict, evidence, span, masked count,
+# so `diff before.tsv after.tsv` names every row that moved.
+#
+# usage: c51rows [--jobs N] [--target NAME]   (targets: work/scripts/target.py, default ms2131)
+#   Each row is judged by the target's oracle. A c51match target skips the rows its manifest
+#   marks '-' (absent from that build). An s8match target runs every row ('-' searches every
+#   entry, D11), counts the bytes of masked_at, and adds a column at: the address s8match names.
+import os, subprocess, sys, re, concurrent.futures
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+JOBS = int(sys.argv[sys.argv.index('--jobs') + 1]) if '--jobs' in sys.argv else 10
+TARGET = sys.argv[sys.argv.index('--target') + 1] if '--target' in sys.argv else 'ms2131'
+sys.path.insert(0, os.path.join(ROOT, 'tools', 'lib'))
+import target
+T = target.get(TARGET)
+S8 = T['oracle'] == 's8match'
+ENV = dict(os.environ, C51MATCH_TARGET=TARGET)
+
+rows = []
+for ln in open(T['manifest']):
+    f = ln.rstrip('\n').split('\t')
+    if len(f) >= 6 and f[0] != 'addr' and (S8 or len(f[0]) == 4):
+        rows.append(f)
+
+
+def run(r):
+    a, size, fl, fn, rg, d = r
+    reg = os.path.join(T['src'], rg) if rg != '-' else '-'
+    cmd = ([os.path.join(ROOT, 'tools', T['oracle'])] + (['--bytes'] if S8 else [])
+           + [a, target.resolve_src(T['src'], fl), fn, reg] + d.split())
+    p = subprocess.run(cmd, capture_output=True, text=True, env=ENV)
+    if S8 and p.returncode:
+        sys.exit(p.stderr.strip() or p.stdout.strip())
+    out = p.stdout.strip()
+    ev = re.search(r'evidence=(\d+)', out)
+    sp = re.search(r'span=(\d+)', out)
+    if S8:
+        mk = re.search(r'masked_at=(\S+)', out)
+        nm = len(target.parse_ranges(mk.group(1))) if mk else 0
+    else:
+        mk = re.search(r'masked=(\S+)', out)
+        nm = 0 if not mk or mk.group(1) == 'none' else len(mk.group(1).split(','))
+    cols = [a, fl, fn, out.split()[0], ev.group(1) if ev else '-', sp.group(1) if sp else '-', str(nm)]
+    return '\t'.join(cols + [out.split()[1]] if S8 else cols)
+
+
+print('\t'.join(['addr', 'srcfile', 'func', 'verdict', 'evidence', 'span', 'masked'] + (['at'] if S8 else [])))
+with concurrent.futures.ThreadPoolExecutor(JOBS) as ex:
+    for line in ex.map(run, rows):
+        print(line)

@@ -1,0 +1,195 @@
+# S register names, MS2131S (b31s), for tools/regheader --target b31s: src/ms2131s/ms213x_regs.h (plan D14).
+# space<TAB>kind<TAB>S addr<TAB>name<TAB>evidence, as work/scripts/ms213x-names.tsv, which says what each name means.
+# Only MS2131 names with S evidence: a b31s-cal row (work/decomp/b31s/cal.tsv) whose function uses the name, note 97
+# (work/analysis/97-the-s-parts-first-map.md), or the b31s register census of note 97 s14. Seeded from work/scratch/s1/s-cross/regs_s.tsv.
+xdata	audio	0xD091	asp_mclk_by_800	READ note 97 s5: D080-D0AF same on S; b31s census 2 sites
+xdata	audio	0xD093	asp_mclk_ratio	READ note 97 s5: D080-D0AF same on S; b31s census 3 sites
+xdata	audio	0xD096	asp_format	READ note 97 s5: D080-D0AF same on S; b31s census 3 sites
+xdata	audio	0xD09D	uac_mute	MEASURED as MS2131: b31s-cal EXACT ep0_finish C:7902
+xdata	audio	0xD284	aud_mix1	READ note 97 s5: MS2131 0xF0A0, F0A0-F0A5 -> D284; b31s census 3 sites
+xdata	audio	0xD286	aud_mix2	READ note 97 s5: MS2131 0xF0A2, F0A0-F0A5 -> D284; b31s census 4 sites
+xdata	audio	0xD288	aud_mix3	READ note 97 s5: MS2131 0xF0A4, F0A0-F0A5 -> D284; b31s census 3 sites
+xdata	audio	0xE240	aud_fifo_ctrl	MEASURED as MS2131: b31s-cal EXACT hdmi_rx_audio_fifo_reset B0:923E
+xdata	audio	0xE258	aud_mute_ctrl	READ note 97 s5: E200-E2FF same on S; b31s census 2 sites
+xdata	audio	0xE260	aud_sao_ctrl	MEASURED as MS2131: b31s-cal EXACT hdmi_rx_audio_output_enable B0:9007
+xdata	audio	0xE27C	aud_fifo_sts	MEASURED as MS2131: b31s-cal EXACT hdmi_rx_get_audio_fifo_status B0:9263
+xdata	audio	0xE330	pdec_acrm_ctrl	READ note 97 s5: E300-E3FF same on S; b31s census 2 sites
+xdata	audio	0xE390	pdec_acr_cts	MEASURED as MS2131: b31s-cal EXACT _hdmi_rx_audio_config B0:90F3
+xdata	audio	0xE394	pdec_acr_n	MEASURED as MS2131: b31s-cal EXACT _hdmi_rx_audio_config B0:90F3
+xdata	audio	0xE3C8	pdec_aif_pb0	MEASURED as MS2131: b31s-cal EXACT pdec_get_audio_bits B0:88A2 and 2 more
+xdata	audio	0xF0B0	aud_ctrl	MEASURED as MS2131: b31s-cal EXACT audio_mute_clear B1:B7FA and 2 more
+xdata	audio	0xFC21	aupll_cfg_coef	MEASURED as MS2131: b31s-cal EXACT stream_start B0:AB23
+xdata	audio	0xFC22	aupll_upd_timer_l	MEASURED as MS2131: b31s-cal EXACT stream_start B0:AB23
+xdata	audio	0xFC23	aupll_upd_timer_m	MEASURED as MS2131: b31s-cal EXACT stream_start B0:AB23
+xdata	clock	0xD140	fracpll_ctl	READ note 97 s5: instance 1 of the S fractional PLLs at D100 + 0x40 n, MS2131 D140 layout; b31s census 2 sites
+xdata	clock	0xD141	fracpll_ctl1	READ note 97 s5: instance 1 of the S fractional PLLs at D100 + 0x40 n, MS2131 D140 layout; b31s census 2 sites
+xdata	clock	0xD143	fracpll_ctl3	READ note 97 s5: instance 1 of the S fractional PLLs at D100 + 0x40 n, MS2131 D140 layout; no b31s census site
+xdata	clock	0xD145	fracpll_postdiv_sel	READ note 97 s5: instance 1 of the S fractional PLLs at D100 + 0x40 n, MS2131 D140 layout; b31s census 1 site
+xdata	clock	0xD147	fracpll_frac_en	READ note 97 s5: instance 1 of the S fractional PLLs at D100 + 0x40 n, MS2131 D140 layout; b31s census 2 sites
+xdata	clock	0xD148	fracpll_nint	READ note 97 s5: instance 1 of the S fractional PLLs at D100 + 0x40 n, MS2131 D140 layout; b31s census 1 site
+xdata	clock	0xD149	fracpll_frac	READ note 97 s5: instance 1 of the S fractional PLLs at D100 + 0x40 n, MS2131 D140 layout; b31s census 1 site
+xdata	clock	0xD14F	fracpll_ctl15	READ note 97 s5: instance 1 of the S fractional PLLs at D100 + 0x40 n, MS2131 D140 layout; b31s census 1 site
+xdata	clock	0xD150	fracpll_ctl16	READ note 97 s5: instance 1 of the S fractional PLLs at D100 + 0x40 n, MS2131 D140 layout; b31s census 1 site
+xdata	clock	0xD156	fracpll_status	READ note 97 s5: instance 1 of the S fractional PLLs at D100 + 0x40 n, MS2131 D140 layout; b31s census 2 sites
+xdata	ddc	0xFD17	ddc_status	MEASURED as MS2131: b31s-cal EXACT _ddc_read B0:99E6 and 1 more
+xdata	ddc	0xFD80	ddc_slave	MEASURED as MS2131: b31s-cal EXACT _ddc_read B0:99E6 and 1 more
+xdata	ddc	0xFD81	ddc_offset	MEASURED as MS2131: b31s-cal EXACT _ddc_read B0:99E6 and 1 more
+xdata	ddc	0xFD83	ddc_data	MEASURED as MS2131: b31s-cal EXACT _ddc_read B0:99E6 and 1 more
+xdata	ddc	0xFD84	ddc_cmd	MEASURED as MS2131: b31s-cal EXACT _ddc_read B0:99E6 and 1 more
+xdata	ddc	0xFD87	ddc_ctrl	READ note 97 s5: FD00-FDFF same on S; b31s census 2 sites
+xdata	ddc	0xFD88	ddc_seg_pointer	MEASURED as MS2131: b31s-cal EXACT _ddc_read_seg B0:9AF0
+xdata	ddc	0xFD8A	ddc_seg_index	MEASURED as MS2131: b31s-cal EXACT _ddc_read_seg B0:9AF0
+xdata	ddc	0xFD8B	ddc_timing_a	READ note 97 s5: FD00-FDFF same on S; b31s census 1 site
+xdata	ddc	0xFD8D	ddc_timing_b	READ note 97 s5: FD00-FDFF same on S; b31s census 1 site
+xdata	ddc	0xFDA0	ddc_fifo	MEASURED as MS2131: b31s-cal EXACT _ddc_read B0:99E6 and 1 more
+xdata	edid	0xF900	edid_ram	MEASURED as MS2131: b31s-cal EXACT _hdmi_rx_edid_config B0:97F6
+xdata	evt	0xEF80	pdec_ists	MEASURED as MS2131: b31s-cal EXACT _hdmi_rx_pdec_interrupt_get_status B0:AA44 and 1 more
+xdata	evt	0xEF88	pdec_iclr	MEASURED as MS2131: b31s-cal EXACT _hdmi_rx_pdec_interrupt_get_status B0:AA44
+xdata	evt	0xEFB0	afifo_ists	MEASURED as MS2131: b31s-cal EXACT _audio_fifo_interrupt_get_status B0:AAA8 and 1 more
+xdata	evt	0xEFB8	afifo_iclr	MEASURED as MS2131: b31s-cal EXACT _audio_fifo_interrupt_get_status B0:AAA8
+xdata	evt	0xEFC8	md_ists	MEASURED as MS2131: b31s-cal EXACT _hdmi_rx_get_mdt_interrupt_status B0:A90E and 1 more
+xdata	evt	0xEFD0	md_iclr	MEASURED as MS2131: b31s-cal EXACT _hdmi_rx_get_mdt_interrupt_status B0:A90E
+xdata	evt	0xEFE0	hdmi_ists	MEASURED as MS2131: b31s-cal EXACT _hdmi_reg_read B0:9E07 and 5 more
+xdata	evt	0xEFE8	hdmi_iclr	MEASURED as MS2131: b31s-cal EXACT _hdmi_reg_read B0:9E07 and 4 more
+xdata	evt	0xEFF0	sw_rst	MEASURED as MS2131: b31s-cal EXACT _hdmi_rx_controller_reset B0:835F
+xdata	hdcp	0xE0C0	hdcp_ctrl	MEASURED as MS2131: b31s-cal EXACT hdmi_rx_hdcp_encryption_enable B0:A7E1
+xdata	hdcp	0xE0CC	hdcp_bksv1	MEASURED as MS2131: b31s-cal EXACT _hdmi_rx_controller_hdcp_init B0:9554
+xdata	hdcp	0xE0D8	hdcp_key1	MEASURED as MS2131: b31s-cal EXACT _hdmi_rx_controller_hdcp_init B0:9554
+xdata	hdcp	0xE0FC	hdcp_sts	MEASURED as MS2131: b31s-cal EXACT hdmi_rx_controller_hdcp_get_status B0:A7F6
+xdata	id	0xFF00	chip_id	READ note 97 s5: FF00-FF02 same on S; no b31s census site
+xdata	ireg	0xE2C8	ireg_index	MEASURED as MS2131: b31s-cal EXACT _hdmi_reg_read B0:9E07 and 3 more
+xdata	ireg	0xE2CC	ireg_wdata	MEASURED as MS2131: b31s-cal EXACT _hdmi_reg_write B0:8113 and 1 more
+xdata	ireg	0xE2D0	ireg_rdata	MEASURED as MS2131: b31s-cal EXACT _hdmi_reg_read B0:9E07 and 1 more
+xdata	ireg	0xE2D4	ireg_cmd	MEASURED as MS2131: b31s-cal EXACT _hdmi_reg_read B0:9E07 and 3 more
+xdata	mjpeg	0xFE00	mjpeg_head	MEASURED MS2131 0xF800: b31s-cal RELOC mjpeg_head_clear B1:CF81 F800>FE00; READ note 97 s5 F800-F827 -> FE00; b31s census 1 site
+xdata	mjpeg	0xFE04	mjpeg_frame_height	READ note 97 s5: MS2131 0xF804, F800-F827 -> FE00; b31s census 1 site
+xdata	mjpeg	0xFE06	mjpeg_cfg_a	READ note 97 s5: MS2131 0xF806, F800-F827 -> FE00; b31s census 1 site
+xdata	mjpeg	0xFE0A	mjpeg_frame_128px_last	READ note 97 s5: MS2131 0xF80A, F800-F827 -> FE00; b31s census 2 sites
+xdata	mjpeg	0xFE0C	mjpeg_frame_width	READ note 97 s5: MS2131 0xF80C, F800-F827 -> FE00; b31s census 1 site
+xdata	mjpeg	0xFE0E	mjpeg_cfg_b	READ note 97 s5: MS2131 0xF80E, F800-F827 -> FE00; b31s census 1 site
+xdata	mjpeg	0xFE12	mjpeg_blk0	READ note 97 s5: MS2131 0xF812, F800-F827 -> FE00; b31s census 1 site
+xdata	mjpeg	0xFE16	mjpeg_blk1	READ note 97 s5: MS2131 0xF816, F800-F827 -> FE00; b31s census 1 site
+xdata	mjpeg	0xFE1A	mjpeg_blk2	READ note 97 s5: MS2131 0xF81A, F800-F827 -> FE00; b31s census 1 site
+xdata	mjpeg	0xFE1E	mjpeg_cfg_c	READ note 97 s5: MS2131 0xF81E, F800-F827 -> FE00; b31s census 1 site
+xdata	mjpeg	0xFE20	mjpeg_ctrl	READ note 97 s5: MS2131 0xF820, F800-F827 -> FE00; b31s census 15 sites
+xdata	mjpeg	0xFE21	enc_width	READ note 97 s5: MS2131 0xF821, F800-F827 -> FE00; b31s census 2 sites
+xdata	mjpeg	0xFE23	enc_height	READ note 97 s5: MS2131 0xF823, F800-F827 -> FE00; b31s census 1 site
+xdata	mjpeg	0xFE26	mjpeg_qtab_index	MEASURED MS2131 0xF826: b31s-cal RELOC _lut128_load B1:CF8A F826>FE26; READ note 97 s5 F800-F827 -> FE00; b31s census 1 site
+xdata	mjpeg	0xFE27	mjpeg_qtab_data	MEASURED MS2131 0xF827: b31s-cal RELOC _lut128_load B1:CF8A F827>FE27; READ note 97 s5 F800-F827 -> FE00; b31s census 1 site
+xdata	output	0xF638	otg_htotal	READ note 97 s13: OTG_HTOTAL, twin of MS2131 0xF622; b31s census 1 site
+xdata	output	0xF63A	otg_vtotal	READ note 97 s13: OTG_VTOTAL, twin of MS2131 0xF624; b31s census 1 site
+xdata	output	0xF63C	otg_hsync	READ note 97 s13: OTG_HSYNC, twin of MS2131 0xF626; b31s census 1 site
+xdata	output	0xF63E	otg_vsync	READ note 97 s13: OTG_VSYNC, twin of MS2131 0xF628; b31s census 1 site
+xdata	phy	0xE2C0	snps_phyg3_ctrl	MEASURED as MS2131: b31s-cal EXACT _clock_rate_apply B0:81C9 and 2 more
+xdata	phy	0xE2E0	i2cm_phyg3_ss_cnts	MEASURED as MS2131: b31s-cal EXACT _clock_rate_apply B0:81C9
+xdata	phy	0xE2E4	phy_mode	MEASURED as MS2131: b31s-cal EXACT _clock_rate_apply B0:81C9 and 3 more
+xdata	phy	0xF5C1	rx_eq_tap	MEASURED as MS2131: b31s-cal EXACT _rx_eq_set B1:CCA9
+xdata	picture	0xFC80	sharpness	READ note 97 s5: MS2131 0xF6B0, F6B0-F6EA -> FC80; b31s census 2 sites
+xdata	picture	0xFC8E	luma_proc	READ note 97 s5: MS2131 0xF6BE, F6B0-F6EA -> FC80; b31s census 2 sites
+xdata	picture	0xFC8F	chroma_proc	READ note 97 s5: MS2131 0xF6BF, F6B0-F6EA -> FC80; b31s census 2 sites
+xdata	picture	0xFC90	brightness	READ note 97 s5: MS2131 0xF6C0, F6B0-F6EA -> FC80; b31s census 1 site
+xdata	picture	0xFC91	contrast	READ note 97 s5: MS2131 0xF6C1, F6B0-F6EA -> FC80; b31s census 2 sites
+xdata	picture	0xFC92	saturation	READ note 97 s5: MS2131 0xF6C2, F6B0-F6EA -> FC80; b31s census 2 sites
+xdata	picture	0xFC93	hue	READ note 97 s5: MS2131 0xF6C3, F6B0-F6EA -> FC80; b31s census 1 site
+xdata	receiver	0xE000	hdmi_setup_ctrl	MEASURED as MS2131: b31s-cal EXACT hdmi_rx_controller_hpd_set B0:A7BC
+xdata	receiver	0xE080	hdmi_mode_recover	READ note 97 s5: E000-E0FF same on S; b31s census 1 site
+xdata	receiver	0xE084	hdmi_error_protect	READ note 97 s5: E000-E0FF same on S; b31s census 1 site
+xdata	receiver	0xE090	hdmi_sync_ctrl	MEASURED as MS2131: b31s-cal EXACT hdmi_rx_controller_hdcp_data_enable B0:825E
+xdata	receiver	0xE0A8	hdmi_dcm_ctrl	READ note 97 s5: E000-E0FF same on S; b31s census 2 sites
+xdata	receiver	0xE0B0	hdmi_vm_cfg_ch_0_1	MEASURED as MS2131: b31s-cal EXACT _hdmi_rx_set_avmute_black_color B0:82DA
+xdata	receiver	0xE0B4	hdmi_vm_cfg_ch_2	MEASURED as MS2131: b31s-cal EXACT _hdmi_rx_set_avmute_black_color B0:82DA
+xdata	receiver	0xE0BC	hdmi_sts	MEASURED as MS2131: b31s-cal EXACT hdmi_status_get_color_depth B0:A984 and 1 more
+xdata	receiver	0xE33C	pdec_err_filter	READ note 97 s5: E300-E3FF same on S; b31s census 2 sites
+xdata	receiver	0xE344	pdec_asp_err	MEASURED as MS2131: b31s-cal EXACT pdec_asp_err_get B0:A872
+xdata	receiver	0xE360	pdec_sts	MEASURED as MS2131: b31s-cal EXACT hdmi_rx_controller_dvidet B0:A96E
+xdata	receiver	0xE368	pdec_vsi_payload0	MEASURED as MS2131: b31s-cal EXACT pdec_get_3D_structure B0:88E9 and 2 more
+xdata	receiver	0xE380	pdec_gcp_avmute	MEASURED as MS2131: b31s-cal EXACT _hdmi_rx_controller_get_input_config B0:86CD and 1 more
+xdata	receiver	0xE3A0	pdec_avi_hb	MEASURED as MS2131: b31s-cal EXACT _hdmi_rx_controller_get_input_config B0:86CD and 2 more
+xdata	receiver	0xE3A4	pdec_avi_pb	MEASURED as MS2131: b31s-cal EXACT _hdmi_rx_controller_get_input_config B0:86CD and 6 more
+xdata	receiver	0xE400	ceavid_config	MEASURED as MS2131: b31s-cal EXACT ceavid_bit1_apply B0:AC7C and 1 more
+xdata	receiver	0xE408	ceavid_hconfig_lo	READ note 97 s5: E400-E4FF same on S; no b31s census site
+xdata	receiver	0xE40C	ceavid_hconfig_hi	READ note 97 s5: E400-E4FF same on S; no b31s census site
+xdata	receiver	0xE410	ceavid_vconfig_lo	READ note 97 s5: E400-E4FF same on S; no b31s census site
+xdata	receiver	0xE414	ceavid_vconfig_hi	READ note 97 s5: E400-E4FF same on S; no b31s census site
+xdata	receiver	0xE800	hdmi20_control	MEASURED as MS2131: b31s-cal EXACT errdet_clr B0:846A and 2 more
+xdata	receiver	0xE808	scdc_config	MEASURED as MS2131: b31s-cal EXACT errdet_read_enable B0:A519
+xdata	receiver	0xE824	scdc_regs1	MEASURED as MS2131: b31s-cal EXACT _errdet_counter B0:A56B
+xdata	receiver	0xE828	scdc_regs2	MEASURED as MS2131: b31s-cal EXACT _errdet_counter B0:A56B
+xdata	scaler	0xF610	scaler_in_w	READ note 97 s13: S1_IN_W, twin of MS2131 0xF604; b31s census 1 site
+xdata	scaler	0xF612	scaler_in_h	READ note 97 s13: S1_IN_H, twin of MS2131 0xF60C; b31s census 1 site
+xdata	scaler	0xF614	out_width	READ note 97 s13: S1_WIN_W, twin of MS2131 0xF606; b31s census 1 site
+xdata	scaler	0xF616	out_height	READ note 97 s13: S1_WIN_H, twin of MS2131 0xF60E; b31s census 1 site
+xdata	scaler	0xF622	scale_win_w	READ note 97 s13: S2_IN_W, twin of MS2131 0xF660; b31s census 2 sites
+xdata	scaler	0xF626	scale_win_h	READ note 97 s13: S2_IN_H, twin of MS2131 0xF662; b31s census 2 sites
+xdata	scaler	0xF62E	hscale	READ note 97 s13: S2_HRATIO, Q12, twin of MS2131 0xF65B; b31s census 2 sites
+xdata	scaler	0xF630	vscale	READ note 97 s13: S2_VRATIO, Q12, twin of MS2131 0xF65D; b31s census 2 sites
+xdata	scaler	0xFCB9	video_mute	MEASURED MS2131 0xF6E9: b31s-cal RELOC video_status_get B1:C9B0 F6E9>FCB9; READ note 97 s5 F6B0-F6EA -> FC80; b31s census 3 sites
+xdata	serm	0xFD04	serm_mode	MEASURED as MS2131: b31s-cal EXACT _hd_tx_phy_init B0:A362 and 3 more
+xdata	serm	0xFD1C	serm_status	MEASURED as MS2131: b31s-cal EXACT _serm_read16 B0:A49D and 2 more
+xdata	serm	0xFD20	serial_status_ack	MEASURED as MS2131: b31s-cal EXACT _ddc_read B0:99E6 and 4 more
+xdata	serm	0xFDE1	serm_reg	MEASURED as MS2131: b31s-cal EXACT _serm_read16 B0:A49D and 2 more
+xdata	serm	0xFDE2	serm_arg	MEASURED as MS2131: b31s-cal EXACT _serm_write16 B0:A328 and 1 more
+xdata	serm	0xFDE4	serm_result	MEASURED as MS2131: b31s-cal EXACT _serm_read16 B0:A49D
+xdata	serm	0xFDE6	serm_go	MEASURED as MS2131: b31s-cal EXACT _serm_read16 B0:A49D and 2 more
+xdata	serm	0xFDE9	serm_ctrl	READ note 97 s5: FD00-FDFF same on S; b31s census 2 sites
+xdata	serm	0xFDEB	serm_timing_a	READ note 97 s5: FD00-FDFF same on S; b31s census 1 site
+xdata	serm	0xFDED	serm_timing_b	READ note 97 s5: FD00-FDFF same on S; b31s census 1 site
+xdata	stream	0xF720	iso_ctl	MEASURED MS2131 0xF120: b31s-cal CONST _uvc_stream_start C:3466 F120>F720; READ note 97 s5 F100-F16F -> F700; b31s census 3 sites
+xdata	stream	0xF724	iso_window	MEASURED MS2131 0xF124: b31s-cal CONST _uvc_stream_start C:3466 F124>F724; READ note 97 s5 F100-F16F -> F700; b31s census 1 site
+xdata	stream	0xF726	iso_bytes	READ note 97 s5: MS2131 0xF126, F100-F16F -> F700; b31s census 1 site
+xdata	stream	0xF728	iso_buf_addr	MEASURED MS2131 0xF128: b31s-cal CONST _uvc_stream_start C:3466 F128>F728; READ note 97 s5 F100-F16F -> F700; b31s census 1 site
+xdata	stream	0xF72A	iso_pkt_size16	MEASURED MS2131 0xF12A: b31s-cal CONST _uvc_stream_start C:3466 F12A>F72A; READ note 97 s5 F100-F16F -> F700; b31s census 5 sites
+xdata	stream	0xF72E	iso_packets	MEASURED MS2131 0xF12E: b31s-cal CONST _uvc_stream_start C:3466 F12E>F72E; READ note 97 s5 F100-F16F -> F700; b31s census 1 site
+xdata	sys	0xF007	capture_ctl	READ note 97 s5: F000-F00F same on S; b31s census 16 sites
+xdata	sys	0xF00E	clk_gate	READ note 97 s5: F000-F00F same on S; b31s census 4 sites
+xdata	sys	0xF015	unit_off	MEASURED b31s census 12 sites, bits 0 and 2 set and cleared, bit 4 cleared and tested (note 97 s5 row F014-F016 UNPROVEN)
+xdata	sys	0xF01F	pin_mux	MEASURED as MS2131: b31s-cal EXACT _pin_mux_select B1:B263
+xdata	sys	0xF024	src_detect	MEASURED as MS2131: b31s-cal EXACT src_detect_bit B0:97EE
+xdata	sys	0xF051	timer0_en	MEASURED as MS2131: b31s-cal EXACT timer0_start C:7AC0
+xdata	sys	0xF052	timer0_reload	MEASURED as MS2131: b31s-cal EXACT timer0_start C:7AC0
+xdata	sys	0xF054	timer0_pend_clr	MEASURED as MS2131: b31s-cal EXACT timer0_start C:7AC0
+xdata	sys	0xF055	int1_pend_clr	MEASURED as MS2131: b31s-cal EXACT int1_isr C:7A3A
+xdata	sys	0xF062	edid_gate	MEASURED as MS2131: b31s-cal EXACT _hdmi_rx_audio_config B0:90F3 and 1 more
+xdata	timing	0xE094	hdmi_ckm_evltm	READ note 97 s5: E000-E0FF same on S; b31s census 1 site
+xdata	timing	0xE098	hdmi_ckm_f	READ note 97 s5: E000-E0FF same on S; b31s census 1 site
+xdata	timing	0xE09C	hdmi_ckm_result	MEASURED as MS2131: b31s-cal EXACT hdmi_rx_get_tmds_clk B0:A830
+xdata	timing	0xE144	md_hctrl2	READ note 97 s5: E100-E1FF same on S; b31s census 1 site
+xdata	timing	0xE148	md_ht0	MEASURED as MS2131: b31s-cal EXACT mdt_get_hfreq B0:A8E7
+xdata	timing	0xE14C	md_ht1	READ note 97 s5: E100-E1FF same on S; no b31s census site
+xdata	timing	0xE15C	md_vsc	READ note 97 s5: E100-E1FF same on S; no b31s census site
+xdata	timing	0xE160	md_vtc	READ note 97 s5: E100-E1FF same on S; no b31s census site
+xdata	timing	0xE168	md_val	MEASURED as MS2131: b31s-cal EXACT _hdmi_rx_get_input_timing B0:8A0A
+xdata	timing	0xE16C	md_vth	READ note 97 s5: E100-E1FF same on S; b31s census 1 site
+xdata	timing	0xE170	md_vtl	MEASURED as MS2131: b31s-cal EXACT _hdmi_rx_get_input_timing B0:8A0A
+xdata	timing	0xE174	md_il_ctrl	READ note 97 s5: E100-E1FF same on S; b31s census 2 sites
+xdata	timing	0xE180	md_sts	MEASURED as MS2131: b31s-cal EXACT hdmi_rx_controller_mdt_syncvalid B0:A887 and 1 more
+xdata	timing	0xE184	md_htiming1	READ note 97 s5: E100-E1FF same on S; no b31s census site
+xdata	timing	0xE188	md_htiming2	READ note 97 s5: E100-E1FF same on S; no b31s census site
+xdata	timing	0xE18C	md_vtiming1	READ note 97 s5: E100-E1FF same on S; no b31s census site
+xdata	timing	0xE190	md_vtiming2	MEASURED as MS2131: b31s-cal EXACT _hdmi_rx_get_input_timing B0:8A0A
+xdata	timing	0xE194	md_vtiming3	MEASURED as MS2131: b31s-cal EXACT _hdmi_rx_get_input_timing B0:8A0A
+xdata	timing	0xE198	md_htiming1_ll	MEASURED as MS2131: b31s-cal EXACT _measure_into B0:9D2E
+xdata	timing	0xE19C	md_htiming2_ll	MEASURED as MS2131: b31s-cal EXACT _measure_into B0:9D2E
+xdata	timing	0xF03C	csc_ctrl	READ note 97 s5: F03C-F03E same on S; b31s census 2 sites
+xdata	timing	0xF03D	pixel_rep_ctrl	READ note 97 s5: F03C-F03E same on S; b31s census 2 sites
+xdata	transmitter	0xFB02	hd_tx_shell_status	MEASURED as MS2131: b31s-cal EXACT hd_tx_shell_hpd B0:AEDC
+xdata	transmitter	0xFB03	hd_tx_shell_dvi	MEASURED as MS2131: b31s-cal EXACT hd_tx_shell_set_hd_out B0:ADCF
+xdata	transmitter	0xFB05	hd_tx_shell_dc_dbg	MEASURED as MS2131: b31s-cal EXACT hd_tx_shell_init B0:8EEF
+xdata	transmitter	0xFB06	hd_tx_shell_swrst	READ note 97 s5: FB00-FB7F same on S; no b31s census site
+xdata	transmitter	0xFB07	hd_tx_shell_avmute	MEASURED as MS2131: b31s-cal EXACT hd_tx_shell_audio_mute_enable B0:ADB8 and 1 more
+xdata	transmitter	0xFB08	hd_tx_shell_mode	MEASURED as MS2131: b31s-cal EXACT _hd_tx_shell_set_color_depth B0:AE17 and 1 more
+xdata	transmitter	0xFB09	hd_tx_shell_info_ver	MEASURED as MS2131: b31s-cal EXACT _hdmi_send_avi_infoframe B0:8CDC and 1 more
+xdata	transmitter	0xFB0A	hd_tx_shell_info_type	MEASURED as MS2131: b31s-cal EXACT _hdmi_send_avi_infoframe B0:8CDC and 1 more
+xdata	transmitter	0xFB0B	hd_tx_shell_info_len	MEASURED as MS2131: b31s-cal EXACT _hdmi_send_avi_infoframe B0:8CDC and 1 more
+xdata	transmitter	0xFB0D	hd_tx_shell_info_pack	MEASURED as MS2131: b31s-cal EXACT _hdmi_send_avi_infoframe B0:8CDC and 1 more
+xdata	transmitter	0xFB0E	hd_tx_shell_ctrl	MEASURED as MS2131: b31s-cal EXACT _hdmi_send_avi_infoframe B0:8CDC
+xdata	transmitter	0xFB0F	hd_tx_shell_cfg	MEASURED as MS2131: b31s-cal EXACT _hdmi_send_vendor_infoframe B0:8E73
+xdata	transmitter	0xFB30	hd_tx_audio_cfg	MEASURED as MS2131: b31s-cal EXACT _hd_tx_shell_set_audio_mode B0:8F12
+xdata	transmitter	0xFB31	hd_tx_audio_rate	MEASURED as MS2131: b31s-cal EXACT _hd_tx_shell_set_audio_rate B0:8BD4 and 1 more
+xdata	transmitter	0xFB32	hd_tx_audio_ch_en	READ note 97 s5: FB00-FB7F same on S; no b31s census site
+xdata	transmitter	0xFB35	hd_tx_audio_cfg_i2s	MEASURED as MS2131: b31s-cal EXACT _hd_tx_shell_set_audio_bits B0:AE03
+xdata	transmitter	0xFB70	hd_tx_shell_volume_cfg0	MEASURED as MS2131: b31s-cal EXACT hd_tx_shell_init B0:8EEF
+xdata	transmitter	0xFD00	hd_tx_misc_clk	MEASURED as MS2131: b31s-cal EXACT hd_tx_shell_init B0:8EEF and 1 more
+xdata	transmitter	0xFD01	hd_tx_misc_rst	MEASURED as MS2131: b31s-cal EXACT _hd_tx_shell_set_audio_mode B0:8F12 and 2 more
+xdata	transmitter	0xFD02	hd_tx_misc_aclk	MEASURED as MS2131: b31s-cal EXACT _hd_tx_shell_set_audio_mode B0:8F12 and 1 more
+xdata	usb	0xF706	ep5_xfer_size	READ note 97 s5: MS2131 0xF106, F100-F16F -> F700; b31s census 1 site

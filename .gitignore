@@ -1,0 +1,36 @@
+# User-supplied ROM dumps and extracted non-redistributable assets
+roms/
+assets/
+build/
+hdcp_keys.h
+
+# Keil C51 / A51 / LX51 / OHX51 build outputs and temporary files
+*.bin
+*.rom
+*.code
+*.hex
+*.ihx
+*.h386
+*.raw
+*.LST
+*.lst
+*.OBJ
+*.obj
+*.M51
+*.m51
+*.map
+*.log
+*.tmp
+*.bak
+*.lock
+*.a
+*.lib
+*.exe
+*.pdf
+*.png
+*.zip
+
+# Python caches
+__pycache__/
+*.py[cod]
+.venv*/

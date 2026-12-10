@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""Derive the vendor object order from the image, for s8link --order.
+
+LX51 places segments of one class largest first and keeps link order among equal sizes
+(note 91, toys). So two equal size CODE/CONST segments from different modules, in image
+order, say which module was linked first. ?C_INITSEG is concatenated in link order, so its
+record runs say the same. Both give edges; a topological sort with the current order as the
+tie break is the order. Edges that close a cycle are reported, not used.
+
+Inputs, from the previous link's build directory: out/link.cmd and out/homes.tsv (s8cmp).
+usage: s8order [--target NAME] [--dir DIR] > <link>/order.txt   (report on stderr)
+  --target  as s8link's (default ms2131)
+  --dir     the s8link build directory (default as s8link's)
+"""
+import bisect, collections, heapq, os, re, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+sys.path.insert(0, ROOT + '/tools/lib')
+import target
+TGT = target.get(sys.argv[sys.argv.index('--target') + 1] if '--target' in sys.argv else 'ms2131')
+OUT = os.path.abspath(sys.argv[sys.argv.index('--dir') + 1] if '--dir' in sys.argv
+                      else ROOT + '/build/link'
+                      + ('' if TGT['name'] == 'ms2131' else '-' + TGT['name'])) + '/out'
+IMG = target.image(TGT)
+
+
+def modof(seg):
+    if seg.startswith('?PR?') or seg.startswith('?CO?') or seg.startswith('?XD?') or \
+       seg.startswith('?DT?') or seg.startswith('?BI?') or seg.startswith('?ID?'):
+        parts = seg[4:].split('?')
+        return parts[-1] if len(parts) > 1 and not parts[-1].isdigit() else parts[0]
+    return None
+
+
+# current link order
+cur = re.findall(r'OBJ\\([A-Z0-9_]+)\.obj', open(OUT + '/link.cmd').read(), re.I)
+cur = [c.upper() for c in cur]
+rank = {m: i for i, m in enumerate(cur)}
+def canon(m):
+    if m in rank:
+        return m
+    c = [x for x in cur if x.startswith(m)]
+    return c[0] if len(c) == 1 else None
+
+edges = collections.defaultdict(set)
+why = {}
+# 1. equal size segments
+bysize = collections.defaultdict(list)
+H = sorted(int(l.split('\t')[2], 16) for l in open(OUT + '/homes.tsv') if l.split('\t')[2] != '-')
+H.append(len(IMG))
+def vlen(h):
+    # the image's segment at h ends where the next homed segment starts
+    return H[bisect.bisect_right(H, h)] - h
+badlen = 0
+for ln in open(OUT + '/homes.tsv'):
+    nm, start, home, n, cls = ln.rstrip('\n').split('\t')
+    if home != '-' and vlen(int(home, 16)) != int(n) and not nm.startswith('?CO?'):
+        badlen += 1
+        continue
+    if home == '-' or nm.endswith('?0') or nm in ('?C_INITSEG', '?C?LIB_CODE', '?C?LDIV', '?CO?MAIN'):
+        continue
+    m = canon(modof(nm) or '')
+    if m is None:
+        continue
+    bysize[(cls, int(n))].append((int(home, 16), m, nm))
+ntie = 0
+for k, v in bysize.items():
+    v.sort()
+    for (h1, m1, n1), (h2, m2, n2) in zip(v, v[1:]):
+        if m1 != m2:
+            ntie += 1
+            edges[m1].add(m2)
+            why.setdefault((m1, m2), 'tie %s %d: %s@%04X before %s@%04X' % (k[0], k[1], n1, h1, n2, h2))
+
+# 2. ?C_INITSEG record runs in the image: the target's module chain.
+CHAIN = TGT['chain']
+runs = [(m, k + 1) for k, m in enumerate(CHAIN) if m in rank]
+for a, b in zip(CHAIN, CHAIN[1:]):
+    edges[a].add(b)
+    why[(a, b)] = 'initseg: %s before %s' % (a, b)
+
+# topological sort, current order as tie break; drop edges that close a cycle
+def reach(a, b, E):
+    st, sn = [a], set()
+    while st:
+        x = st.pop()
+        if x == b:
+            return True
+        for y in E[x]:
+            if y not in sn:
+                sn.add(y); st.append(y)
+    return False
+E = collections.defaultdict(set)
+dropped = []
+# initseg edges first (one table, total order), then ties
+order_edges = sorted(why, key=lambda e: (not why[e].startswith('initseg'), why[e]))
+for a, b in order_edges:
+    if reach(b, a, E):
+        dropped.append(why[(a, b)])
+    else:
+        E[a].add(b)
+indeg = collections.Counter()
+for a in E:
+    for b in E[a]:
+        indeg[b] += 1
+h = [(rank[m], m) for m in cur if indeg[m] == 0]
+heapq.heapify(h)
+out = []
+while h:
+    _, m = heapq.heappop(h)
+    out.append(m)
+    for b in E[m]:
+        indeg[b] -= 1
+        if indeg[b] == 0:
+            heapq.heappush(h, (rank[b], b))
+print('\n'.join(out))
+print('segments whose length differs from the image gap (not used for ties): %d' % badlen, file=sys.stderr)
+print('tie edges %d, initseg runs %d (%s), edges kept %d, dropped (cycle) %d'
+      % (ntie, len(runs), ' '.join('%s@%d' % r for r in runs), sum(len(v) for v in E.values()), len(dropped)), file=sys.stderr)
+for d in dropped:
+    print('  dropped: ' + d, file=sys.stderr)

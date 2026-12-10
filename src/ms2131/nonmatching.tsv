@@ -1,0 +1,16 @@
+# Reconstructions that are believed right but do not reproduce the bytes yet.
+#
+# Same six columns as manifest.tsv: addr, size, srcfile, func, regfile, directives. The
+# difference is what a row asserts. A manifest row asserts byte identity and tools/progress
+# rejects it otherwise. A row here asserts only that this source, function and directive set
+# is the best reconstruction of that address so far, so tools/progress --decompiled can
+# score it and report how many bytes it actually reproduces.
+#
+# This is the register decomp projects keep for NON_MATCHING functions. Without it there is
+# nothing to score: an unmatched address has no recorded source, function name or
+# directives anywhere, and pairing addresses with source files by guesswork produces
+# nonsense, including scores above 100 percent.
+#
+# A row graduates to manifest.tsv the moment it matches. Nothing here counts as progress
+# toward byte identity; it counts toward knowing what the firmware does.
+addr	size	srcfile	func	regfile	directives

@@ -1,0 +1,12 @@
+# work/decomp/b31s/cal.tsv (tools/c51rows --target b31s-cal --jobs 1) against the calibration
+# work/scratch/s4/oracle/calib_b31s.tsv, projected as work/plan/s-stage1/plan.md 6.1 (addr,
+# srcfile, func, verdict, evidence; - for MISS): 1 row differs, C:6582 below. at against its
+# addr: 0 differ. span against its own_bytes + unpacked_bytes: the rows below. masked has no
+# calibration column: a change against the cal.tsv before it is a row below with that value.
+addr	srcfile	func	column	calibration	cal.tsv	cause
+B0:90F3	hdmi_rx_phy.c	_hdmi_rx_audio_config	span	375	366	MEASURED: calib_b31s.tsv prints own 283 + unpacked 92; the row's byte set in calib_b31s.pkl has 366 bytes, the span s8match prints
+B0:9FF6	hdmi_rx_phy.c	_phy_read	span	542	533	MEASURED: calib_b31s.tsv prints own 376 + unpacked 166; the row's byte set in calib_b31s.pkl has 533 bytes, the span s8match prints
+C:6582	usb_device_ctrl.c	_dwc3_ep0_start_control_status	verdict	MISS	EXACT	MEASURED: s8oracle lets a listing end by running into its callee at the end of a merged tail longer than its jump (Matcher.tail_ends), where the calibration's oracle allowed that in own bytes only; the tail is ep0_data_stage_submit's (AJMP C:646F at C:65C6), which runs into _dwc3_ep0_start_trans at C:6476
+C:6582	usb_device_ctrl.c	_dwc3_ep0_start_control_status	evidence	-	55	the verdict row above
+C:6582	usb_device_ctrl.c	_dwc3_ep0_start_control_status	span	-	106	the verdict row above
+C:6743	usb_device_ctrl.c	dwc3_ep0_xfernotready	masked	5	3	MEASURED: its callee _dwc3_ep0_start_control_status is placed at C:6582 now (00-place.tsv), so the call operand is proven, not read from the image

@@ -1,0 +1,13 @@
+#!/bin/zsh
+# Headless Keil BL51.EXE wrapper.
+export WINEDEBUG=-all
+export WINEDLLOVERRIDES='winemenubuilder.exe=d;mscoree=d;mshtml=d'
+export DISPLAY=
+export WINEPREFIX="${WINEPREFIX:-$HOME/.wine}"
+keil_root="${KEIL_ROOT:-$WINEPREFIX/drive_c/Keil_v5/C51}"
+keil_bin="${KEIL_BIN:-$keil_root/BIN}"
+
+wineserver -p >/dev/null 2>&1 </dev/null || true
+pgrep -f 'system32.services.exe' >/dev/null || wine cmd /c exit </dev/null >/dev/null 2>&1
+cd "$keil_bin"
+exec wine BL51.EXE "$@"

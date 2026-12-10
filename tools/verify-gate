@@ -1,0 +1,209 @@
+#!/usr/bin/env python3
+"""The stage 1 gate: src/ms2131 still builds both images byte for byte, and every tool that
+judges it still prints what it printed when work/link/gate was taken.
+
+usage: stage1-gate [--dir DIR] [--baseline]
+  --dir       build directory, one subdirectory per target; every tool's output is kept
+              there (default work/scratch/stage1-gate)
+  --baseline  write work/link/gate from this run; refused unless the absolute checks pass.
+              work/decomp/b31s/cal.tsv is never written: it changes by hand with a row
+              in cal-changes.tsv (D10)
+
+Absolute checks: s8link 0 failed compiles and 0 differing bytes, its .bin equal to the
+image, an SN line in every Keil banner and none Eval, the same for every compile of the
+c51rows and progress runs (tools/c51 C51LOG, D/<target>/c51rows.log, D/ms2131/progress.log;
+D17), s8image equal to the reference flash file, c51regaudit 0 stale for each target,
+`tools/s8place b31s-cal --check` and `tools/s8place b31s --check` 0 problems (D9; the second
+judges every src/ms2131s row against b31s), `tools/s8twin` exit 0 (D10).
+Every check's output is also compared with work/link/gate: ref.txt holds the lines,
+<target>-c51rows.tsv and ms2131-progress.txt whole outputs; `tools/c51rows --target b31s-cal`
+is compared with work/decomp/b31s/cal.tsv (D10). One Keil job at a time (owner decision O9).
+One line per check, the first lines of the diff under a whole output that differs; exit 1 on
+any failure.
+"""
+import collections, difflib, json, os, re, subprocess, sys, time
+
+ROOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+sys.path.insert(0, ROOT + '/tools/lib')
+import target
+GATE = ROOT + '/targets/gate'
+DIR = os.path.abspath(sys.argv[sys.argv.index('--dir') + 1] if '--dir' in sys.argv
+                      else ROOT + '/build/verify-gate')
+BASE = '--baseline' in sys.argv
+HEADER = '''\
+# tools/verify-gate --baseline at %s, %s; one Keil job.
+# Rows: target, check, one line the check compares. Commands from the repo root, T the
+# target, D the gate's --dir:
+#   s8link       tools/s8link --target T --dir D/T --jobs 1 (lines compiled, pass,
+#                Program Size, LX51 RUN COMPLETE, placed)
+#   s8cmp        tools/s8cmp --target T --dir D/T (its JSON, keys sorted, on one line)
+#   s8initcmp    tools/s8initcmp --target T --dir D/T
+#   s8image      tools/s8image --target T --dir D/T (the line after its file name)
+#   c51regaudit  tools/c51regaudit (stdout and stderr)
+# Whole outputs beside this file:
+#   T-c51rows.tsv        tools/c51rows --jobs 1 --target T
+#   ms2131-progress.txt  C51JOBS=1 tools/progress
+'''
+
+ref = {}
+if not BASE:
+    for ln in open(GATE + '/ref.txt'):
+        if ln.strip() and not ln.startswith('#'):
+            t, c, s = ln.rstrip('\n').split('\t', 2)
+            ref.setdefault((t, c), []).append(s)
+new, copies, fails, nchk = [], [], 0, 0
+
+
+def read(p, mode='r'):
+    return open(p, mode).read() if os.path.exists(p) else None
+
+
+def run(out, *cmd, env=None):
+    """cmd from the repo root, stdout and stderr into the file out (never a pipe)."""
+    with open(out, 'w') as fh:
+        rc = subprocess.run(cmd, cwd=ROOT, stdin=subprocess.DEVNULL, stdout=fh,
+                            stderr=subprocess.STDOUT, env=env).returncode
+    return rc, read(out)
+
+
+def check(t, c, summary, ok=True, lines=(), out=None, base=None):
+    """ok: the absolute condition; lines: equal to ref.txt's for (t, c); out: a whole output
+    equal to base (default work/link/gate/<t>-<basename>)."""
+    global fails, nchk
+    nchk += 1
+    why = [] if ok else ['absolute check']
+    base = base or '%s/%s-%s' % (GATE, t, os.path.basename(out or ''))
+    if BASE:
+        new.extend('%s\t%s\t%s' % (t, c, s) for s in lines)
+        if out and base.startswith(GATE + '/'):
+            copies.append((out, base))
+    else:
+        if list(lines) != ref.get((t, c), []):
+            why.append('differs from ref.txt')
+        if out and read(out) != read(base):
+            why.append('%s differs from %s' % (os.path.relpath(out, ROOT), os.path.relpath(base, ROOT)))
+    fails += bool(why)
+    print('%-4s %-8s %-11s %s%s' % ('FAIL' if why else 'ok', t, c, summary,
+                                      ' (%s)' % ', '.join(why) if why else ''), flush=True)
+    if out and not BASE and read(out) != read(base):
+        d = difflib.unified_diff((read(base) or '').splitlines(), (read(out) or '').splitlines(),
+                                 lineterm='', n=0)
+        print('\n'.join('     ' + x for x in list(d)[2:12]), flush=True)
+
+
+def link(t):
+    T, d = target.get(t), DIR + '/' + t
+    os.makedirs(d + '/out', exist_ok=True)
+    # s8link writes the .bin only when LX51 made a hex: an old one would pass the cmp
+    for f in os.listdir(d + '/out'):
+        os.remove(d + '/out/' + f)
+    rc, s = run(d + '/s8link.txt', 'tools/s8link', '--target', t, '--dir', d, '--jobs', '1')
+    keep = [x for x in s.splitlines() if x.startswith(
+        ('compiled ', 'pass ', 'Program Size:', 'LX51 RUN COMPLETE', 'placed '))]
+    m = re.search(r'compiled \d+ units, (\d+) failed', s)
+    p = re.search(r'^placed .*differ: (\d+) of 65536, (\d+) of .*$', s, re.M)
+    check(t, 's8link', p.group(0) if p else 'no placed line',
+          rc == 0 and m and m.group(1) == '0' and p and p.groups() == ('0', '0'), keep)
+
+    clog, llog = read(d + '/out/compile.log') or '', read(d + '/out/link.log') or ''
+    units = len(re.findall(r'^==== ', clog, re.M))
+    sn = re.findall(r' - SN: (\S+)', clog)
+    lsn = re.findall(r'^LX51 .* - SN: (\S+)', llog, re.M)
+    check(t, 'keil', '%d of %d compile and %d link banner with an SN line, %d Eval'
+          % (len(sn), units, len(lsn), (sn + lsn).count('Eval')),
+          units and len(sn) == units and lsn and 'Eval' not in sn + lsn)
+
+    b, img = read('%s/out/%s.bin' % (d, t), 'rb'), target.image(T)
+    check(t, 'cmp', 'out/%s.bin %s the first %d bytes of %s' % (
+        t, 'equals' if b == img else 'DIFFERS from', len(img), os.path.relpath(T['img'], ROOT)),
+          b == img)
+
+    rc, s = run(d + '/s8cmp.json', 'tools/s8cmp', '--target', t, '--dir', d)
+    try:
+        j = json.loads(s)
+        line = json.dumps(j, sort_keys=True)
+        summary = '%d of %d segments in place, %d shifted, %d unhomed, %d DPTR sites, %d bytes differ' % (
+            j['segments_in_place'], j['segments'], j['segments_shifted'],
+            j['segments_unhomed'], j['dptr_fixups']['sites'], j['differ_64k'])
+    except (ValueError, KeyError):
+        line = summary = 'no JSON'
+    check(t, 's8cmp', summary, rc == 0, [line])
+
+    rc, s = run(d + '/s8initcmp.txt', 'tools/s8initcmp', '--target', t, '--dir', d)
+    check(t, 's8initcmp', s.splitlines()[-1] if s.strip() else 'no output', rc == 0,
+          s.splitlines())
+
+    rc, s = run(d + '/s8image.txt', 'tools/s8image', '--target', t, '--dir', d)
+    line = s.strip().split(': ', 1)[-1]
+    check(t, 's8image', line, rc == 0, [line])
+
+
+def c51log(t, name):
+    """a fresh D/t/name.log and the environment that makes tools/c51 append to it"""
+    log = '%s/%s/%s.log' % (DIR, t, name)
+    os.makedirs(os.path.dirname(log), exist_ok=True)
+    if os.path.exists(log):
+        os.remove(log)
+    return log, dict(os.environ, C51LOG=log)
+
+
+def keil_log(t, log, cached=False):
+    """every compile in a C51LOG file shows an SN line and none Eval; cached: the oracle
+    (s8match) may compile nothing"""
+    recs = re.split(r'^==== ', read(log) or '', flags=re.M)[1:]
+    sn = sum(len(re.findall(r'^C51 COMPILER V\S+ - SN: \S', r, re.M)) == 1 for r in recs)
+    ev = sum('Eval' in r for r in recs)
+    check(t, 'c51log', '%s: %d of %d compiles with one SN line, %d Eval'
+          % (os.path.basename(log), sn, len(recs), ev), sn == len(recs) and not ev and (recs or cached))
+
+
+def rows(t, base=None):
+    log, env = c51log(t, 'c51rows')
+    rc, s = run('%s/%s/c51rows.tsv' % (DIR, t), 'tools/c51rows', '--jobs', '1', '--target', t, env=env)
+    n = collections.Counter(x.split('\t')[3] for x in s.splitlines()[1:] if x.count('\t') > 3)
+    check(t, 'c51rows', ', '.join('%d %s' % (v, k) for k, v in sorted(n.items())) + ' of %d rows'
+          % sum(n.values()), rc == 0, out='%s/%s/c51rows.tsv' % (DIR, t), base=base)
+    keil_log(t, log, target.get(t)['oracle'] == 's8match')
+
+
+t0 = time.time()
+head = subprocess.run(['git', 'rev-parse', '--short', 'HEAD'], cwd=ROOT,
+                      capture_output=True, text=True).stdout.strip()
+if subprocess.run(['git', 'diff', '--quiet', 'HEAD', '--', 'tools', 'src', 'targets',
+                   'data'], cwd=ROOT).returncode:
+    head += ' with tracked edits'
+os.makedirs(DIR, exist_ok=True)
+rc, s = run(DIR + '/c51regaudit.txt', 'tools/c51regaudit')
+check('ms2131', 'c51regaudit', s.strip().splitlines()[-1], rc == 0, s.splitlines())
+for t in ('lib2027', 'b31s-cal'):
+    rc, s = run('%s/c51regaudit-%s.txt' % (DIR, t), 'tools/c51regaudit', '--target', t)
+    check(t, 'c51regaudit', s.strip().splitlines()[-1] if s.strip() else 'no output', rc == 0)
+rc, s = run(DIR + '/s8twin.txt', 'tools/s8twin')
+check('b31s', 's8twin', s.strip().splitlines()[-1] if s.strip() else 'no output', rc == 0)
+link('ms2131')
+link('lib2027')
+rows('ms2131')
+rows('lib2027')
+rc, s = run(DIR + '/s8place-check.txt', 'tools/s8place', 'b31s-cal', '--check')
+check('b31s-cal', 's8place', s.strip().splitlines()[-1] if s.strip() else 'no output',
+      rc == 0 and s.strip().endswith(' 0 problems'))
+rows('b31s-cal', ROOT + '/targets/b31s/meta/cal.tsv')
+rc, s = run(DIR + '/s8place-b31s.txt', 'tools/s8place', 'b31s', '--check')
+check('b31s', 's8place', s.strip().splitlines()[-1] if s.strip() else 'no output',
+      rc == 0 and s.strip().endswith(' 0 problems'))
+log, env = c51log('ms2131', 'progress')
+rc, s = run(DIR + '/ms2131/progress.txt', 'tools/progress', env=dict(env, C51JOBS='1'))
+check('ms2131', 'progress', s.splitlines()[0] if s.strip() else 'no output', rc == 0,
+      out=DIR + '/ms2131/progress.txt')
+keil_log('ms2131', log)
+
+if BASE and not fails:
+    os.makedirs(GATE, exist_ok=True)
+    with open(GATE + '/ref.txt', 'w') as fh:
+        fh.write(HEADER % (head, time.strftime('%Y-%m-%d')) + '\n'.join(new) + '\n')
+    for a, b in copies:
+        open(b, 'w').write(read(a))
+print('%d checks, %d failed%s, %d s' % (nchk, fails, ', baseline not written' if BASE and fails
+                                         else ', baseline written' if BASE else '',
+                                         time.time() - t0))
+sys.exit(1 if fails else 0)

@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+"""Compile one A51 module and compare a label's bytes against the firmware.
+
+The image is not all C. 0xA7B6 is Keil's STARTUP.A51 and 0xA7C2 is its INIT.A51, both
+shipped as source in C51/LIB and neither reachable from any C51 setting: round 87 rejected
+0xA7B6, 0xA7C5 and 0xA7D7 for exactly that reason. This is the same oracle contract as
+tools/c51match, in the same MATCH and MISS lines, for the other assembler in the package.
+
+A51 flags a line whose operand the LINKER fills with F, and prints the bytes it already knows.
+So the mask is the same rule: a zero byte on a flagged line, never a byte the source wrote.
+
+The Keil .A51 sources are part of the licensed install and are not redistributed here, so a
+row names them with the KEIL: prefix (resolved under KEIL_ROOT).
+
+usage: a51match <addr-hex> <file.a51> <label> [regfile-ignored] [a51 controls...]
+"""
+import os, re, subprocess, sys, tempfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'tools/lib'))
+import target
+IMG = target.image(target.get(os.environ.get('C51MATCH_TARGET', 'ms2131')))
+LINE = re.compile(r'^([0-9A-F]{4}) ([0-9A-F]+)\s+(F)?\s')
+
+
+def main(argv):
+    addr = int(argv[0], 16)
+    raw_src = argv[1]
+    if 'KEIL:' in raw_src:
+        raw_src = os.path.join(target.keil_root(), raw_src.split('KEIL:', 1)[1])
+    src = os.path.realpath(raw_src)
+    label = argv[2]
+    ctl = [a for a in argv[4:] if not a.startswith('C51VER')]
+    tmp_root = os.path.join(ROOT, 'build/tmp')
+    os.makedirs(tmp_root, exist_ok=True)
+    tmp = tempfile.mkdtemp(dir=tmp_root)
+    w = lambda p: 'Z:' + p.replace('/', '\\')
+    subprocess.run([os.path.join(ROOT, 'tools/a51'), w(src),
+                    'OBJECT(%s)' % w(os.path.join(tmp, 'o.obj')),
+                    'PRINT(%s)' % w(os.path.join(tmp, 'o.lst'))] + ctl,
+                   capture_output=True, timeout=300)
+    lst = os.path.join(tmp, 'o.lst')
+    if not os.path.exists(lst):
+        print('MISS %04x assemble-failed' % addr)
+        return 1
+    text = open(lst, errors='ignore').read()
+    # An unlinked A51 listing restarts at 0000 for every segment, so merging lines by address
+    # collides them. Keep listing order and walk contiguously from the label instead.
+    seq, labels = [], {}
+    for ln in text.splitlines():
+        m = LINE.match(ln)
+        lm = re.search(r'(?<![\w?])([A-Za-z_?][\w?]*):', ln)
+        if lm and lm.group(1) not in labels:
+            labels[lm.group(1)] = len(seq)
+        if not m:
+            continue
+        seq.append((int(m.group(1), 16), bytes.fromhex(m.group(2)), bool(m.group(3))))
+    if label not in labels:
+        print('MISS %04x no-label %s' % (addr, label))
+        return 1
+    i0 = labels[label]
+    while i0 < len(seq) and not seq[i0][1]:
+        i0 += 1
+    if i0 >= len(seq):
+        print('MISS %04x label-emits-nothing %s' % (addr, label))
+        return 1
+    buf, msk, at = [], set(), seq[i0][0]
+    for a, bs, fx in seq[i0:]:
+        if a != at:
+            break
+        for v in bs:
+            if fx and v == 0:
+                msk.add(len(buf))
+            buf.append(v)
+        at = a + len(bs)
+    base = 0
+    n = min(len(buf), len(IMG) - addr)
+    bad, masked, proven = -1, [], 0
+    for i in range(n):
+        if base + i in msk:
+            masked.append(i)
+            continue
+        if buf[base + i] != IMG[addr + i]:
+            bad = i
+            break
+        proven += 1
+    if bad >= 0:
+        print('MISS %04x %02x %02x %d' % (addr, IMG[addr + bad], buf[base + bad], bad))
+        return 1
+    hexs = ''.join('%02x' % buf[base + i] for i in range(n))
+    print('MATCH %04x %s masked=%s evidence=%d span=%d resolved=0 bycontent=0'
+          % (addr, hexs, ','.join(map(str, masked)) or 'none', proven, n))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

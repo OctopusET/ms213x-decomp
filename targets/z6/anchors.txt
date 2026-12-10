@@ -1,0 +1,11 @@
+# z6 (MS2131S_ZNXC006) RAM anchors for tools/s8link (no CODE, CONST, or BIT pins).
+# MEASURED XDATA anchors (same 6 segments as b31s; ?XD?USB_GLOBALS starts at 0x118D
+# because ?XD?RAM_1E8C fills 0x1189..0x118C): 0x101D, 0x1123, 0x118D, 0x1B50, 0x1FC0, 0x2000.
+# PROVEN vendor DATA anchors across all 6 MS2131/MS2131S images (MS2131, b30s, XSKJ001,
+# b31s, ezcap333P, z6): D:0x30..0x38 (cur_format..alt_out), D:0x40 (link_state; skipped in
+# b31s d_41=0x41 and ezcap333P i2c_dly=0x41), D:0x48..0x49 (link_retry), D:0x4B (iso_mult).
+# These 4 fixed islands split 0x24..0x4B into holes of 12, 7, 7, and 1 B; in z6, growing
+# ?DT?HOUSEKEEPING_AND_TIMER0 from 11 to 13 B (+2 B logo_tmr0) forces it past 0x4B to
+# 0x4C..0x58 (SP=0x58) while dropping 7+2+1+1 B into 0x24..0x2E by LX51 first-fit.
+SEGMENTS(?XD?_SPI_FLASH_READ?SPI_MASTER(X:0x101D),?XD?USB_GLOBALS(X:0x118D),?XD?HDMI_INPUT(X:0x2000),?XD?MAIN(X:0x1FC0),?XD?UVC_UAC_REQUESTS(X:0x1123),_XDATA_GROUP_(X:0x1B50),?DT?UVC_CONTROLS(D:0x30),?DT?RAM_118D(D:0x40),?DT?HDMI_INPUT(D:0x48),?DT?MAIN(D:0x4B))
+L15KEEP(?PR?_FLASH_ERASE_SECTOR_CHECKED?SPI_NOR_FLASH,?PR?_FLASH_ERASE_SECTOR?SPI_NOR_FLASH)

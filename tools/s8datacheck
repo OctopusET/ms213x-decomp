@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+"""The place table's data binds against an s8link map (plan 6.2 M3).
+
+s8place binds data from the target's src compiled alone; s8link merges <link>/open into the
+objects and places RAM, so a bind s8place holds can be one no link can meet. Every d: bind of
+the target's place table (a name, or a ?XD?, ?DT?, ?ID?, ?BI? segment) is looked up in the
+map: equal (the link has it at the bound address), elsewhere, absent (a frame inside an overlay
+group has no line in the segment table), or code (a CODE or CONST symbol). Names match case
+blind. A contradiction is what no placement removes: the binds that land in one
+link segment ask for two bases (a name asks for its bound address less its offset in its link
+segment), or a pinned segment (SEGMENTS in <link>/anchors.txt) is asked for another base.
+
+usage: s8datacheck [--target NAME] [--dir DIR]   (as s8link's; reads DIR/out/NAME.map)
+Prints the counts and each contradiction; exit 1 when there is one.
+"""
+import collections, os, re, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+sys.path.insert(0, ROOT + '/tools/lib')
+import target
+arg = lambda k, d=None: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
+TGT = target.get(arg('--target', 'b31s'))
+DIR = os.path.abspath(arg('--dir', ROOT + '/build/link-' + TGT['name']))
+mp = open('%s/out/%s.map' % (DIR, TGT['name']), errors='replace').read()
+SPACE = {'XDATA': 'X', 'DATA': 'D', 'IDATA': 'D', 'BIT': 'B'}
+
+
+def at(a, bit):
+    """map address -> (space unit) address; a bit as its bit number"""
+    return (int(a, 16) - 0x20) * 8 + int(bit) if bit else int(a, 16)
+
+
+segs = {}                                   # name -> (space, start, stop)
+for m in re.finditer(r'^([0-9A-F]{6})H(?:\.(\d))?\s+([0-9A-F]{6})H(?:\.(\d))?\s+[0-9A-F]{6}H(?:\.\d)?'
+                     r'\s+(?:BYTE|BIT)\s+\S+\s+(XDATA|DATA|IDATA|BIT)\s+(\S+)', mp, re.M):
+    segs[m.group(6)] = (SPACE[m.group(5)], at(m.group(1), m.group(2)), at(m.group(3), m.group(4)))
+syms = collections.defaultdict(set)         # NAME -> {(space, address)}; a C51 object without
+                                            # OBJECTADVANCED has its names in upper case
+code = set()
+for m in re.finditer(r'^\s+([0-9A-F]{8})H(?:\.(\d))?\s+(?:PUBLIC\s+|SYMBOL\s+)?(\w+)\s+\S+\s+(\S+)\s*$', mp, re.M):
+    if m.group(3) in SPACE:
+        a = m.group(1)[2:]
+        syms[m.group(4).upper()].add((SPACE[m.group(3)], at(a, m.group(2)) if m.group(2) else int(a, 16)))
+    elif m.group(3) in ('CODE', 'CONST', 'ECODE', 'HCONST'):
+        code.add(m.group(4).upper())
+binds = {}
+for ln in open(TGT['place']):
+    for b in ln.rstrip('\n').split('\t')[-1].split():
+        if b.startswith('d:') and '=' in b:
+            k, v = b[2:].split('=')
+            if not k.startswith('?') or k[:4] in ('?XD?', '?DT?', '?ID?', '?BI?'):
+                binds[k] = int(v, 16)
+pins = {}
+apath = TGT['link'] + '/anchors.txt'
+for ln in open(apath) if os.path.exists(apath) else []:
+    if not ln.startswith('#'):
+        for m in re.finditer(r'([?\w]+)\s*\(\s*[XDI]:0X([0-9A-F]+)\s*\)', ln.upper()):
+            pins[m.group(1)] = int(m.group(2), 16)
+n = collections.Counter()
+base = collections.defaultdict(lambda: collections.defaultdict(list))   # segment -> base -> binds
+for k, v in sorted(binds.items()):
+    if k.startswith('?'):
+        if k not in segs:
+            n['absent'] += 1
+            continue
+        s, a = k, segs[k][1]
+        base[s][v].append(k)
+    elif k.upper() in code:
+        n['code'] += 1
+        continue
+    elif len(syms.get(k.upper(), ())) != 1:
+        n['absent' if k.upper() not in syms else 'ambiguous'] += 1
+        continue
+    else:
+        sp, a = next(iter(syms[k.upper()]))
+        s = next((x for x, (q, lo, hi) in segs.items() if q == sp and lo <= a <= hi), None)
+        if s:
+            base[s][v - (a - segs[s][1])].append(k)
+    n['equal' if a == v else 'elsewhere'] += 1
+bad = []
+for s, bs in sorted(base.items()):
+    want = set(bs) | ({pins[s.upper()]} if s.upper() in pins else set())
+    if len(want) > 1:
+        bad.append('%s (link %X%s): %s' % (s, segs[s][1], ', pinned %X' % pins[s.upper()] if s.upper() in pins else '',
+                                         '; '.join('base %X by %s' % (b, ','.join(ks)) for b, ks in sorted(bs.items()))))
+print('binds %d: %s' % (len(binds), ', '.join('%s %d' % kv for kv in sorted(n.items()))))
+for b in bad:
+    print('contradiction', b)
+print('%d contradictions' % len(bad))
+sys.exit(1 if bad else 0)

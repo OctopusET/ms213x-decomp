@@ -1,0 +1,228 @@
+#!/usr/bin/env python3
+"""Keep the copied text of src/ms2131s token equal to src/ms2131 (plan D3, D10).
+
+usage: s8twin [STREE [MSTREE]]    default: target b31s's src and target ms2131's src
+
+STREE/origin.tsv, tab separated, a header line, '#' comments:
+  srcfile   the S file in STREE that defines the function
+  func      the S function, as the manifest names it (a C name, or Keil's listing name: a
+            leading '_' on a function with register parameters)
+  origin    the MS2131 file:function it was copied from (MSTREE), '-' for new
+  relation  same: the text is the origin's, compared here; edited: copied, then its own
+            text changed for S (file level text alone changed leaves it same); new: no MS2131
+            text, not compared.
+A copied header S changed has a row of its own: srcfile the header, func '-', origin the same
+name (the src/ms2131 header it was copied from), relation edited; it is skipped whole.
+An edited function or header must differ from its origin: one token equal is drift, since the
+stale mark would hide any later drift.
+
+Compared, as token streams: every `same` function against its origin, from the token after
+the declaration or directive before it to its closing brace; and the copied headers
+(ms213x.h video.h dwc3.h usb.h) that STREE holds, whole. ms213x_regs.h is not
+compared: the S one moves registers on purpose. Comments are dropped, #ifdef and #ifndef
+MS2131_LIB2027 blocks resolved to the ms2131 side, macros not expanded, any other directive
+one token. Not the preprocessor's output, which would see every register the S header moves.
+
+Every function STREE's .c files define needs an origin.tsv row, or it counts as drift.
+
+Limits: file level text outside the compared functions (a file local #define's value, a
+global's declaration) is not compared. A byte change it causes is caught by the gates
+instead: stage1-gate's builds for src/ms2131, `tools/s8place b31s --check` for STREE.
+
+Exit 1 on drift, naming each function or header and its first differing token, or on a
+malformed origin.tsv.
+"""
+import os, re, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'tools', 'lib'))
+import target                                  # noqa: E402
+
+HEADERS = ('ms213x.h', 'video.h', 'dwc3.h', 'usb.h')
+LIB = ('MS2131_LIB2027', 'MS2131S_ZNXC006')
+LEX = re.compile(r'''(?P<c>/\*.*?\*/|//[^\n]*)|(?P<s>"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')''', re.S)
+TOK = re.compile(r'''"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|[A-Za-z_]\w*|\.?\d(?:[eEpP][+-]|[\w.])*'''
+                 r'''|<<=|>>=|\.\.\.|->|\+\+|--|<<|>>|<=|>=|==|!=|&&|\|\||[-+*/%&|^]=|##|\S''')
+
+
+def tokens(path):
+    """[(token, line)] of the file with comments dropped and the LIB2027 blocks resolved to
+    the ms2131 side; a directive is one token, its words joined by one space"""
+    text = LEX.sub(lambda m: re.sub(r'[^\n]', ' ', m.group()) if m.group('c') else m.group(),
+                   open(path, errors='replace').read())
+    out, stack, ln, lines = [], [], 0, text.split('\n')
+    while ln < len(lines):
+        first, line = ln + 1, lines[ln]
+        while line.endswith('\\') and ln + 1 < len(lines):
+            ln += 1
+            line = line[:-1] + ' ' + lines[ln]
+        ln += 1
+        live = False not in stack
+        d = re.match(r'\s*#\s*(\w+)\s*(.*)', line)
+        if d:
+            kw, arg = d.group(1), d.group(2).strip()
+            if kw in ('ifdef', 'ifndef') and arg in LIB:
+                stack.append(kw == 'ifndef')
+                continue
+            if any(k in arg for k in LIB):
+                sys.exit('s8twin: %s:%d: only #ifdef and #ifndef %s are resolved' % (path, first, '/'.join(LIB)))
+            if kw in ('if', 'ifdef', 'ifndef'):
+                stack.append(None)
+            elif kw in ('else', 'elif', 'endif') and not stack:
+                sys.exit('s8twin: %s:%d: #%s without #if' % (path, first, kw))
+            elif kw == 'else' and stack[-1] is not None:
+                stack[-1] = not stack[-1]
+                continue
+            elif kw == 'elif' and stack[-1] is not None:
+                sys.exit('s8twin: %s:%d: #elif in a %s block' % (path, first, '/'.join(LIB)))
+            elif kw == 'endif':
+                if stack.pop() is not None:
+                    continue
+            if live:
+                out.append(('#' + ' '.join([kw] + TOK.findall(arg)), first))
+            continue
+        if live:
+            out += [(t, first) for t in TOK.findall(line)]
+    if stack:
+        sys.exit('s8twin: %s: #if without #endif' % path)
+    return out
+
+
+def functions(toks, path):
+    """{name: tokens of the definition}: from the token after the last top level ';', '}' or
+    directive before it to the closing brace of its body"""
+    out, start, i = {}, 0, 0
+    while i < len(toks):
+        t = toks[i][0]
+        if t in (';', '}') or t.startswith('#'):
+            start = i + 1
+        elif t == '{':
+            j = i - 1
+            while j > start and re.match(r'\w+$', toks[j][0]):    # C51 small, reentrant, using 1
+                j -= 1
+            name, depth, k = None, 0, j
+            if toks[j][0] == ')':
+                while k >= start:
+                    depth += {')': 1, '(': -1}.get(toks[k][0], 0)
+                    if depth == 0:
+                        break
+                    k -= 1
+                if k - 1 >= start and re.match(r'[A-Za-z_]\w*$', toks[k - 1][0]):
+                    name = toks[k - 1][0]
+            depth, k = 0, i
+            while k < len(toks):
+                depth += {'{': 1, '}': -1}.get(toks[k][0], 0)
+                if depth == 0:
+                    break
+                k += 1
+            if name:
+                if name in out:
+                    sys.exit('s8twin: %s: %s defined twice' % (path, name))
+                out[name] = toks[start:k + 1]
+            start, i = k + 1, k + 1
+            continue
+        i += 1
+    return out
+
+
+def first_diff(a, b):
+    """'' when equal, else where the first token differs"""
+    for n, (x, y) in enumerate(zip(a, b)):
+        if x[0] != y[0]:
+            return 'token %d: %r (line %d) != %r (line %d)' % (n, x[0], x[1], y[0], y[1])
+    if len(a) == len(b):
+        return ''
+    x, y = (a[len(b)], None) if len(a) > len(b) else (None, b[len(a)])
+    return 'token %d: %s != %s' % (min(len(a), len(b)), '%r (line %d)' % x if x else 'end',
+                                   '%r (line %d)' % y if y else 'end')
+
+
+def lookup(funcs, name):
+    if name in funcs:
+        return funcs[name]
+    if name.startswith('_'):
+        return funcs.get(name[1:])
+
+
+args = sys.argv[1:]
+if len(args) > 2 or any(a.startswith('-') for a in args):
+    sys.exit('usage: s8twin [STREE [MSTREE]]')
+stree = args[0] if args else target.get('b31s')['src']
+mstree = args[1] if len(args) > 1 else target.get('ms2131')['src']
+orig = os.path.join(stree, 'origin.tsv')
+if not os.path.isfile(orig):
+    sys.exit('s8twin: no %s' % orig)
+
+rows, edited_h, head = [], set(), None
+for n, ln in enumerate(open(orig), 1):
+    if not ln.strip() or ln.startswith('#'):
+        continue
+    f = ln.rstrip('\n').split('\t')
+    if head is None:
+        head = f
+        if f != ['srcfile', 'func', 'origin', 'relation']:
+            sys.exit('s8twin: %s: header is not srcfile func origin relation' % orig)
+        continue
+    if len(f) == 4 and f[0] in HEADERS and f[1] == '-':
+        if f[2:] != [f[0], 'edited']:
+            sys.exit('s8twin: %s:%d: malformed header row: %s' % (orig, n, ln.strip()))
+        edited_h.add(f[0])
+        continue
+    if len(f) != 4 or f[3] not in ('same', 'edited', 'new') or (f[3] == 'new') != (f[2] == '-') \
+            or (f[2] != '-' and f[2].count(':') != 1):
+        sys.exit('s8twin: %s:%d: malformed row: %s' % (orig, n, ln.strip()))
+    rows.append(f)
+
+cache, drift, kinds = {}, [], {'same': 0, 'edited': 0, 'new': 0}
+
+
+def funcs_of(path):
+    if path not in cache:
+        cache[path] = functions(tokens(path), path) if os.path.isfile(path) else None
+    return cache[path]
+
+
+for srcfile, func, origin, rel in rows:
+    kinds[rel] += 1
+    if rel == 'new':
+        continue
+    ofile, ofunc = origin.split(':')
+    sf, mf = funcs_of(os.path.join(stree, srcfile)), funcs_of(os.path.join(mstree, ofile))
+    s = lookup(sf, func) if sf is not None else None
+    m = lookup(mf, ofunc) if mf is not None else None
+    if rel == 'edited':
+        if s is not None and m is not None and not first_diff(s, m):
+            drift.append('%s:%s against %s: edited, but token equal' % (srcfile, func, origin))
+        continue
+    if s is None or m is None:
+        drift.append('%s:%s against %s: %s' % (srcfile, func, origin, 'not in %s' % (
+            os.path.join(stree, srcfile) if s is None else os.path.join(mstree, ofile))))
+        continue
+    d = first_diff(s, m)
+    if d:
+        drift.append('%s:%s against %s: %s' % (srcfile, func, origin, d))
+
+listed = {(r[0], r[1].lstrip('_')) for r in rows}
+for f in sorted(os.listdir(stree)):
+    if f.endswith('.c'):
+        for name in funcs_of(os.path.join(stree, f)) or {}:
+            if (f, name.lstrip('_')) not in listed:
+                drift.append('%s:%s: no origin.tsv row' % (f, name))
+
+nh = 0
+for h in HEADERS:
+    sp, mp = os.path.join(stree, h), os.path.join(mstree, h)
+    if h in edited_h and os.path.isfile(sp) and os.path.isfile(mp) and not first_diff(tokens(sp), tokens(mp)):
+        drift.append('%s: edited, but token equal' % h)
+    if not os.path.isfile(sp) or h in edited_h:
+        continue
+    nh += 1
+    d = first_diff(tokens(sp), tokens(mp)) if os.path.isfile(mp) else 'not in %s' % mstree
+    if d:
+        drift.append('%s: %s' % (h, d))
+
+for d in drift:
+    print('drift ' + d)
+print('s8twin: %d drift; %d same functions and %d headers compared; %d edited and %d new functions, '
+      '%d edited headers skipped' % (len(drift), kinds['same'], nh, kinds['edited'], kinds['new'], len(edited_h)))
+sys.exit(1 if drift else 0)

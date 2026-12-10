@@ -1,0 +1,70 @@
+addr	name	size	kind	description
+0c5e	?C?COPY_LOOPS	208	runtime	the eight copy loops ?C?COPY dispatches to, one per source and destination memory space pair. 0x0D2E is only the dispatcher
+0d2e	?C?COPY	38	runtime	
+0d54	?C?CLDPTR	25	runtime	char (8-bit) load from general pointer
+0d6d	?C?CLDOPTR	45	runtime	char (8-bit) load from general pointer with offset
+0d9a	?C?CSTPTR	18	runtime	char (8-bit) store to general pointer
+0dac	?C?CSTOPTR	34	runtime	char (8-bit) store to general pointer with offset
+0dce	?C?IMUL	18	runtime	int (16-bit) multiply
+0de0	?C?UIDIV	85	runtime	unsigned int (16-bit) division
+0e35	?C?IILDX	22	runtime	
+0e4b	?C?ILDIX	22	runtime	
+0e61	?C?ILDPTR	43	runtime	int (16-bit) load from general pointer
+0e8c	?C?ILDOPTR	56	runtime	int (16-bit) load from general pointer with offset
+0ec4	?C?IILDOPTR	77	runtime	int (16-bit) pre-increment load from general pointer with offset
+0f11	?C?ISTPTR	31	runtime	int (16-bit) store to general pointer
+0f30	?C?ISTOPTR	45	runtime	int (16-bit) store to general pointer with offset
+0f5d	?C?LMUL	139	runtime	long (32-bit) multiply
+0fe8	?C?ULDIV	146	runtime	unsigned long (32-bit) division
+107a	?C?LNOT	13	runtime	long (32-bit) logical not
+1087	?C?SLCMP	22	runtime	signed long (32-bit) compare
+109d	?C?ULCMP	17	runtime	unsigned long (32-bit) compare
+10ae	?C?ULSHR	19	runtime	unsigned long (32-bit) shift right
+10c1	?C?LSHL	19	runtime	long (32-bit) shift left
+10d4	?C?LLDPTR	32	runtime	long (32-bit) load from general pointer
+10f4	?C?LLDOPTR	48	runtime	long (32-bit) load from general pointer with offset
+1124	?C?LSTPTR	26	runtime	long (32-bit) store to general pointer
+113e	?C?LSTOPTR	36	runtime	long (32-bit) store to general pointer with offset
+1162	?C?LLDIDATA	12	runtime	long (32-bit) load from idata (indirect ram access)
+116e	?C?LLDCODE	16	runtime	long (32-bit) load from code space
+117e	?C?LLDOPTR0	48	runtime	long (32-bit) load from general pointer with offset into r3-r0
+11ae	?C?LILDXDATA1	2	runtime	long (32-bit) pre-increment load from xdata
+11b0	?C?LILDXDATA8	7	runtime	long (32-bit) pre-increment load from xdata
+11b7	?C?LILDXDATA	44	runtime	long (32-bit) pre-increment load from xdata
+11e3	?C?LSTIDATA	12	runtime	long (32-bit) store to idata (indirect ram access)
+11ef	?C?LSTXDATA	12	runtime	long (32-bit) store to xdata
+11fb	?C?LSTKXDATA	23	runtime	long (32-bit) constant store to xdata
+1212	?C?LSTKMOVX	26	runtime	same family as ?C?LSTKXDATA at 0x11FB and ?C?LSTKPTR at 0x122C: reads the inline constant with MOVC then swaps DPTR:B against R0:DPL around the MOVX
+122c	?C?LSTKPTR	26	runtime	long (32-bit) constant store to general pointer
+1246	?C?LSTKOPTR	36	runtime	long (32-bit) constant store to general pointer with offset
+126a	?C?OFFXADD	12	runtime	
+1276	?C?PLDPTR	32	runtime	general pointer load from general pointer
+1296	?C?PSTPTR	79	runtime	general pointer store to general pointer
+12e5	?C?PLDOPTR	48	runtime	general pointer load from general pointer with offset
+1315	?C?PSTOPTR	89	runtime	general pointer store to general pointer with offset
+136e	?C?CCASE	38	runtime	
+1394	?C?ICASE	45	runtime	
+13c1	?C?LCASE	58	runtime	
+13fb	?C?ICALL	4	runtime	
+13ff	?C?ICALL2	2	runtime	
+1401	?C?LIMUL	45	runtime	
+142e	?C?MEMSET	44	runtime	
+145a	?C?LLDXDATA	12	runtime	long (32-bit) load from xdata
+1466	?C?LLDPDATA	12	runtime	long (32-bit) load from pdata (external ram)
+1472	?C?LLDIDATA0	13	runtime	long (32-bit) load from idata (indirect ram access) into r3-r0
+147f	?C?LLDXDATA0	12	runtime	long (32-bit) load from xdata into r3-r0
+148b	?C?LLDPDATA0	13	runtime	long (32-bit) load from pdata (external ram) into r3-r0
+1498	?C?LLDCODE0	16	runtime	long (32-bit) load from code space into r3-r0
+14a8	?C?LSTPDATA	12	runtime	long (32-bit) store to pdata (external ram)
+14b4	?C?LSTKIDATA	25	runtime	long (32-bit) constant store to idata (indirect ram access)
+14cd	?C?LSTKPDATA	25	runtime	long (32-bit) constant store to pdata (external ram)
+14e6	?C?PLDIDATA	9	runtime	general pointer load from idata (indirect ram access)
+14ef	?C?PSTIDATA	9	runtime	general pointer store to idata (indirect ram access)
+14f8	?C?PLDXDATA	9	runtime	general pointer load from xdata
+1501	?C?PSTXDATA	9	runtime	general pointer store to xdata
+150a	?C?PLDPDATA	9	runtime	general pointer load from pdata (external ram)
+1513	?C?PSTPDATA	9	runtime	general pointer store to pdata (external ram)
+151c	?C?PLDCODE	12	runtime	general pointer load from code space
+a7fd	?C_START	3	startup	
+d250	?C?SLDIV	68	library	signed long (32-bit) division. C51L.LIB module ?C?SLDIV, segment ?C?LDIV of 0x44 bytes: 0xD286 is its negate subroutine, 0xD293 its final RET
+eff4	_ABS	12	library	

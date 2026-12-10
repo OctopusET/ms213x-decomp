@@ -1,0 +1,33 @@
+# MS2131 file groupings the b31s object list contradicts (plan D7, optional MS2131 track).
+# Written by work/scratch/s8/step6/contra.py from work/link/b31s/members.tsv; functions
+# placed by the oracle or by a step 5 slot only. kind: areas (two S areas), objects (two S
+# objects in one area), order (slot order against the MS2131 definition order). module: the
+# MS2131 vendor module of the file (src/ms2131 header), - for a placeholder file. tag:
+# the evidence of the contradiction.
+ms2131_file	module	kind	n_objects	s_objects	tag	note
+audio_clock.c	M_DD4D	order	1	ms7200.c: slots 17 19 26 28, MS2131 lines 218 194 253 151	MEASURED	4 of 6 slot pairs against the MS2131 order
+block_enable_bit0.c	-	objects	2	hdmi_input.c: f600_bit0_set@B1:D1E3; reg_modify.c: rx_f500_bit0_set@B1:9ACB rx_f5c0_bit0_set@B1:C710	GUESS	one area; the objects are GUESS
+frame_rate_mode.c	-	areas	3	usb_ep0_control.c: class_get_max_route@C:5185; frame_rate_mode.c: audio_mute_clear@B1:B7FA f00c_bit5_update@B1:BBE7; reg_modify.c: _regSetBits@B1:82E5	MEASURED	areas BANK1+COMMON
+gadget_stop_src_detect.c	-	areas	2	rx_f5ed_usb_reenum.c: soft_disconnect@C:5FDD; ms7200.c: src_detected@B0:ACBC	MEASURED	areas BANK0+COMMON
+get_min_route.c	-	areas	4	dwc3_gadget.c: _ep_stop_active_transfer@C:47E9; set_cur_route.c: class_get_min_route@C:504F; ms7200.c: hdmirx_input_timing_get@B0:8FEE; get_min_route.c: audio_mute_set@B1:8B62 f065_bit3_apply@B1:C84F	MEASURED	areas BANK0+BANK1+COMMON
+hdmi_rx_phy.c	M_37A0	order	1	ms7200_drv_hdmi_rx.c: slots 1 2 3 6 8 9 11 12 13 15 16, MS2131 lines 829 241 285 627 1024 1102 1054 1086 1263 1307 971	MEASURED	11 of 55 slot pairs against the MS2131 order
+hdmi_rx_status_regs.c	-	areas	3	hdmi_rx_status_regs.c: class_get_cur_route@C:47B3; ms7200_drv_hdmi_rx.c: pdec_get_vic@B0:A9B5; hdmi_tx_ddc.c: fd04_bit2_apply@B0:AD77	MEASURED	areas BANK0+COMMON
+hdmi_tx_ddc.c	M_3A79	order	1	hdmi_tx_ddc.c: slots 29 30 31 33 35 39 42 43, MS2131 lines 372 229 270 446 453 696 524 1214	MEASURED	3 of 28 slot pairs against the MS2131 order
+lut_pad_spi_init.c	-	areas	2	lut_pad_spi_init.c: spi_flash_master_init@C:7F95; lut_pad_spi_init_b1.c: _lut128_load@B1:CF8A	MEASURED	areas BANK1+COMMON
+payload_size_rx_eq.c	-	areas	2	payload_size_rx_eq.c: set_sel_data_drop@C:560A; payload_size_rx_eq_b1.c: _rx_eq_set@B1:CCA9	MEASURED	areas BANK1+COMMON
+pin_mux_select.c	-	areas	2	usb_ep0_control.c: class_get_res_route@C:515C; pin_mux_select.c: _pin_mux_select@B1:B263	MEASURED	areas BANK1+COMMON
+reg32_port.c	M_A5FA	order	1	reg32_port.c: slots 95 96 97 98 99 100 101, MS2131 lines 68 126 137 144 151 78 87	MEASURED	8 of 21 slot pairs against the MS2131 order
+regbank_base.c	-	areas	2	regbank_base.c: _trb_pool_base@C:6006 class_get_len_route@C:5143; regbank_base_b1.c: spi_read_byte@B1:D36F	MEASURED	areas BANK1+COMMON
+rx_f5ed_usb_reenum.c	-	areas	2	rx_f5ed_usb_reenum.c: usb_reenumerate@C:759E; rx_f5ed_usb_reenum_b1.c: f5ed_f5cf_enable@B1:C087	MEASURED	areas BANK1+COMMON
+rx_mode_search.c	-	objects	2	ms7200_drv_hdmi_rx.c: pdec_get_audio_speaker_locations@B0:8891; rx_mode_search.c: _mode_search@B0:A6E5	GUESS	one area; the objects are GUESS/READ
+rx_reg32_bits.c	-	objects	3	ms7200_drv_hdmi_rx.c: hdmi_rx_audio_output_enable@B0:9007 errdet_clr@B0:846A; ms7200.c: _hdmirx_hdcp_init@B0:AC94; rx_reg32_bits.c: src_detect_bit@B0:97EE	GUESS	one area; the objects are GUESS/READ
+rx_status_sample.c	-	objects	2	ms7200_drv_hdmi_rx.c: pdec_asp_err_get@B0:A872; ms7200.c: hdmirx_input_clk_get@B0:A870	READ	one area; the objects are READ
+sfr_reg_window.c	M_51C9	objects	2	vendor_cmd_channel.c: _hw_store_b@C:6FD1 _portb_read_block_0@C:54D9; sfr_reg_window.c: _reg_read32_b@C:3E30 _reg_write32@C:5A95 _reg_read32@C:5ABF _reg_write32_b@C:2FC7 _portb_read32@C:3E93 _pb_write_desc@C:2F50 _portb_write_block@C:455F _portb_read_block_fb@C:55D8	GUESS	one area; the objects are GUESS
+spi_nor_flash.c	M_8E08	order	1	spi_nor_flash.c: slots 62 63 64 65 66 67, MS2131 lines 391 361 412 471 441 478	MEASURED	2 of 15 slot pairs against the MS2131 order
+spi_xfer_hid_idle.c	-	areas	3	payload_size_rx_eq.c: hid_get_idle@C:7897; spi_xfer_hid_idle.c: hdmi_rx_hdcp_encryption_enable@B0:A7E1; spi_xfer_hid_idle_b1.c: _spi_xfer_byte@B1:D4EF	MEASURED	areas BANK0+BANK1+COMMON
+usb_ep0_control.c	M_A955	objects	2	usb_ep0_control.c: class_get_cur@C:5784 ep0_finish@C:7902 audio_fu_get_min@C:792A audio_fu_request@C:51C3 req_set_address@C:6C02 usb_setup@C:506D usb_get_status@C:47E4 usb_set_feature@C:514E audio_fu_get_res@C:51E2; uvc_uac_requests.c: uac_get_max@C:5231	GUESS	one area; the objects are GUESS
+usb_event_ring.c	-	areas	3	usb_event_ring.c: usb_event@C:753E; hdmi_tx_ddc.c: always_false@B0:9F5D; usb_event_ring_b1.c: spi_flash_size_bytes@B1:D5F9	MEASURED	areas BANK0+BANK1+COMMON
+usb_isr.c	-	areas	2	usb_isr.c: usb_isr@C:799F; ms7200.c: _link_reapply@B0:ACB1	MEASURED	areas BANK0+COMMON
+uvc_uac_requests.c	M_CEAF	objects	2	usb_ep0_control.c: vc_get_max@C:57BD ac_get_max@C:520F; uvc_uac_requests.c: uvc_pu_set_cur@C:400A uvc_vc_get_cur@C:40B2 vc_get_min@C:5001 uvc_pu_get_def@C:58F2 vc_get_res@C:580B vc_get_len@C:58A7 uvc_vc_get_info@C:584E uac_set_cur@C:56A6 uac_get_cur@C:45BF ac_get_min@C:5940 uac_get_res@C:51A2	GUESS	one area; the objects are GUESS
+vendor_cmd_channel.c	M_4754	objects	2	vendor_cmd_channel.c: flash_read_stream@C:3B31 flash_write_stream@C:7258 ep0_send_status@C:47CF; usb_ep0_control.c: vendor_cmd_receive@C:4FCF	GUESS	one area; the objects are GUESS
+video_status.c	-	areas	2	ms7200_drv_hdmi_rx.c: pdec_get_scan_info@B0:A9CB; video_status.c: video_status_get@B1:C9B0	MEASURED	areas BANK0+BANK1

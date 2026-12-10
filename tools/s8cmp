@@ -1,0 +1,439 @@
+#!/usr/bin/env python3
+"""Classify the differences between the s8link result (out/ms2131.bin, out/ms2131.map) and
+the image.
+
+Every CODE/CONST segment of the link gets a HOME: the image address where the same segment
+sits. Functions from the manifest, Com segments and anything else by best byte match.
+Then two views:
+  in place   byte i of the link against byte i of the image, each differing byte charged to
+             the segment the link put there: shifted (its home is elsewhere), in place
+             (operand or other), gap (no link segment), class by segment kind
+  at home    each segment's bytes against the image at its home: what is left once
+             placement is right
+
+usage: s8cmp [--target NAME] [--dir DIR] [--segs] [--slots] [--json FILE]
+  --target  as s8link's (default ms2131)
+  --dir     the s8link build directory (default as s8link's); writes out/homes.tsv and
+            out/dptr.tsv there
+  --slots   banked target: one line per interbank table slot (C:0144 on, 5 byte entries
+            MOV DPTR,#target and AJMP ?B_BANKn): bank and target in image and link, the
+            image member (members.tsv, else the placeholder's name) and the link function
+
+A banked target (views in work/scripts/target.py) is judged per view: C, B0, B1 and the
+window (D:, the image's bank 0/1 equal run), physical addresses, B0:FFD0-FFFF against FF
+(D12). Homes from the manifest's banked addresses and <link>/open/LIST.tsv, else the best
+byte match inside the segment's own view; map lines, homes.tsv and dptr.tsv print C:, B0:,
+B1: and D: addresses; the JSON adds per view counts, differ as s8link counts it and slots.
+"""
+import collections, json, os, re, sys
+import numpy as np
+
+ROOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+sys.path.insert(0, ROOT + '/tools/lib')
+from mcs51dis import LEN
+import target
+TGT = target.get(sys.argv[sys.argv.index('--target') + 1] if '--target' in sys.argv else 'ms2131')
+OUT = os.path.abspath(sys.argv[sys.argv.index('--dir') + 1] if '--dir' in sys.argv
+                      else ROOT + '/build/link'
+                      + ('' if TGT['name'] == 'ms2131' else '-' + TGT['name'])) + '/out'
+def kind(nm):
+    if nm == '?C_INITSEG':
+        return 'initseg'
+    if nm.startswith('?CO?') and nm.endswith('?0') or nm == '?CO??C_STARTUP?0':
+        return 'vector'
+    if nm.startswith('?CO?'):
+        return 'const'
+    if nm.startswith('?C?'):
+        return 'library'
+    if 'S8OPEN' in nm:
+        return 'stub'
+    if nm.startswith('?C_C51STARTUP') or 'C_STARTUP' in nm or nm.startswith('?C_INIT') or nm == '?C_START':
+        return 'startup'
+    return 'code'
+
+
+def operands(s, n, is_code, mem=None):
+    """Per byte of a code segment: 'op' opcode, 'a16' 16 bit address operand, 'dir' direct
+    or bit RAM operand below 0x80, 'imm' immediate, 'rel' relative, 'x' other operand."""
+    mem = mine if mem is None else mem
+    t = ['x'] * n
+    if not is_code:
+        return ['data'] * n
+    i = 0
+    while i < n:
+        op = mem[s + i]
+        L = LEN[op]
+        t[i] = 'op'
+        for k in range(1, L):
+            if i + k < n:
+                t[i + k] = 'x'
+        if op in (0x02, 0x12) and i + 2 < n:
+            t[i + 1] = t[i + 2] = 'jmp16'
+        elif op == 0x90 and i + 2 < n:
+            t[i + 1] = t[i + 2] = 'dptr'
+        elif op & 0x1F in (0x01, 0x11) and i + 1 < n:
+            t[i] = t[i + 1] = 'a11'
+        elif L >= 2 and i + 1 < n:
+            b = mem[s + i + 1]
+            lo = op & 0x0F
+            if op in (0x74, 0x24, 0x34, 0x44, 0x54, 0x64, 0x94, 0xB4) or 0x78 <= op <= 0x7F:
+                t[i + 1] = 'imm'
+            elif op in (0x80, 0x40, 0x50, 0x60, 0x70) or (op & 0xF8) == 0xD8:
+                t[i + 1] = 'rel'
+            elif b < 0x80:
+                t[i + 1] = 'dir'
+            if op == 0x75 and i + 2 < n:
+                t[i + 2] = 'imm'
+        i += L
+    return t
+
+
+def banked():
+    """A banked target: the views C (0000-7FFF), B0, B1 (8000-FFFF each) and the window both
+    banks hold alike (D:, from the image as tools/s8modcheck finds it). Physical addresses
+    as work/scripts/target.py; B0:FFD0-FFFF taken as FF (D12). Homes from the manifest
+    (banked addresses), the placeholders of <link>/open/LIST.tsv, else the best byte match
+    in the segment's own view."""
+    img = bytearray(target.image(TGT))
+    for p in target.parse_ranges(TGT['ff']):
+        img[p] = 0xFF
+    mem = bytearray(open('%s/%s.bin' % (OUT, TGT['name']), 'rb').read().ljust(len(img), b'\xff'))
+    mp = open('%s/%s.map' % (OUT, TGT['name']), errors='replace').read()
+    w = target.window(img)
+    win = range(*w) if w else range(0)
+    fmt = lambda p: target.fmt_addr(p, p in win)
+    VIEW = {'C': (0, 0x8000), 'B0': (0x8000, 0x10000), 'B1': (0x10000, 0x18000)}
+
+    def view(p):
+        return 'window' if p in win or p - 0x8000 in win else 'C' if p < 0x8000 else 'B0' if p < 0x10000 else 'B1'
+    code = mp[mp.index('C O D E   M E M O R Y'):mp.index('X D A T A   M E M O R Y')]
+    segs = []
+    for m in re.finditer(r'^([0-9A-F]{6})H\s+[0-9A-F]{6}H\s+([0-9A-F]{6})H\s+\S+\s+(\S+)\s+'
+                         r'(CODE|CONST)(?:/B(\d))?\s+(\S+)', code, re.M):
+        a = int(m.group(1), 16)
+        segs.append(dict(start=a + (0x8000 if m.group(5) == '1' else 0), len=int(m.group(2), 16),
+                         reloc=m.group(3), cls=m.group(4), name=m.group(6)))
+    pub = collections.defaultdict(list)
+    for m in re.finditer(r'^\s+[0-9A-F]{2}[0-9A-F]{2}([0-9A-F]{4})H\s+CODE(?:/B(\d))?\s+\S+\s+(\S+)\s*$',
+                         mp[mp.index('PUBLIC SYMBOLS'):mp.index('SYMBOL TABLE')], re.M):
+        a = int(m.group(1), 16)
+        pub[a + (0x8000 if m.group(2) == '1' else 0)].append(m.group(3).upper())
+    home = {}
+    for r in tsv(TGT['manifest']):
+        home[(os.path.splitext(r['srcfile'])[0].upper(), r['func'].upper())] = target.parse_addr(r['addr'])[0]
+    lpath = TGT['link'] + '/open/LIST.tsv'
+    for r in tsv(lpath) if os.path.exists(lpath) else []:
+        if r['addr'] not in ('-', 'C:0343'):
+            for k in (r['name'].upper(), '_' + r['name'].upper()):
+                home[(os.path.splitext(r['object'])[0].upper(), k)] = target.parse_addr(r['addr'])[0]
+    mods = {k[0] for k in home}
+    IMn = np.frombuffer(bytes(img), dtype=np.uint8)
+    for g in segs:
+        s, n, nm = g['start'], g['len'], g['name']
+        g['view'] = view(s)
+        h = how = None
+        if g['reloc'].startswith(('OFFS', 'AT')):
+            h, how = s, 'absolute'
+        elif nm in TGT.get('fixed', {}):
+            h, how = TGT['fixed'][nm], 'fixed'
+        elif nm.startswith('?PR?') and nm.count('?') == 3:
+            mod = nm[4:].split('?')[1]
+            mod = mod if mod in mods else next((x for x in sorted(mods) if x.startswith(mod)), mod)
+            for sym in pub.get(s, []):
+                if h is None and (mod, sym) in home:
+                    h, how = home[(mod, sym)], 'manifest'
+        if h is None and n >= 6:
+            lo, hi = VIEW['B0' if g['view'] == 'window' else g['view']]
+            b = np.frombuffer(bytes(mem[s:s + n]), dtype=np.uint8)
+            acc = np.zeros(hi - lo - n + 1, dtype=np.int32)
+            for k in range(n):
+                acc += (IMn[lo + k:hi - n + 1 + k] == b[k])
+            a = int(acc.argmax())
+            if acc[a] >= 0.6 * n:
+                h, how = lo + a, 'search %d/%d' % (acc[a], n)
+        g['home'], g['how'] = h, how
+    cover = {}
+    for g in segs:
+        for k in range(g['len']):
+            cover.setdefault(g['start'] + k, g)
+    res = {'differ': collections.Counter(), 'views': {}}
+    per = collections.defaultdict(lambda: dict(segments=0, in_place=0, shifted=0, unhomed=0,
+                                               in_place_view=collections.Counter(),
+                                               at_home_view=collections.Counter(), dptr_sites=0))
+    for p in range(len(img)):
+        v = view(p)
+        if v == 'window' and p >= 0x10000:
+            continue
+        if mem[p] == img[p] and (v != 'window' or mem[p + 0x8000] == img[p + 0x8000]):
+            continue
+        res['differ'][v] += 1
+        g = cover.get(p)
+        c = ('gap (no link segment)' if g is None else 'unhomed segment (%s)' % kind(g['name'])
+             if g['home'] is None else 'placement shift (%s)' % kind(g['name'])
+             if g['home'] != g['start'] else 'in place, content (%s)' % kind(g['name']))
+        per[v]['in_place_view'][c] += 1
+    dp = []
+    for g in segs:
+        v = per[g['view']]
+        v['segments'] += 1
+        if g['home'] is None:
+            v['unhomed'] += 1
+            continue
+        v['in_place' if g['home'] == g['start'] else 'shifted'] += 1
+        k = kind(g['name'])
+        tt = operands(g['start'], g['len'], k in ('code', 'library', 'startup', 'stub'), mem)
+        for j in range(g['len']):
+            a = g['home'] + j
+            if a < len(img) and img[a] == mem[g['start'] + j]:
+                continue
+            if tt[j] == 'dptr' and (j == 0 or tt[j - 1] != 'dptr'):
+                dp.append((g['view'], a - 1, g['start'] + j - 1))
+                v['dptr_sites'] += 1
+            v['at_home_view']['%s: %s' % (k, {'jmp16': 'fixup LCALL/LJMP target', 'dptr': 'fixup MOV DPTR,#',
+                                              'a11': 'fixup ACALL/AJMP', 'dir': 'fixup dir/bit', 'imm': 'immediate',
+                                              'rel': 'rel', 'data': 'data'}.get(tt[j], 'opcode/other'))] += 1
+    with open(OUT + '/dptr.tsv', 'w') as fh:
+        for v, ha, la in dp:
+            fh.write('%s\t%s\t%s\t%04X\t%04X\n' % (v, fmt(ha), fmt(la), img[ha + 1] << 8 | img[ha + 2],
+                                                   mem[la + 1] << 8 | mem[la + 2]))
+    with open(OUT + '/homes.tsv', 'w') as fh:
+        for g in segs:
+            fh.write('%s\t%s\t%s\t%d\t%s\t%s\n' % (g['name'], fmt(g['start']), fmt(g['home'])
+                                                   if g['home'] is not None else '-', g['len'], g['cls'], g['view']))
+    for v in ('C', 'B0', 'B1', 'window'):
+        x = per[v]
+        res['views'][v] = dict(x, in_place_view=dict(x['in_place_view'].most_common()),
+                               at_home_view=dict(x['at_home_view'].most_common()))
+    res['differ'] = {v: res['differ'][v] for v in ('C', 'B0', 'B1', 'window')}
+    for k in ('segments', 'in_place', 'shifted', 'unhomed', 'dptr_sites'):
+        res[k] = sum(per[v][k] for v in per)
+    a, b = target.slots(img), target.slots(mem)
+    res['slots'] = dict(image=len(a), link=len(b), bank_equal=sum(x[1] == y[1] for x, y in zip(a, b)),
+                        nulls_image=['%04X' % x[0] for x in a if not x[2]],
+                        nulls_link=['%04X' % x[0] for x in b if not x[2]])
+    print(json.dumps(res, indent=1))
+    if '--segs' in sys.argv:
+        for g in segs:
+            h = g['home']
+            print('%-50s link %-7s home %-7s len %5d %s%s' % (
+                g['name'], fmt(g['start']), fmt(h) if h is not None else '-', g['len'], g['how'] or 'UNHOMED',
+                '' if h is None or h == g['start'] else '  SHIFT %+d' % (g['start'] - h)))
+    if '--slots' in sys.argv:
+        sec = mp[mp.index('INTERBANK CALL TABLE'):mp.index('PUBLIC SYMBOLS')]
+        lname = re.findall(r'C:[0-9A-F]{6}H\s+(\S+)', sec)
+        ph = {r['addr']: r['name'] for r in (tsv(lpath) if os.path.exists(lpath) else [])}
+        iname = {int(m['slot']): m['name'] if m['name'] != '-' else ph.get(m['addr'], '-')
+                 for m in tsv(TGT['link'] + '/members.tsv') if m['slot'] != '-'}
+        tgt = lambda bk, t: '-' if bk is None else 'null' if not t else fmt(t + (0x8000 if bk == 1 else 0))
+        print('slot\tentry\timage bank\timage target\timage member\tlink bank\tlink target\tlink function\tbank')
+        for i in range(max(len(a), len(b))):
+            x = a[i] if i < len(a) else (None, None, None)
+            y = b[i] if i < len(b) else (None, None, None)
+            print('%d\tC:%04X\t%s\t%s\t%s\t%s\t%s\t%s\t%s' % (
+                i, 0x0144 + 5 * i, '-' if x[1] is None else x[1], tgt(x[1], x[2]), iname.get(i, '-'),
+                '-' if y[1] is None else y[1], tgt(y[1], y[2]), lname[i] if i < len(lname) else '-',
+                'equal' if x[1] is not None and x[1] == y[1] else 'DIFFERS'))
+        s = res['slots']
+        print('slots: image %d, link %d; bank equal %d; nulls image %s, link %s' % (
+            s['image'], s['link'], s['bank_equal'], ' '.join(s['nulls_image']), ' '.join(s['nulls_link'])))
+    if '--json' in sys.argv:
+        json.dump(res, open(sys.argv[sys.argv.index('--json') + 1], 'w'), indent=1)
+
+
+def tsv(path):
+    rows = [ln.rstrip('\n').split('\t') for ln in open(path) if ln.strip() and not ln.startswith('#')]
+    return [dict(zip(rows[0], r)) for r in rows[1:]]
+
+
+if 'views' in TGT:
+    sys.exit(banked())
+IMG = target.image(TGT)
+BIN = open('%s/%s.bin' % (OUT, TGT['name']), 'rb').read()
+MAP = open('%s/%s.map' % (OUT, TGT['name']), errors='replace').read()
+
+N = len(IMG)
+mine = bytearray(b'\xff' * 0x10000)
+mine[:len(BIN)] = BIN
+IM = np.frombuffer(IMG, dtype=np.uint8)
+
+# ---- segments
+code = MAP[MAP.index('C O D E   M E M O R Y'):MAP.index('X D A T A   M E M O R Y')]
+segs = []
+for m in re.finditer(r'^([0-9A-F]{6})H\s+([0-9A-F]{6})H\s+([0-9A-F]{6})H\s+(\S+)\s+(\S+)\s+(CODE|CONST)\s+(\S+)', code, re.M):
+    segs.append(dict(start=int(m.group(1), 16), len=int(m.group(3), 16), reloc=m.group(5), cls=m.group(6), name=m.group(7)))
+pub = {}
+for m in re.finditer(r'^\s+01([0-9A-F]{6})H\s+CODE\s+\S+\s+(\S+)\s*$', MAP[MAP.index('PUBLIC SYMBOLS'):MAP.index('SYMBOL TABLE')], re.M):
+    pub.setdefault(int(m.group(1), 16), []).append(m.group(2))
+
+man = {}
+lq = collections.defaultdict(list)
+for ln in open(TGT['manifest']):
+    p = ln.rstrip('\n').split('\t')
+    if p[0] in ('addr', '-'):
+        continue
+    mod = os.path.splitext(os.path.basename(p[2]))[0].upper()
+    man[(mod, p[3])] = int(p[0], 16)
+    man[(mod, p[3].upper())] = int(p[0], 16)
+    if p[3].startswith('L?'):
+        lq[mod].append(int(p[0], 16))
+FIXED = TGT['fixed']
+
+
+def score(a, s, n):
+    if a < 0 or a + n > N:
+        return -1
+    return sum(1 for k in range(n) if IMG[a + k] == mine[s + k])
+
+
+def search(s, n):
+    """Best image offset for the link's bytes s..s+n by equal byte count."""
+    if n < 6:
+        return None, 0
+    b = np.frombuffer(bytes(mine[s:s + n]), dtype=np.uint8)
+    acc = np.zeros(N - n + 1, dtype=np.int32)
+    for k in range(n):
+        acc += (IM[k:N - n + 1 + k] == b[k])
+    a = int(acc.argmax())
+    return a, int(acc[a])
+
+
+for g in segs:
+    s, n, nm = g['start'], g['len'], g['name']
+    home, how = None, None
+    if g['reloc'].startswith('OFFS') or g['reloc'].startswith('AT'):
+        home, how = s, 'absolute'
+    elif nm in FIXED:
+        home, how = FIXED[nm], 'fixed'
+    elif nm.startswith('?PR?') and nm.count('?') == 3:
+        fn, mod = nm[4:].split('?')
+        # LX51 truncates long segment names; take the module the prefix names.
+        mods = {k[0] for k in man}
+        if mod not in mods:
+            mod = next((x for x in sorted(mods) if x.startswith(mod)), mod)
+        for sym in pub.get(s, []):
+            for k in ((mod, sym), (mod, sym.upper())):
+                if home is None and k in man:
+                    home, how = man[k], 'manifest'
+    elif nm.startswith('?PR?') and lq.get(nm[4:]):
+        a = min(lq[nm[4:]])
+        if score(a, s, n) >= 0.6 * n:
+            home, how = a, 'manifest L?'
+    if home is None:
+        a, sc = search(s, n)
+        if a is not None and sc >= 0.6 * n:
+            home, how = a, 'search %d/%d' % (sc, n)
+    g['home'], g['how'] = home, how
+
+
+cover = [None] * 0x10000
+for g in segs:
+    for k in range(g['len']):
+        cover[g['start'] + k] = g
+inplace = collections.Counter()
+ex = collections.defaultdict(list)
+for i in range(N):
+    if mine[i] == IMG[i]:
+        continue
+    g = cover[i]
+    if g is None:
+        c = 'gap (no link segment)'
+    elif g['home'] is None:
+        c = 'unhomed segment (%s)' % kind(g['name'])
+    elif g['home'] != g['start']:
+        c = 'placement shift (%s)' % kind(g['name'])
+    else:
+        c = 'in place, content (%s)' % kind(g['name'])
+    inplace[c] += 1
+    if len(ex[c]) < 6 and (i == 0 or mine[i - 1] == IMG[i - 1]):
+        ex[c].append('%04X' % i)
+
+home = collections.Counter()
+hex_ = collections.defaultdict(list)
+perseg = []
+dp = set()
+for g in segs:
+    if g['home'] is None:
+        home['unhomed (%s)' % kind(g['name'])] += g['len']
+        continue
+    k = kind(g['name'])
+    tt = operands(g['start'], g['len'], k in ('code', 'library', 'startup', 'stub'))
+    bad = 0
+    for j in range(g['len']):
+        a = g['home'] + j
+        if a < N and IMG[a] == mine[g['start'] + j]:
+            continue
+        bad += 1
+        if tt[j] == 'dptr':
+            o = j - 1 if j >= 1 and tt[j - 1] == 'dptr' else j
+            dp.add((g['home'] + o - 1, g['start'] + o - 1))
+        c = '%s: %s' % (k, 'fixup LCALL/LJMP target' if tt[j] == 'jmp16' else 'fixup MOV DPTR,#' if tt[j] == 'dptr'
+                        else 'fixup ACALL/AJMP' if tt[j] == 'a11' else 'fixup dir/bit' if tt[j] == 'dir'
+                        else 'immediate' if tt[j] == 'imm' else 'rel' if tt[j] == 'rel'
+                        else 'data' if tt[j] == 'data' else 'opcode/other')
+        home[c] += 1
+        if len(hex_[c]) < 6 and not (hex_[c] and int(hex_[c][-1], 16) >= a - 2):
+            hex_[c].append('%04X' % a)
+    perseg.append((g['name'], g['start'], g['home'], g['len'], bad, g['how']))
+
+# MOV DPTR,# differences: the link's value, the image's value, and the link's RAM segment
+xmap = MAP[MAP.index('X D A T A   M E M O R Y'):]
+xsegs = [(int(m.group(1), 16), int(m.group(2), 16), m.group(3)) for m in re.finditer(
+    r'^([0-9A-F]{6})H\s+([0-9A-F]{6})H\s+\S+\s+\S+\s+\S+\s+XDATA\s+(\S+)', xmap, re.M)]
+def xseg(v):
+    for lo, hi, nm in xsegs:
+        if lo <= v <= hi:
+            return nm, v - lo
+    return None, None
+cseg = [(g['start'], g['start'] + g['len'] - 1, g['name']) for g in segs]
+bydp = collections.defaultdict(list)
+for ha, la in sorted(dp):
+    vi = IMG[ha + 1] << 8 | IMG[ha + 2]
+    vl = mine[la + 1] << 8 | mine[la + 2]
+    nm, off = xseg(vl)
+    if nm is None:
+        cs = [c for c in cseg if c[0] <= vl <= c[1]]
+        nm = ('code:' + cs[0][2]) if cs else ('%04X' % vl if vl >= 0x8000 else 'none')
+    bydp[nm].append((ha, vl, vi))
+with open(OUT + '/dptr.tsv', 'w') as fh:
+    for nm, v in sorted(bydp.items(), key=lambda x: -len(x[1])):
+        deltas = collections.Counter(vi - vl for _, vl, vi in v)
+        fh.write('%s\t%d sites\tdeltas %s\te.g. %s\n' % (nm, len(v), ' '.join('%+d:%d' % d for d in deltas.most_common(4)),
+                 ' '.join('%04X:%04X->%04X' % x for x in v[:3])))
+base = inner = 0
+grp = collections.Counter()
+for nm, v in bydp.items():
+    d = collections.Counter(vi - vl for _, vl, vi in v)
+    if nm == '_XDATA_GROUP_':
+        top2 = sum(c for _, c in d.most_common(2))
+        grp['overlay group: base + root order (2 deltas)'] += top2
+        grp['overlay group: other'] += len(v) - top2
+        continue
+    mc = d.most_common(1)[0][1]
+    grp['segment base only (one delta)' if len(d) == 1 else 'segment base (majority delta)'] += mc
+    grp['layout inside the segment (minority deltas)'] += len(v) - mc
+res_dp = {'by_cause_sites': dict(grp), 'sites': len(dp), 'link_segments': len(bydp),
+          'single_delta_segments': sum(1 for v in bydp.values() if len({vi - vl for _, vl, vi in v}) == 1)}
+res = {
+    'link_bytes_placed_in_image_range': sum(1 for i in range(N) if cover[i] is not None),
+    'differ_64k': sum(1 for i in range(0x10000) if mine[i] != (IMG[i] if i < N else 0xFF)),
+    'differ_image_range': sum(inplace.values()),
+    'segments': len(segs),
+    'segments_in_place': sum(1 for g in segs if g['home'] == g['start']),
+    'segments_shifted': sum(1 for g in segs if g['home'] is not None and g['home'] != g['start']),
+    'segments_unhomed': sum(1 for g in segs if g['home'] is None),
+    'in_place_view': {k: {'bytes': v, 'examples': ex[k]} for k, v in inplace.most_common()},
+    'at_home_view': {k: {'bytes': v, 'examples': hex_[k]} for k, v in home.most_common()},
+    'dptr_fixups': res_dp,
+}
+with open(OUT + '/homes.tsv', 'w') as fh:
+    for g in segs:
+        fh.write('%s\t%04X\t%s\t%d\t%s\n' % (g['name'], g['start'], '%04X' % g['home'] if g['home'] is not None else '-', g['len'], g['cls']))
+print(json.dumps(res, indent=1))
+if '--segs' in sys.argv:
+    for p in perseg:
+        print('%-50s link %04X home %04X len %5d differ-at-home %4d %s%s' % (p[0], p[1], p[2], p[3], p[4], p[5], '' if p[1] == p[2] else '  SHIFT %+d' % (p[1] - p[2])))
+    for g in segs:
+        if g['home'] is None:
+            print('UNHOMED %-50s link %04X len %d' % (g['name'], g['start'], g['len']))
+if '--json' in sys.argv:
+    json.dump(res, open(sys.argv[sys.argv.index('--json') + 1], 'w'), indent=1)
